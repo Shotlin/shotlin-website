@@ -1,4 +1,6 @@
-import json, re
+import json, re, sys
+sys.path.insert(0, "scripts")
+from seo import CFG, organization, website, faq_ld, HOME_FAQ, json_ld
 P = json.load(open('../_assets/home_parts.json', encoding='utf-8'))
 h = P['hero']
 h = h.replace('<small>Co-founder &amp; COO · Product &amp; Ops</small>', '<small>Co-founder · COO &amp; Chief Engineer</small>')
@@ -13,7 +15,7 @@ w = re.sub(r'<p class="work__lead">.*?</p>', '<p class="work__lead">Featured fro
 ring = '''<div class="ring" data-ring>
         <div class="ring__pin" data-ring-pin>
           <p class="mono kicker ring__kick">Turning visions into digital reality</p>
-          <h2 class="ring__title" data-bot="150+ products shipped and counting. These are a few — the wheel spins as you scroll."><span class="ring__num"><span class="odo" data-odo-ring>000</span><i>+</i></span><span class="ring__sub">products <span class="serif">shipped.</span></span></h2>
+          <h2 class="ring__title" data-bot="150+ products shipped and counting. These are a few — the wheel spins as you scroll."><span class="sr-only">150+ products shipped.</span><span class="ring__vis" aria-hidden="true" data-nosnippet><span class="ring__num"><span class="odo" data-odo-ring></span><i>+</i></span><span class="ring__sub">products <span class="serif">shipped.</span></span></span></h2>
           <div class="ring__stage" aria-hidden="true"><div class="ring__wheel" data-ring-wheel>
           <figure class="rc rc--ph" style="--accent:#7b3fe4"><img src="/img/work/bakaloo-home.webp" alt="" loading="lazy" /><figcaption><b>Bakaloo</b><span>Grocery app</span></figcaption></figure>
           <figure class="rc" style="--accent:#7b3fe4"><img src="/img/work/bakaloo-builder.webp" alt="" loading="lazy" /><figcaption><b>Bakaloo HQ</b><span>Storefront builder</span></figcaption></figure>
@@ -35,13 +37,13 @@ ring = '''<div class="ring" data-ring>
 w = w.replace('<div class="work__intro">', ring + '<div class="work__intro">', 1)
 o = P['opslin'].replace('( 05 ) — Our sister company', 'Our sister company').replace('<h2 class="h2 h2--light split">', '<h2 class="h2 h2--light split" data-bot="Opslin is our sister company. It deploys apps on servers YOU own.">')
 o = re.sub(r'<p class="opslin__lead">.*?</p>', '<p class="opslin__lead">Every product needs a home. Connect a Linux VPS you own and go live in about five minutes — domains, SSL, databases, logs and one-click rollback.</p>', o, flags=re.S)
-v = P['voices'].replace('<section class="voices" aria-label="Testimonials">', '<section class="voices" aria-label="Testimonials">\n      <div class="dz" data-doodles="heart,star,heart,chat,spark" aria-hidden="true"></div>').replace('( 07 ) — Kind words', 'Client testimonials').replace('Founders <span class="serif">talk.</span>', 'Happy clients. <span class="serif">Kind words.</span>')
+v = P['voices'].replace('<section class="voices" aria-label="Testimonials">', '<section class="voices" data-nosnippet aria-label="Testimonials">\n      <div class="dz" data-doodles="heart,star,heart,chat,spark" aria-hidden="true"></div>').replace('( 07 ) — Kind words', 'Client testimonials').replace('Founders <span class="serif">talk.</span>', 'Happy clients. <span class="serif">Kind words.</span>')
 P['stats'] = '''<section class="stats stats--odo" aria-label="Shotlin in numbers">
       <div class="stats__sweep" aria-hidden="true"></div>
-      <div class="stat"><b><span class="odo" data-odo="150">000</span><i>+</i></b><p>projects shipped for startups &amp; brands</p></div>
-      <div class="stat"><b><span class="odo" data-odo="25">00</span></b><p>tools in our everyday stack</p></div>
-      <div class="stat"><b><span class="odo" data-odo="4">0</span></b><p>cities live: Surat, Hyderabad, Delhi, Pune</p></div>
-      <div class="stat"><b>~<span class="odo" data-odo="5">0</span><small>min</small></b><p>to deploy on Opslin, our own platform</p></div>
+      <div class="stat"><b><span class="sr-only">150+</span><span class="stat__v" aria-hidden="true" data-nosnippet><span class="odo" data-odo="150"></span><i>+</i></span></b><p>projects shipped for startups &amp; brands</p></div>
+      <div class="stat"><b><span class="sr-only">25</span><span class="stat__v" aria-hidden="true" data-nosnippet><span class="odo" data-odo="25"></span></span></b><p>tools in our everyday stack</p></div>
+      <div class="stat"><b><span class="sr-only">4</span><span class="stat__v" aria-hidden="true" data-nosnippet><span class="odo" data-odo="4"></span></span></b><p>cities live: Surat, Hyderabad, Delhi, Pune</p></div>
+      <div class="stat"><b><span class="sr-only">About 5</span><span class="stat__v" aria-hidden="true" data-nosnippet>~<span class="odo" data-odo="5"></span><small>min</small></span></b><p>to deploy on Opslin, our own platform</p></div>
     </section>'''
 s_ = P['stats'].replace('x', 'x')
 h = h.replace('<div class="hero__grid" aria-hidden="true"></div>', '<div class="hero__grid" aria-hidden="true"></div>\n      <div class="dz dz--hero" data-doodles="eyes,spark,code,heart,bolt,cursor" aria-hidden="true"></div>')
@@ -49,8 +51,13 @@ h = h.replace('<li><b data-count="7">0</b><span>brands shipped</span></li>', '<l
 h = re.sub(r'\s*<div class="hero__hint[^>]*>.*?</div>', '', h, flags=re.S)
 h = h.replace('<span class="tag__icon">❄</span>', '<span class="tag__icon"><img src="/img/founders/sayan_park.webp" alt="" /></span>')
 h = h.replace('<span class="tag__icon">🔥</span>', '<span class="tag__icon"><img src="/img/founders/souvik_office.webp" alt="" /></span>')
+h = h.replace('<h1 class="hero__title" data-hero-title>', '<h1 class="hero__title" data-hero-title aria-label="Build your startup with Shotlin">')
 t = open('scripts/home.tpl.html', encoding='utf-8').read()
 for k, val in dict(hero=h, logos=P['logos'], work=w, stats=s_, opslin=o, voices=v).items():
     t = t.replace('{{%s}}' % k, val)
+t = t.replace('{{ldjson}}', json_ld([organization(), website(), faq_ld(HOME_FAQ)]))
+t = re.sub(r'<(span|b) data-count="(\d+)">0</\1>', lambda m: '<%s class="cnt" data-count="%s"><span class="sr-only">%s</span></%s>' % (m.group(1), m.group(2), m.group(2), m.group(1)), t)
+t = t.replace('tel:+916297831930', 'tel:' + CFG['tel']).replace('916297831930', CFG['wa'])
+t = t.replace('%%wa%%', CFG['wa'])
 open('index.html', 'w', encoding='utf-8').write(t)
 print('ok', t.count('{{'))

@@ -106,6 +106,7 @@ export function initBot() {
 
   const g = document.createElement("div");
   g.className = "bot";
+  g.setAttribute("data-nosnippet", "");
   g.innerHTML = `<i class="bot__shadow"></i><button class="bot__btn" type="button" aria-label="Shotbot, your guide — tap to jump to the next section">${botSVG()}</button><span class="bot__zzz" aria-hidden="true"><b>z</b><b>z</b><b>Z</b></span>
     <div class="bot__bubble" role="status" aria-live="polite"><b class="mono">Shotbot</b><p></p><div class="bot__row"><button class="bot__next mono" type="button">Next section ↓</button></div><button class="bot__x" type="button" aria-label="Hide Shotbot">×</button></div>`;
   document.body.append(g);

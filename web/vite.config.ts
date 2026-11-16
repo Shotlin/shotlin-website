@@ -17,13 +17,31 @@ function pages(dir = root, out: Record<string, string> = {}) {
   return out;
 }
 
-/** <!-- @include nav.html --> → contents of partials/nav.html */
+/** site.config.json flattened: {"social":{"linkedin":"x"}} → "social.linkedin" */
+const cfg = JSON.parse(readFileSync(resolve(root, "site.config.json"), "utf8"));
+const flat: Record<string, string> = {};
+(function walk(o: Record<string, unknown>, p = "") {
+  for (const [k, v] of Object.entries(o)) typeof v === "object" ? walk(v as Record<string, unknown>, p + k + ".") : (flat[p + k] = String(v));
+})(cfg);
+
+/** <!-- @include nav.html --> → contents of partials/nav.html; %%wa%% → value from site.config.json */
 function includes(): Plugin {
   const inc = (html: string, depth = 0): string =>
     depth > 4 ? html : html.replace(/<!--\s*@include\s+([\w.-]+)\s*-->/g, (_, f) => inc(readFileSync(resolve(root, "partials", f), "utf8"), depth + 1));
+  const tokens = (html: string) => html.replace(/%%([\w.]+)%%/g, (m, k) => flat[k] ?? m);
+  // add intrinsic width/height to <img> tags (from img-dims.json) so the layout never shifts while images load
+  let dims: Record<string, [number, number]> = {};
+  try { dims = JSON.parse(readFileSync(resolve(root, "img-dims.json"), "utf8")); } catch { /* run scripts/img_dims.py */ }
+  const sized = (html: string) =>
+    html.replace(/<img\b([^>]*?)(\s*\/?)>/g, (m, attrs: string, end: string) => {
+      if (/\s(width|height)=/.test(attrs)) return m;
+      const src = /\ssrc="([^"]+)"/.exec(attrs)?.[1];
+      const d = src && dims[src];
+      return d ? `<img${attrs} width="${d[0]}" height="${d[1]}"${end}>` : m;
+    });
   return {
     name: "shotlin-html-includes",
-    transformIndexHtml: { order: "pre", handler: (html) => inc(html) },
+    transformIndexHtml: { order: "pre", handler: (html) => sized(tokens(inc(html))) },
     handleHotUpdate({ file, server }) {
       if (file.includes(`${sep}partials${sep}`) || file.includes("/partials/")) server.ws.send({ type: "full-reload" });
     },

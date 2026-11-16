@@ -1,0 +1,14 @@
+{
+  "name": "Shotlin — App, SaaS & Website Development",
+  "short_name": "Shotlin",
+  "description": "Product studio in Kolkata building apps, SaaS, AI agents and websites for startups.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#07060f",
+  "theme_color": "#07060f",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

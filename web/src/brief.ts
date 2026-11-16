@@ -4,11 +4,11 @@
  */
 import { gsap, $, $$, reduced, lenis, bindCursor } from "./core";
 import { botSVG } from "./bot";
+import { waLink, gmailLink, mailtoLink } from "./config";
 
 type Opt = { v: string; icon?: string; hint?: string; say?: string };
 type Step = { key: string; label: string; q: string; bot: string; multi?: boolean; opts?: Opt[]; kind?: "range" | "form" | "review" };
 
-const WA = "916297831930";
 const STEPS: Step[] = [
   { key: "type", label: "Build", q: "What are we building?", multi: true, bot: "Hi! I'm Shotbot. Let's write your brief in 30 seconds. What are we building? Pick as many as you like.",
     opts: [
@@ -36,6 +36,7 @@ const STEPS: Step[] = [
 export function initBrief() {
   const el = document.createElement("div");
   el.className = "bm";
+  el.setAttribute("data-nosnippet", "");
   el.setAttribute("role", "dialog");
   el.setAttribute("aria-modal", "true");
   el.setAttribute("aria-label", "Start a project");
@@ -107,7 +108,7 @@ export function initBrief() {
         <p class="bm__who"><b>${data.name || "You"}</b>${data.contact ? ` · ${data.contact}` : ""}</p>
         ${data.idea ? `<blockquote>“${data.idea}”</blockquote>` : ""}
         <div class="bm__send"><button type="button" class="btn btn--primary btn--lg" data-send="wa"><span>Send on WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <button type="button" class="btn btn--ghost btn--lg" data-send="mail"><span>Send by email</span></button></div>
+        <button type="button" class="btn btn--ghost btn--lg" data-send="mail"><span>Write it in Gmail</span></button></div>
         <p class="mono bm__fine">No spam, no sales team. Just the founders.</p></div>`;
     } else body = `<div class="bm__opts${s.opts?.[0]?.icon ? " bm__opts--grid" : ""}">${optHTML(s)}</div>`;
     stage.innerHTML = `<p class="mono bm__k">Step ${i + 1} of ${STEPS.length}</p><h2 class="bm__q">${s.q}</h2>${body}`;
@@ -187,8 +188,9 @@ export function initBrief() {
 
   const send = (how: "wa" | "mail") => {
     const text = message();
-    if (how === "wa") window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-    else location.href = `mailto:hello@shotlin.in?subject=${encodeURIComponent("Project brief from " + data.name)}&body=${encodeURIComponent(text)}`;
+    const subject = `Project brief from ${data.name}`;
+    if (how === "wa") window.open(waLink(text), "_blank", "noopener");
+    else if (!window.open(gmailLink(subject, text), "_blank", "noopener")) location.href = mailtoLink(subject, text);
     talk("Sent! A founder will reply within one working day. 🎉");
     if (!reduced) {
       const burst = document.createElement("div");

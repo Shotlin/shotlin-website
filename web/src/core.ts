@@ -4,6 +4,7 @@ import { SplitText } from "gsap/SplitText";
 import { Flip } from "gsap/Flip";
 import Lenis from "lenis";
 import { initElementsFx } from "./elements-fx";
+import { waLink, gmailLink, mailtoLink } from "./config";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, Flip);
 export { gsap, ScrollTrigger, SplitText, Flip };
@@ -134,9 +135,12 @@ export function countUp(els: HTMLElement[]) {
   els.forEach((el) => {
     const end = Number(el.dataset.count);
     const o = { v: 0 };
-    gsap.to(o, { v: end, duration: reduced ? 0 : 1.8, ease: "power3.out", onUpdate: () => (el.textContent = String(Math.round(o.v))) });
+    // the real number stays in the DOM (sr-only text); only the --n counter animates, drawn by CSS
+    gsap.to(o, { v: end, duration: reduced ? 0 : 1.8, ease: "power3.out", onUpdate: () => el.style.setProperty("--n", String(Math.round(o.v))), onComplete: () => el.style.setProperty("--n", String(end)) });
   });
 }
+/** counters start at 0 visually (text content is untouched, so crawlers and screen readers read the real value) */
+$$("[data-count]").forEach((el) => el.style.setProperty("--n", reduced ? el.dataset.count! : "0"));
 /** run fn once when el first becomes visible — independent of pins and scroll math */
 export function onceVisible(el: Element, fn: () => void, margin = "0px 0px -12% 0px") {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.disconnect(); fn(); } }), { rootMargin: margin });
@@ -265,7 +269,7 @@ brief?.addEventListener("submit", (e) => {
   if (!name) { err.textContent = "Add your name so we know who to reply to."; nameEl.focus(); return; }
   err.textContent = "";
   const text = [`Hi Shotlin! I'm ${name}.`, types.length ? `I want to build: ${types.join(", ")}.` : "", budget ? `Budget: ${budget}.` : "", msg ? `About the idea: ${msg}` : ""].filter(Boolean).join("\n");
-  window.open(`https://wa.me/916297831930?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  window.open(waLink(text), "_blank", "noopener");
 });
 
 /* ---------------- CTA band, footer, mobile CTA ---------------- */

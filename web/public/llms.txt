@@ -1,0 +1,38 @@
+# Shotlin
+
+> Shotlin is a product studio in Kolkata, India, founded by Sayan Mondal and Souvik. It designs, builds and launches mobile apps (Flutter), SaaS platforms, AI agents and SEO-first websites for startups, and deploys them on infrastructure the client owns. 150+ projects shipped. Sister company: Opslin, a VPS deployment platform.
+
+## Key facts
+- Company: Shotlin (Shotlin Studio) — product studio, Kolkata, West Bengal, India. Works with clients across India and worldwide.
+- Founders: Sayan Mondal (Founder; engineering, cloud, DevOps) and Souvik (Co-founder, COO and Chief Engineer).
+- Contact: hello@shotlin.in · WhatsApp +91 70745 02635 · https://shotlin.in/contact/
+- Shipped products include: Bakaloo (grocery quick commerce, Surat), FreshCart (fresh meat & fish delivery, Hyderabad), Dealker (electronics marketplace, Delhi), LNDRY (garment-care marketplace and POS, Pune), Radha (retail inventory AI), Jimmy & Wax (D2C store app), Opslin (deployment platform), Rustbloom (2.5D game).
+- Stack: Flutter, Next.js, React, Node.js, PostgreSQL, Docker, Go, LLM agents, RAG, MCP.
+
+## Services
+- [Services overview](https://shotlin.in/services/): all six services
+- [Mobile app development in Kolkata](https://shotlin.in/services/mobile-app-development-kolkata/): Android and iOS apps for startups
+- [Flutter app development](https://shotlin.in/services/flutter-app-development/): one codebase, two app stores
+- [SaaS development](https://shotlin.in/services/saas-development/): multi-tenant platforms, dashboards, POS and CRM
+- [AI agent development](https://shotlin.in/services/ai-agent-development/): WhatsApp AI, RAG and MCP servers
+- [DevOps and cloud deployment](https://shotlin.in/services/devops-cloud-deployment/): Docker, CI/CD and servers you own
+- [Website development and SEO](https://shotlin.in/services/website-development-seo/): fast, animated, SEO-first websites
+
+## Products and projects
+- [Launch kits](https://shotlin.in/launch-kits/): proven apps rebranded for your startup (grocery delivery, marketplace, laundry and POS, retail AI, D2C)
+- [Custom builds and projects](https://shotlin.in/custom/): case studies with screenshots
+
+## Articles
+- [Launch kit vs custom build](https://shotlin.in/blog/launch-kit-vs-custom-build/)
+- [What decides the cost of building an app in India](https://shotlin.in/blog/what-decides-app-development-cost/)
+- [Why we deploy every client product on servers they own](https://shotlin.in/blog/own-your-servers/)
+- [Why we build startup apps in Flutter](https://shotlin.in/blog/why-we-build-startup-apps-in-flutter/)
+- [Grocery delivery app launch checklist](https://shotlin.in/blog/grocery-delivery-app-launch-checklist/)
+- [What is an MCP server](https://shotlin.in/blog/what-is-an-mcp-server/)
+
+## Profiles
+- LinkedIn: https://www.linkedin.com/company/shotlin/
+- Instagram: https://www.instagram.com/shotlin_official/
+- Sayan Mondal: https://www.sayanthecoder.in/ · https://www.linkedin.com/in/sayanthe-coder/
+- Souvik: https://souvikthecoder.in/ · https://www.linkedin.com/in/souvik-kumar-barai-994127282/
+- Opslin: https://www.opslin.com/

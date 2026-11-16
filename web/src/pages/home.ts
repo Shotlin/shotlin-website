@@ -190,7 +190,7 @@ export default function home() {
   /* ---------------- Odometer (rolling digits) ---------------- */
   const odometer = (el: HTMLElement, digits: number) => {
     // mechanical counter: every wheel rolls continuously (0-9 plus a trailing 0 so 9 -> 0 wraps seamlessly)
-    el.innerHTML = Array.from({ length: digits }, () => `<span class="odo__col"><span class="odo__strip">${"01234567890".split("").map((d) => `<i>${d}</i>`).join("")}</span></span>`).join("");
+    el.innerHTML = Array.from({ length: digits }, () => `<span class="odo__col"><span class="odo__strip">${"01234567890".split("").map((d) => `<i data-d="${d}"></i>`).join("")}</span></span>`).join("");
     const cols = $$(".odo__col", el), strips = $$(".odo__strip", el);
     return (v: number) => {
       v = Math.max(0, v);

@@ -84,7 +84,7 @@ POSTS = [
                ("h2", "What it means for your budget"),
                ("p", "Fewer duplicated screens, one QA pass per feature and a shared design system. For most startups that means less to build now and less to maintain later."),
                ("cta", "Planning an Android and iOS app? Tell us about it — we'll suggest the right stack in the first call.")]),
-    dict(slug="grocery-delivery-app-launch-checklist", title="Launching a grocery delivery app in India: the complete checklist",
+    dict(slug="grocery-delivery-app-launch-checklist", title="Grocery delivery app launch checklist for India",
          desc="The apps, operations, payments and launch-week steps behind a quick-commerce grocery app — from a team that has shipped them.",
          tag="Launch", mins=6, img="/img/blog/grocery-delivery-app-launch-checklist.webp",
          takeaways=["A grocery business usually needs four apps: customer, store, rider and admin.",

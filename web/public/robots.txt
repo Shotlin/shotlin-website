@@ -1,4 +1,30 @@
+# Shotlin — https://shotlin.in
+# Everything public is open to search engines and AI search crawlers so Shotlin can be found and cited.
+
 User-agent: *
+Allow: /
+
+# AI search crawlers (power ChatGPT Search, Claude and Perplexity answers)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Training crawlers — allowed by choice (change to Disallow: / to opt out; this does not affect Google Search)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://shotlin.in/sitemap.xml

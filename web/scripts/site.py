@@ -10,10 +10,14 @@ import os
 from html import escape
 from urllib.parse import quote
 
-SITE = "https://shotlin.in"
-WA = "https://wa.me/916297831930"
-UPDATED = "2026-11-15"
+from seo import (SITE, EMAIL, WA, WA_DISPLAY, TEL, FOUNDER_WA, FOUNDER_DISPLAY, FOUNDER_TEL, S, ORG_ID, WEBSITE_ID, SAYAN_ID, SOUVIK_ID,
+                 TODAY, FIRST_PUBLISHED, SERVICES, gmail, mailto, organization, website, person_sayan, person_souvik,
+                 faq_ld, service_ld, json_ld, HOME_FAQ)
+from seo_pages import PAGES as SVC_PAGES, HUB as SVC_HUB
+
+UPDATED = TODAY
 PAGES: list[str] = []
+LASTMOD: dict[str, str] = {}
 
 ICONS = {
     "store": "M4 9l1.5-5h13L20 9M4 9h16M4 9v11h16V9M9 20v-6h6v6",
@@ -62,32 +66,49 @@ def wa(text: str) -> str:
     return f"{WA}?text={quote(text)}"
 
 
-def page(path: str, title: str, desc: str, body: str, page_id: str, ld: list | None = None, og_img="/img/hero/og.jpg", kw="", hello="") -> None:
+def page(path: str, title: str, desc: str, body: str, page_id: str, ld: list | None = None, og_img="/img/hero/og.jpg", kw="", hello="",
+         crumb: str = "", noindex: bool = False, modified: str = "") -> None:
     url = SITE + path
     crumbs = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}]
     parts = [p for p in path.strip("/").split("/") if p]
     acc = ""
     for i, p in enumerate(parts):
         acc += "/" + p
-        crumbs.append({"@type": "ListItem", "position": i + 2, "name": p.replace("-", " ").title(), "item": SITE + acc + "/"})
+        last = i == len(parts) - 1
+        name = (crumb if (last and crumb) else p.replace("-", " ").title())
+        crumbs.append({"@type": "ListItem", "position": i + 2, "name": name, "item": SITE + acc + "/"})
     graph = [{"@type": "BreadcrumbList", "itemListElement": crumbs}] if parts else []
+    if not noindex:
+        graph.append({"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc, "inLanguage": "en-IN",
+                      "isPartOf": {"@id": WEBSITE_ID}, "about": {"@id": ORG_ID}, "dateModified": modified or TODAY})
     graph += ld or []
-    ld_html = ""
-    if graph:
-        ld_html = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>"
+    ld_html = json_ld(graph) if graph else ""
     kw_html = f'\n  <meta name="keywords" content="{escape(kw)}" />' if kw else ""
+    is_post = page_id == "post"
+    og_abs = og_img if og_img.startswith("http") else SITE + og_img
+    dims = '\n  <meta property="og:image:width" content="1200" />\n  <meta property="og:image:height" content="630" />' if og_img == "/img/hero/og.jpg" else ""
+    article = (f'\n  <meta property="article:published_time" content="{FIRST_PUBLISHED}" />\n  <meta property="article:modified_time" content="{modified or TODAY}" />'
+               f'\n  <meta property="article:author" content="{S["sayanSite"]}" />') if is_post else ""
+    robots = '<meta name="robots" content="noindex, follow" />' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />'
+    canon = "" if noindex else f'\n  <link rel="canonical" href="{url}" />\n  <link rel="alternate" hreflang="en-IN" href="{url}" />\n  <link rel="alternate" hreflang="x-default" href="{url}" />'
     html = f"""<!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <!-- @include head.html -->
   <title>{escape(title)}</title>
   <meta name="description" content="{escape(desc)}" />{kw_html}
-  <link rel="canonical" href="{url}" />
-  <meta property="og:type" content="{'article' if page_id == 'post' else 'website'}" />
+  {robots}{canon}
+  <meta property="og:type" content="{'article' if is_post else 'website'}" />
   <meta property="og:url" content="{url}" />
   <meta property="og:title" content="{escape(title)}" />
   <meta property="og:description" content="{escape(desc)}" />
-  <meta property="og:image" content="{SITE}{og_img}" />
+  <meta property="og:image" content="{og_abs}" />{dims}
+  <meta property="og:image:alt" content="{escape(title)}" />{article}
+  <meta name="twitter:title" content="{escape(title)}" />
+  <meta name="twitter:description" content="{escape(desc)}" />
+  <meta name="twitter:image" content="{og_abs}" />
+  <meta name="geo.region" content="IN-WB" />
+  <meta name="geo.placename" content="Kolkata" />
   {ld_html}
 </head>
 <body data-page="{page_id}"{(' data-bot-hello="' + escape(hello) + '"') if hello else ""}>
@@ -111,6 +132,7 @@ def page(path: str, title: str, desc: str, body: str, page_id: str, ld: list | N
         f.write(html)
     if page_id != "404":
         PAGES.append(path)
+        LASTMOD[path] = modified or TODAY
 
 
 def phero(kicker: str, h1: str, sub: str, extra: str = "", cls: str = "") -> str:
@@ -347,7 +369,7 @@ def build_kits_index():
     ld = [f_ld, {"@type": "ItemList", "name": "Shotlin launch kits", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/launch-kits/{k['slug']}/", "name": k["name"] + " launch kit"} for i, k in enumerate(KITS)]}]
     page("/launch-kits/", "Prebuilt App & SaaS Launch Kits for Startups | Shotlin",
-         "Prebuilt grocery delivery, marketplace, laundry POS, retail AI and D2C app kits — proven in production and rebranded for your startup. Android, iOS, web and admin included.",
+         "Prebuilt grocery delivery, marketplace, laundry POS, retail AI and D2C app kits — proven in production and rebranded for your startup.",
          body, "kits", ld, hello="Welcome to the launch kits! Every one of these already runs a real business.", kw="prebuilt app for startups, grocery delivery app script, marketplace app development, laundry app with POS, white label app India, SaaS for startups")
 
 
@@ -418,8 +440,8 @@ def build_kit(k: dict, idx: int):
     ld = [{"@type": "Service", "name": f"{k['name']} launch kit", "serviceType": "App development", "description": k["tagline"] + " " + " ".join(k["points"]),
            "provider": {"@type": "Organization", "name": "Shotlin", "url": SITE + "/"}, "areaServed": "Worldwide",
            "url": f"{SITE}/launch-kits/{k['slug']}/"}]
-    page(f"/launch-kits/{k['slug']}/", f"{k['name']} App Launch Kit — Prebuilt & Rebranded | Shotlin",
-         f"{k['tagline']} {k['points'][0]} Android, iOS, web and admin — proven in production at {k['brand']}.",
+    page(f"/launch-kits/{k['slug']}/", f"{k['name']} Launch Kit — Prebuilt App | Shotlin",
+         f"{k['tagline']} Android, iOS, web and admin included — proven in production at {k['brand']}.",
          body, "kit", ld, hello="This kit is live in production. Scroll to see what is inside.", kw=f"{k['name'].lower()} app, {k['name'].lower()} app development, prebuilt {k['name'].lower()} solution, startup app India")
 
 
@@ -492,8 +514,128 @@ def build_custom():
     ld = [f_ld, {"@type": "Service", "name": "Custom app and software development", "serviceType": "Software development",
                  "provider": {"@type": "Organization", "name": "Shotlin", "url": SITE + "/"}, "areaServed": "Worldwide"}]
     page("/custom/", "Custom App, SaaS & Website Development from Scratch | Shotlin",
-         "Tailor-made Android and iOS apps, SaaS platforms, POS and CRM systems, websites and AI agents — designed and engineered from scratch by Shotlin. See Bakaloo, LNDRY, Dealker and more.",
+         "Custom Android and iOS apps, SaaS, POS, CRM, websites and AI agents built from scratch by Shotlin. See Bakaloo, LNDRY, Dealker and more.",
          body, "custom", ld, hello="Custom builds: your idea, engineered from scratch. Let me show you our work.", kw="custom app development, custom software development India, SaaS development company, Flutter app development, POS development, AI agent development")
+
+
+# =====================================================================
+# SERVICES (SEO landing pages, copy in seo_pages.py)
+# =====================================================================
+def _proj(name: str) -> dict:
+    return next(p for p in PROJECTS if p["name"] == name)
+
+
+def proof_cards(names: list[str]) -> str:
+    out = ""
+    for n in names:
+        p = _proj(n)
+        vis = "".join(shot(s, a, a, f"pv{j+1}") for j, (s, a) in enumerate(p["shots"]))
+        out += f"""
+        <article class="pj" style="--accent:{p['accent']};--fg:{p.get('fg', '#fff')}">
+          <a class="pj__media" href="{p['link']}" target="_blank" rel="noopener" aria-label="{escape(p['name'])} case study"><div class="pj__vis pj__vis--{len(p['shots'])}">{vis}</div></a>
+          <div class="pj__body">
+            <div class="pj__top">{brand_mark(p)}<span class="mono pj__meta">{escape(p['meta'])}</span></div>
+            {numbered(p['points'][:3], 'nlist nlist--sm')}
+            <a class="link-arrow" href="{p['link']}" target="_blank" rel="noopener">{escape(p['name'])} case study <span>↗</span></a>
+          </div>
+        </article>"""
+    return out
+
+
+def build_services():
+    by_slug = {sp["slug"]: sp for sp in SVC_PAGES}
+    # ---- hub ----
+    cards = ""
+    for i, sp in enumerate(SVC_PAGES):
+        cards += f"""
+        <a class="svcard" href="/services/{sp['slug']}/" data-cursor="Open">
+          <span class="svcard__ico">{icon(sp['icon'])}</span>
+          <span class="mono svcard__n">{i+1:02d}</span>
+          <h2>{escape(sp['name'])}</h2>
+          <p>{escape(sp['sub'])}</p>
+          <i class="svcard__go" aria-hidden="true">→</i>
+        </a>"""
+    hub_faq, hub_faq_ld = faq([
+        ("What services does Shotlin offer?", "Mobile app development in Flutter, SaaS and web platforms, AI agents and automation, DevOps and cloud deployment, and SEO-first websites. We also offer launch kits — proven products rebranded for your startup."),
+        ("Where is Shotlin based?", "Shotlin is a product studio in Kolkata, West Bengal, India, working with startups and brands across India and worldwide."),
+        ("Who will I work with?", "Directly with the founders, Sayan Mondal and Souvik. There are no account managers in between."),
+        ("How do I get a quote?", f"Book a free 30-minute call, WhatsApp {WA_DISPLAY} or email {EMAIL}. We send a written scope, timeline and fixed quote after the call."),
+    ], title='Services <span class="serif">questions.</span>')
+    hub_body = phero("Services · Kolkata → worldwide", SVC_HUB["h1"], SVC_HUB["sub"], f"""      <div class="phero__ctas" data-up>
+        <a href="/contact/" class="btn btn--primary magnetic" data-open-brief><span>Start a project</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/launch-kits/" class="btn btn--ghost magnetic"><span>See launch kits</span></a>
+      </div>""")
+    hub_body += f"""    <section class="answer"><p class="answer__t">Shotlin is a software development company in Kolkata, India. We design, build and launch mobile apps, SaaS platforms, AI agents and websites for startups — and run the cloud infrastructure behind them. Two founders, 150+ projects shipped, one team that owns the outcome.</p></section>
+    <section class="svchub">
+      <div class="svchub__grid">{cards}
+      </div>
+      <div class="svchub__more">
+        <a class="mini" href="/launch-kits/" style="--accent:#c8ff2e"><span class="mono">Start from a product</span><b>Launch kits</b><i>→</i></a>
+        <a class="mini" href="/custom/" style="--accent:#38d6ff"><span class="mono">Built from scratch</span><b>Custom builds &amp; projects</b><i>→</i></a>
+        <a class="mini" href="/blog/" style="--accent:#ff5cc8"><span class="mono">Guides</span><b>Articles for founders</b><i>→</i></a>
+      </div>
+    </section>
+""" + hub_faq
+    page("/services/", SVC_HUB["title"], SVC_HUB["desc"], hub_body, "services",
+         [hub_faq_ld, {"@type": "CollectionPage", "@id": SITE + "/services/#collection", "name": "Shotlin services", "url": SITE + "/services/", "about": {"@id": ORG_ID},
+                       "hasPart": [{"@type": "Service", "name": sp["name"], "url": f"{SITE}/services/{sp['slug']}/"} for sp in SVC_PAGES]}],
+         hello="Six ways we can help. Pick one and I'll show you what we've shipped.", crumb="Services",
+         kw="software development company Kolkata, app development services, SaaS development, AI agent development, DevOps services")
+    # ---- detail pages ----
+    for sp in SVC_PAGES:
+        feats = "".join(f'<article class="feat">{icon(ic)}<h3>{escape(t)}</h3><p>{escape(d)}</p></article>' for ic, t, d in sp["get"])
+        steps = "".join(f'<li><span class="mono">{i+1:02d}</span>{escape(t)}</li>' for i, t in enumerate(sp["steps"]))
+        chips = "".join(f"<li>{escape(c)}</li>" for c in sp["stack"])
+        f_html, f_ld = faq(sp["faq"])
+        rel = "".join(f'<a class="mini" href="/services/{r}/" style="--accent:#c8ff2e"><span class="mono">Related service</span><b>{escape(by_slug[r]["name"])}</b><i>→</i></a>' for r in sp["related"])
+        post = next((q for q in POSTS if q["slug"] == sp.get("post")), None)
+        if post:
+            rel += f'<a class="mini" href="/blog/{post["slug"]}/" style="--accent:#ff5cc8"><span class="mono">Read the guide</span><b>{escape(post["title"])}</b><i>→</i></a>'
+        body = phero(sp["kicker"], sp["h1"], sp["sub"], f"""      <div class="phero__ctas" data-up>
+        <a href="/contact/" class="btn btn--primary magnetic" data-open-brief data-cursor="Let's talk"><span>Get a free quote</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="{wa(f"Hi Shotlin! I'm looking for {sp['name'].lower()}.")}" target="_blank" rel="noopener" class="btn btn--ghost magnetic"><span>WhatsApp a founder</span></a>
+      </div>""")
+        body += f"""    <section class="answer"><p class="answer__t">{escape(sp['answer'])}</p></section>
+
+    <section class="feats">
+      <div class="sec-head">
+        <p class="mono kicker">What you get</p>
+        <h2 class="h2 split">What's included in our <span class="serif">{escape(sp['name'].lower())}.</span></h2>
+      </div>
+      <div class="feats__grid">{feats}</div>
+    </section>
+
+    <section class="svsteps">
+      <div class="svsteps__head">
+        <p class="mono kicker">How it works</p>
+        <h2 class="h2 split" data-bot="Four steps, a written plan and a fixed quote before we start.">How a project <span class="serif">works.</span></h2>
+      </div>
+      <ol class="svsteps__list">{steps}</ol>
+    </section>
+
+    <section class="projects svproof">
+      <div class="sec-head">
+        <p class="mono kicker">Proof</p>
+        <h2 class="h2 split">Products we've <span class="serif">shipped.</span></h2>
+        <p class="sec-head__sub">Real apps with real users. See all of them on our <a class="u" href="/custom/">custom builds</a> page.</p>
+      </div>
+      <div class="pjgrid pjgrid--3">{proof_cards(sp['proof'])}
+      </div>
+    </section>
+
+    <section class="svstack">
+      <p class="mono kicker">Technology we use</p>
+      <ul class="chips chips--lg">{chips}</ul>
+    </section>
+""" + f_html + f"""
+    <section class="others">
+      <p class="mono kicker">Keep exploring</p>
+      <div class="others__row">{rel}</div>
+    </section>
+"""
+        page(f"/services/{sp['slug']}/", sp["title"], sp["desc"], body, "service",
+             [f_ld, service_ld(sp["name"], sp["slug"], sp["desc"])], hello=f"{sp['name']}: here's what we ship, and the products that prove it.",
+             crumb=sp["name"], kw=sp["kw"])
 
 
 # =====================================================================
@@ -518,10 +660,10 @@ def build_about():
     </section>
 
     <section class="nums" aria-label="Shotlin in numbers">
-      <div class="num"><b data-count="2">0</b><span>founders, zero middlemen</span></div>
-      <div class="num"><b data-count="2">0</b><span>companies — Shotlin &amp; Opslin</span></div>
-      <div class="num"><b><span data-count="150">0</span>+</b><span>projects shipped</span></div>
-      <div class="num"><b data-count="4">0</b><span>cities live</span></div>
+      <div class="num"><b class="cnt" data-count="2"><span class="sr-only">2</span></b><span>founders, zero middlemen</span></div>
+      <div class="num"><b class="cnt" data-count="2"><span class="sr-only">2</span></b><span>companies — Shotlin &amp; Opslin</span></div>
+      <div class="num"><b><span class="cnt" data-count="150"><span class="sr-only">150</span></span>+</b><span>projects shipped</span></div>
+      <div class="num"><b class="cnt" data-count="4"><span class="sr-only">4</span></b><span>cities live</span></div>
     </section>
 
     <section class="people">
@@ -537,7 +679,7 @@ def build_about():
           <p class="roles roles--lg" data-roles="Founder|DevOps engineer|Cloud architect|App developer"><span>Founder</span></p>
           <p class="person__bio">Founder of Shotlin and Opslin. Owns architecture, cloud and the systems that keep products alive at 2 a.m.</p>
           <ul class="chips"><li>Next.js</li><li>Flutter</li><li>Go</li><li>Docker / CI</li><li>AI agents</li><li>Unity</li></ul>
-          <div class="person__links"><a href="https://www.sayanthecoder.in/" target="_blank" rel="noopener" class="link-arrow">sayanthecoder.in <span>↗</span></a><a href="https://www.linkedin.com/in/sayanthe-coder/" target="_blank" rel="noopener" class="link-arrow">LinkedIn <span>↗</span></a></div>
+          <div class="person__links"><a href="{S['sayanSite']}" target="_blank" rel="me noopener" class="link-arrow">Sayan Mondal, Founder — sayanthecoder.in <span>↗</span></a><a href="{S['sayanLinkedin']}" target="_blank" rel="me noopener" class="link-arrow">LinkedIn <span>↗</span></a><a href="{S['sayanInstagram']}" target="_blank" rel="me noopener" class="link-arrow">Instagram <span>↗</span></a></div>
         </div>
       </article>
       <article class="person person--fire person--rev" id="souvik">
@@ -548,7 +690,7 @@ def build_about():
           <p class="roles roles--lg" data-roles="Co-founder &amp; COO|Chief engineer|Operator|Coder|Product lead"><span>Co-founder &amp; COO</span></p>
           <p class="person__bio">Co-founder, COO and chief engineer. Decides what to build, writes the code, and runs delivery until it ships — and keeps running.</p>
           <ul class="chips"><li>Flutter</li><li>AI &amp; MCP</li><li>Architecture</li><li>Three.js</li><li>Operations</li></ul>
-          <div class="person__links"><a href="https://souvikthecoder.in/" target="_blank" rel="noopener" class="link-arrow">souvikthecoder.in <span>↗</span></a><a href="{WA}" target="_blank" rel="noopener" class="link-arrow">WhatsApp <span>↗</span></a></div>
+          <div class="person__links"><a href="{S['souvikSite']}" target="_blank" rel="me noopener" class="link-arrow">Souvik, Founder &amp; COO — souvikthecoder.in <span>↗</span></a><a href="{S['souvikLinkedin']}" target="_blank" rel="me noopener" class="link-arrow">LinkedIn <span>↗</span></a><a href="{S['souvikInstagram']}" target="_blank" rel="me noopener" class="link-arrow">Instagram <span>↗</span></a></div>
         </div>
       </article>
     </section>
@@ -580,12 +722,49 @@ def build_about():
       </div>
     </section>
 """
-    ld = [{"@type": "AboutPage", "url": SITE + "/about/", "name": "About Shotlin", "about": {"@type": "Organization", "name": "Shotlin", "url": SITE + "/"}},
-          {"@type": "Person", "name": "Sayan Mondal", "jobTitle": "Founder", "worksFor": {"@type": "Organization", "name": "Shotlin"}, "url": "https://www.sayanthecoder.in/", "image": SITE + "/img/founders/sayan_park.webp"},
-          {"@type": "Person", "name": "Souvik", "jobTitle": "Co-founder, COO & Chief Engineer", "worksFor": {"@type": "Organization", "name": "Shotlin"}, "url": "https://souvikthecoder.in/", "image": SITE + "/img/founders/souvik_office.webp"}]
-    page("/about/", "About Shotlin — App & Software Studio Founded by Sayan Mondal & Souvik",
-         "Shotlin is a product studio in Kolkata founded by Sayan Mondal and Souvik. We design and develop apps, SaaS and websites that scale — and run Opslin, our own deployment platform.",
+    ld = [organization(full_founders=False), person_sayan(), person_souvik(),
+          {"@type": "AboutPage", "@id": SITE + "/about/#aboutpage", "url": SITE + "/about/", "name": "About Shotlin", "about": {"@id": ORG_ID}, "mainEntity": {"@id": ORG_ID}}]
+    page("/about/", "About Shotlin — Founded by Sayan Mondal & Souvik",
+         "Shotlin is a Kolkata product studio founded by Sayan Mondal and Souvik. We build apps, SaaS and websites — 150+ shipped — and run Opslin, our deployment platform.",
          body, "about", ld, hello="This is my family: two founders, two companies, one standard.", og_img="/img/founders/sayan_park.webp")
+
+
+# =====================================================================
+# CONTACT helpers: Gmail templates + social profiles
+# =====================================================================
+MAIL_TEMPLATES = [
+    ("Launch kit enquiry", "Start from a proven product — grocery, marketplace, laundry POS, retail AI or D2C.", "Launch kit enquiry — [kit name]",
+     "Hi Shotlin team,\n\nI'm interested in a launch kit.\n\nKit I like: [grocery / marketplace / laundry & POS / retail AI / D2C store]\nMy business: [one line]\nCity / market: [city]\nBudget range: [e.g. ₹1–5L]\nWhen I want to launch: [month]\n\nCould we have a 30-minute call this week?\n\nThanks,\n[Your name]"),
+    ("Custom app or SaaS", "A mobile app, web platform or dashboard built around your idea.", "Project enquiry — [app / SaaS / website]",
+     "Hi Shotlin team,\n\nI'd like to build [describe your idea in one or two lines].\n\nWho it's for: [customers]\nPlatforms: [Android / iOS / web]\nMust-have features: [3 bullet points]\nBudget range: [e.g. ₹5–15L]\nTimeline: [month]\n\nCould we schedule a discovery call?\n\nThanks,\n[Your name]"),
+    ("AI agent or automation", "WhatsApp AI, RAG over your data, MCP servers and workflow automation.", "AI agent / automation enquiry",
+     "Hi Shotlin team,\n\nI want to automate [process] with an AI agent.\n\nChannel: [WhatsApp / website / internal tool]\nData it should use: [catalogue / documents / CRM]\nHuman handover needed: [yes / no]\n\nCan you tell me what is possible and how you'd approach it?\n\nThanks,\n[Your name]"),
+    ("Partnership or press", "Agency collaborations, guest posts, podcasts and interviews.", "Partnership / collaboration with Shotlin",
+     "Hi Shotlin team,\n\nI'm [name] from [company / publication].\n\nI'd love to talk about: [partnership / guest post / interview / podcast].\nLink to our work: [url]\n\nLooking forward to hearing from you.\n\n[Your name]"),
+]
+
+
+def mail_cards() -> str:
+    out = ""
+    for i, (t, d, subj, body) in enumerate(MAIL_TEMPLATES):
+        out += f"""
+        <article class="mt">
+          <span class="mono mt__n">{i+1:02d}</span>
+          <h3>{escape(t)}</h3>
+          <p>{escape(d)}</p>
+          <a class="btn btn--light btn--sm magnetic" href="{gmail(subj, body)}" target="_blank" rel="noopener"><span>Write in Gmail</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="mt__alt mono" href="{mailto(subj, body)}">or open your mail app</a>
+        </article>"""
+    return out
+
+
+def social_items() -> str:
+    items = [("Shotlin on LinkedIn", S["linkedin"]), ("Shotlin on Instagram", S["instagram"]),
+             ("Sayan Mondal on LinkedIn", S["sayanLinkedin"]), ("Sayan on Instagram", S["sayanInstagram"]),
+             ("Souvik on LinkedIn", S["souvikLinkedin"]), ("Souvik on Instagram", S["souvikInstagram"]),
+             ("sayanthecoder.in — Sayan's portfolio", S["sayanSite"]), ("souvikthecoder.in — Souvik's portfolio", S["souvikSite"]),
+             ("Opslin — our deployment platform", S["opslin"])]
+    return "".join(f'<li><a href="{u}" target="_blank" rel="me noopener">{escape(n)} <span>↗</span></a></li>' for n, u in items)
 
 
 # =====================================================================
@@ -601,9 +780,10 @@ def build_contact():
 
     <section class="contact" id="contact">
       <div class="contact__ways">
-        <a class="way way--wa magnetic" href="{wa("Hi Shotlin! I'd love to talk about a project.")}" target="_blank" rel="noopener">{icon('chat')}<span><small class="mono">WhatsApp · fastest</small><b>+91 62978 31930</b></span><i>↗</i></a>
-        <a class="way magnetic" href="mailto:hello@shotlin.in?subject=Project%20enquiry">{icon('receipt')}<span><small class="mono">Email</small><b>hello@shotlin.in</b></span><i>→</i></a>
-        <a class="way magnetic" href="tel:+916297831930">{icon('phone')}<span><small class="mono">Call</small><b>+91 62978 31930</b></span><i>→</i></a>
+        <a class="way way--wa magnetic" href="{wa("Hi Shotlin! I'd love to talk about a project.")}" target="_blank" rel="noopener">{icon('chat')}<span><small class="mono">WhatsApp · company line · fastest</small><b>{WA_DISPLAY}</b></span><i>↗</i></a>
+        <a class="way magnetic" href="{gmail('Project enquiry', MAIL_TEMPLATES[1][3])}" target="_blank" rel="noopener">{icon('receipt')}<span><small class="mono">Email · opens Gmail with the message written</small><b>{EMAIL}</b></span><i>→</i></a>
+        <a class="way magnetic" href="tel:{TEL}">{icon('phone')}<span><small class="mono">Call the studio</small><b>{WA_DISPLAY}</b></span><i>→</i></a>
+        <a class="way magnetic" href="{FOUNDER_WA}?text={quote("Hi Souvik! I found Shotlin and want to talk about a project.")}" target="_blank" rel="noopener">{icon('users')}<span><small class="mono">Founder direct · WhatsApp</small><b>{FOUNDER_DISPLAY}</b></span><i>↗</i></a>
         <div class="way way--loc">
           <div class="radar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
           <span><small class="mono">Studio</small><b>Kolkata, West Bengal, India</b><em class="mono">22.57° N · 88.36° E · <span data-clock>--:--</span> IST</em></span>
@@ -642,6 +822,21 @@ def build_contact():
       </form>
     </section>
 
+    <section class="mailbox" id="email" data-mailbox>
+      <div class="mailbox__head">
+        <p class="mono kicker">Write to us</p>
+        <h2 class="h2 split" data-bot="Pick a topic and Gmail opens with the email already written. Just fill the [brackets] and send.">Prefer email? <span class="hl">We'll write it for you.</span></h2>
+        <p class="sec-head__sub">Choose a topic: Gmail opens with the subject and message prepared. Not on Gmail? Every card has a mail-app link too.</p>
+      </div>
+      <div class="mailbox__grid">{mail_cards()}</div>
+      <p class="mailbox__note mono">All emails go to <a href="mailto:{EMAIL}">{EMAIL}</a> · a founder replies within one working day</p>
+    </section>
+
+    <section class="social-band" aria-label="Shotlin on social media">
+      <p class="mono kicker">Find us everywhere</p>
+      <ul class="social">{social_items()}</ul>
+    </section>
+
     <section class="next" data-next>
       <div class="dz" data-doodles="chat,spark,heart,eyes" aria-hidden="true"></div>
       <p class="mono kicker" data-bot="After you send a message: reply in a day, a call, then a written plan.">What happens next</p>
@@ -652,12 +847,10 @@ def build_contact():
       </ol>
     </section>
 """
-    ld = [{"@type": "ContactPage", "url": SITE + "/contact/", "name": "Contact Shotlin",
-           "mainEntity": {"@type": "Organization", "name": "Shotlin", "email": "hello@shotlin.in", "telephone": "+91-62978-31930",
-                          "address": {"@type": "PostalAddress", "addressLocality": "Kolkata", "addressRegion": "West Bengal", "addressCountry": "IN"},
-                          "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": "+91-62978-31930", "email": "hello@shotlin.in", "availableLanguage": ["English", "Hindi", "Bengali"]}}}]
-    page("/contact/", "Contact Shotlin — Book a Free Discovery Call for Your App or Website",
-         "Talk to the founders of Shotlin about your app, SaaS, website or AI project. WhatsApp +91 62978 31930 or email hello@shotlin.in — reply within one working day.",
+    ld = [{"@type": "ContactPage", "@id": SITE + "/contact/#contactpage", "url": SITE + "/contact/", "name": "Contact Shotlin", "about": {"@id": ORG_ID}, "mainEntity": {"@id": ORG_ID}},
+          organization(full_founders=False)]
+    page("/contact/", "Contact Shotlin — Free Call for Your App or Website",
+         f"Talk to Shotlin's founders about your app, SaaS, website or AI project. WhatsApp {WA_DISPLAY} or email {EMAIL} — we reply within a working day.",
          body, "contact", ld, hello="Fastest way to reach us? WhatsApp. Or fill the 30-second brief!")
 
 
@@ -734,9 +927,9 @@ def build_blog():
     </section>
 """ + ticker([t for t in TAGS] + ["Flutter", "Opslin", "MCP", "Quick commerce"])
     ld = [{"@type": "Blog", "name": "Shotlin Blog", "url": SITE + "/blog/", "publisher": {"@type": "Organization", "name": "Shotlin", "url": SITE + "/"},
-           "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{SITE}/blog/{p['slug']}/", "datePublished": UPDATED} for p in POSTS]}]
+           "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{SITE}/blog/{p['slug']}/", "datePublished": FIRST_PUBLISHED} for p in POSTS]}]
     page("/blog/", "Blog — App Development, SaaS, AI & Startup Notes | Shotlin",
-         "Practical notes on building apps, SaaS, AI agents and cloud infrastructure for startups: launch kits vs custom builds, app costs in India, Flutter, MCP servers and more.",
+         "Practical notes on building apps, SaaS and AI for startups: launch kits vs custom builds, app costs in India, Flutter, MCP servers and more.",
          body, "blog", ld, hello="Studio notes for founders. Short, honest, useful.",
          kw="app development blog, startup app development India, Flutter for startups, grocery delivery app checklist, MCP server, SaaS development")
 
@@ -781,11 +974,11 @@ def build_blog():
     </article>
 """
         authors = [{"@type": "Person", "name": "Sayan Mondal", "url": "https://www.sayanthecoder.in/"}, {"@type": "Person", "name": "Souvik", "url": "https://souvikthecoder.in/"}]
-        ld = [{"@type": "BlogPosting", "headline": p["title"], "description": p["desc"], "image": SITE + p["img"], "datePublished": UPDATED, "dateModified": UPDATED,
+        ld = [{"@type": "BlogPosting", "headline": p["title"], "description": p["desc"], "image": SITE + p["img"], "datePublished": FIRST_PUBLISHED, "dateModified": UPDATED,
                "author": authors, "publisher": {"@type": "Organization", "name": "Shotlin", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/favicon.svg"}},
                "mainEntityOfPage": url, "articleSection": p["tag"], "keywords": p["tag"]},
               {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]}]
-        page(f"/blog/{p['slug']}/", f"{p['title']} | Shotlin Blog", p["desc"], body, "post", ld, og_img=p["img"], hello="Grab a coffee — I'll keep my place on the headings while you read.")
+        page(f"/blog/{p['slug']}/", f"{p['title']} | Shotlin", p["desc"], body, "post", ld, og_img=p["img"], hello="Grab a coffee — I'll keep my place on the headings while you read.")
 
 
 
@@ -844,10 +1037,10 @@ def build_404():
       <a href="/" class="btn btn--primary magnetic"><span>Back to home</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </section>
 """
-    page("/404.html", "Page not found | Shotlin", "This page doesn't exist. Head back to Shotlin.", body, "404")
+    page("/404.html", "Page not found | Shotlin", "This page doesn't exist. Head back to Shotlin.", body, "404", noindex=True)
 
 
-def build_sitemap():
+def build_sitemap_old():
     urls = ["/"] + [p for p in PAGES if p != "/"]
     prio = lambda u: "1.0" if u == "/" else "0.9" if u in ("/launch-kits/", "/custom/", "/contact/", "/about/") else "0.7"
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -857,10 +1050,22 @@ def build_sitemap():
     open("public/robots.txt", "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 
 
+def build_sitemap():
+    pri = {"/": "1.0", "/services/": "0.9", "/launch-kits/": "0.9", "/custom/": "0.9", "/contact/": "0.8", "/about/": "0.8", "/blog/": "0.8"}
+    order = ["/"] + sorted([p for p in PAGES if p != "/"], key=lambda u: (0 if u in pri else 1 if u.startswith("/services/") else 2 if u.startswith("/launch-kits/") else 3 if u.startswith("/blog/") else 4, u))
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    for u in order:
+        pr = pri.get(u, "0.7" if u.startswith(("/services/", "/launch-kits/")) else "0.6" if u.startswith("/blog/") else "0.3")
+        xml += f"  <url><loc>{SITE}{u}</loc><lastmod>{LASTMOD.get(u, TODAY)}</lastmod><priority>{pr}</priority></url>\n"
+    xml += "</urlset>\n"
+    open("public/sitemap.xml", "w", encoding="utf-8").write(xml)
+
+
 if __name__ == "__main__":
     build_kits_index()
     for i, k in enumerate(KITS):
         build_kit(k, i)
+    build_services()
     build_custom()
     build_about()
     build_contact()
