@@ -10,14 +10,11 @@ const status = document.querySelector<HTMLElement>("[data-status]")!;
 const heading = document.querySelector<HTMLElement>("[data-heading]")!;
 const message = document.querySelector<HTMLElement>("[data-message]")!;
 const back = document.querySelector<HTMLAnchorElement>("[data-return]")!;
-const unlock = document.querySelector<HTMLFormElement>("[data-unlock]")!;
-const unlockButton = unlock.querySelector<HTMLButtonElement>("button")!;
 const fullScreen = matchMedia("(max-width: 599px), (pointer: coarse) and (max-height: 479px)");
 
 observePhoneFit(device, phone);
 
 function fail(detail: string) {
-  unlock.hidden = true;
   device.hidden = true;
   status.hidden = false;
   heading.textContent = "This demo is unavailable";
@@ -25,7 +22,7 @@ function fail(detail: string) {
   back.hidden = false;
 }
 
-async function boot(password?: string) {
+async function boot() {
   const token = new URL(location.href).searchParams.get("id");
   const business = location.pathname.match(/^\/fullmart\/demo\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/)?.[1];
   if (!business && (!token || !/^[a-f0-9]{48}$/.test(token))) {
@@ -35,21 +32,12 @@ async function boot(password?: string) {
 
   try {
     const query = business ? `business=${business}` : `demo=${token}`;
-    const headers = password ? { "X-FullMart-Demo-Password": password } : undefined;
-    const response = await fetch(`/api/fullmart/quotes?${query}`, { headers, signal: AbortSignal.timeout(12000) });
-    if (response.status === 401 && business) {
-      heading.textContent = "Open your FullMart demo";
-      message.textContent = password ? "That password didn’t match. Try again." : "Enter the password shared with this demo.";
-      unlock.hidden = false;
-      return;
-    }
+    const response = await fetch(`/api/fullmart/quotes?${query}`, { signal: AbortSignal.timeout(12000) });
     if (!response.ok) {
       fail(response.status === 404 ? "This link has expired or could not be found." : "Try opening the link again in a moment.");
       return;
     }
     const config = await response.json();
-    unlock.hidden = true;
-    unlock.reset();
     heading.textContent = "Opening your app";
     message.textContent = "Loading the FullMart demo…";
     const brand = typeof config.brand === "string" && config.brand.trim() ? config.brand : "FullMart";
@@ -86,10 +74,4 @@ async function boot(password?: string) {
   }
 }
 
-unlock.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  unlockButton.disabled = true;
-  try { await boot(String(new FormData(unlock).get("password") || "").trim()); }
-  finally { unlockButton.disabled = false; }
-});
 void boot();

@@ -8,8 +8,7 @@ import PDFDocument from "pdfkit";
 import catalog from "../src/fullmart/catalog.json" with { type: "json" };
 import { canDownloadApk, sendFullmartApk } from "./fullmart-apk.mjs";
 import { isHexColour, isLogoData } from "../src/fullmart/brand.mjs";
-import { fullmartConfiguration, fullmartPalette } from "./fullmart-config.mjs";
-import { canOpenHandoff, handoffPassword, hasHandoffSource, sendFullmartHandoff } from "./fullmart-handoff.mjs";
+import { fullmartConfiguration } from "./fullmart-config.mjs";
 
 import { syncFullmartClient } from "./fullmart-crm.mjs";
 
@@ -119,7 +118,6 @@ function saveSnapshot(input) {
     pdfToken: randomBytes(24).toString("hex"),
     demoToken: randomBytes(24).toString("hex"),
     demoSlug: businessSlug(design.brand),
-    demoPassword: randomBytes(12).toString("base64url"),
   };
 }
 
@@ -136,7 +134,6 @@ export function localQuoteStore(directory) {
   const byToken = db.prepare("SELECT snapshot FROM fullmart_quotes WHERE pdf_token = ?");
   const byDemo = db.prepare("SELECT snapshot FROM fullmart_quotes WHERE json_extract(snapshot, '$.demoToken') = ?");
   const bySlug = db.prepare("SELECT snapshot FROM fullmart_quotes WHERE json_extract(snapshot, '$.demoSlug') = ?");
-  const byNumber = db.prepare("SELECT snapshot FROM fullmart_quotes WHERE json_extract(snapshot, '$.quoteNumber') = ?");
   const parse = (row) => row ? JSON.parse(row.snapshot) : null;
   return {
     save(snapshot) {
@@ -152,7 +149,6 @@ export function localQuoteStore(directory) {
     find: (token) => parse(byToken.get(token)),
     findDemo: (token) => parse(byDemo.get(token)),
     findSlug: (slug) => parse(bySlug.get(slug)),
-    findByNumber: (number) => parse(byNumber.get(number)),
   };
 }
 
@@ -184,10 +180,6 @@ export function liveQuoteStore() {
     },
     async findSlug(slug) {
       const result = await pool.query("SELECT snapshot FROM fullmart_quotes WHERE snapshot->>'demoSlug' = $1", [slug]);
-      return result.rows[0]?.snapshot ?? null;
-    },
-    async findByNumber(number) {
-      const result = await pool.query("SELECT snapshot FROM fullmart_quotes WHERE snapshot->>'quoteNumber' = $1", [number]);
       return result.rows[0]?.snapshot ?? null;
     },
   };
@@ -233,17 +225,7 @@ function createPdf(quote) {
   if (quote.address) doc.text(`Business address: ${quote.address}`);
   doc.moveDown();
   if (quote.demoPrices) doc.text("Sample software prices. Shotlin will confirm the commercial quote.").moveDown();
-  doc.font("Helvetica-Bold").text("Your setup").font("Helvetica");
-  const { brand, layout, colour, sections } = quote.design;
-  const labels = quote.designLabels ?? { layout, colour, sections };
-  doc.text(`App name: ${brand || "FullMart"}`)
-    .text(`Design code: ${quote.designCode}`)
-    .text(`Brand colour: ${fullmartPalette(quote.design)?.seed ?? labels.colour}`);
-  if (quote.modules.includes("grocery")) {
-    doc.text(`Grocery layout: ${labels.layout}`)
-      .text(`Grocery sections: ${labels.sections.join(", ") || "Core sections only"}`);
-  }
-  doc.moveDown();
+  doc.text(`App name: ${quote.design.brand || "FullMart"}`).moveDown();
   doc.font("Helvetica-Bold").text("Software components").font("Helvetica");
   for (const line of quote.lines) {
     doc.text(`${line.name}  |  ${money(line.monthly)}/month  |  ${money(line.purchase)} once`);
@@ -252,10 +234,6 @@ function createPdf(quote) {
     .text(`Managed monthly: ${money(quote.totals.monthly)}/month`)
     .text(`One-time purchase: ${money(quote.totals.purchase)}`)
     .text(`Selected: ${quote.plan === "monthly" ? "Managed monthly" : "One-time purchase"}`).font("Helvetica");
-  if (quote.ideas.length) {
-    doc.moveDown().font("Helvetica-Bold").text("Ideas for Shotlin to price").font("Helvetica");
-    for (const idea of quote.ideas) doc.text(`- ${idea}`);
-  }
   doc.end();
   return doc;
 }
@@ -266,27 +244,17 @@ function writePdf(res, quote) {
   createPdf(quote).pipe(res);
 }
 
-export async function handleFullmartQuote(req, res, getStore, localDirectory, crmEnv) {
+export async function handleFullmartQuote(req, res, getStore, localDirectory, crmEnv, country) {
   res.setHeader("Cache-Control", "private, no-store");
   res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
   res.setHeader("Referrer-Policy", "no-referrer");
   try {
     const params = new URL(req.url, "http://localhost").searchParams;
+    if (params.has("handoff")) throw new RequestError(404, "This action is unavailable.");
     if (req.method === "POST") {
       const origin = req.headers.origin;
       const host = req.headers.host;
       if (origin && URL.parse(origin)?.host !== host) throw new RequestError(403, "Open the FullMart page to create an estimate.");
-      if (params.has("handoff")) {
-        const password = handoffPassword(localDirectory);
-        if (!password || !hasHandoffSource(localDirectory)) throw new RequestError(503, "The internal handoff hasn’t been configured.");
-        if (!canOpenHandoff(req.headers["x-fullmart-handoff"], password)) throw new RequestError(401, "The team password is incorrect.");
-        const { number } = await readInput(req) ?? {};
-        if (typeof number !== "string" || !/^FM-[0-9A-F]{12}$/.test(number)) throw new RequestError(422, "Enter the estimate number.");
-        const quote = await getStore().findByNumber(number);
-        if (!quote) throw new RequestError(404, "Estimate not found.");
-        await sendFullmartHandoff(res, quote, password, localDirectory);
-        return;
-      }
       const snapshot = saveSnapshot(await readInput(req));
       const saved = await getStore().save(snapshot);
       if (!sameDraft(saved, snapshot)) throw new RequestError(409, "Your setup changed. Create a new estimate.");
@@ -296,17 +264,16 @@ export async function handleFullmartQuote(req, res, getStore, localDirectory, cr
         apk: canDownloadApk(localDirectory) ? `/api/fullmart/quotes?apk=${saved.pdfToken}` : null,
         expiresAt: new Date(Date.parse(saved.createdAt) + quoteLifetimeMs).toISOString(),
       };
-      let crm;
       try {
-        crm = await syncFullmartClient(saved, links, localDirectory, () => buffer(createPdf(saved)), crmEnv);
+        await syncFullmartClient(saved, links, localDirectory, () => buffer(createPdf(saved)), crmEnv);
       } catch (error) {
         console.error("FullMart CRM sync failed", error?.name);
         throw new RequestError(503, "Your estimate was saved. Try again to finish saving it to Shotlin.");
       }
       sendJson(res, 201, {
-        quoteNumber: saved.quoteNumber, designCode: saved.designCode, createdAt: saved.createdAt,
+        quoteNumber: saved.quoteNumber, createdAt: saved.createdAt,
         totals: saved.totals, demoPrices: saved.demoPrices, lines: saved.lines,
-        demoPassword: saved.demoPassword ?? null, crm, ...links,
+        ...links,
       });
       return;
     }
@@ -315,9 +282,7 @@ export async function handleFullmartQuote(req, res, getStore, localDirectory, cr
       throw new RequestError(405, "This action is unavailable.");
     }
     if (params.has("builder")) {
-      // Vercel derives this from the incoming IP. A local preview has no network country.
-      const region = process.env.VERCEL === "1" ? req.headers["x-vercel-ip-country"] : null;
-      sendJson(res, 200, { catalog, country: typeof region === "string" && /^[A-Z]{2}$/.test(region) ? region : null });
+      sendJson(res, 200, { catalog, country: typeof country === "string" && /^[A-Z]{2}$/.test(country) ? country : null });
       return;
     }
     const slug = params.get("business");
@@ -325,9 +290,6 @@ export async function handleFullmartQuote(req, res, getStore, localDirectory, cr
       if (slug.length > 96 || !demoSlugPattern.test(slug)) throw new RequestError(404, "Demo not found.");
       const quote = await getStore().findSlug(slug);
       if (!quote || Date.now() - Date.parse(quote.createdAt) >= quoteLifetimeMs) throw new RequestError(404, "Demo not found or link expired.");
-      if (!canOpenHandoff(req.headers["x-fullmart-demo-password"], quote.demoPassword)) {
-        throw new RequestError(401, "Enter the password for this demo.");
-      }
       sendJson(res, 200, fullmartConfiguration(quote));
       return;
     }

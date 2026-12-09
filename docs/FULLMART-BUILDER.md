@@ -32,19 +32,17 @@ The adapter stages a copy of the app and applies the preview changes there. It n
 
 The tiers reflect the amount of configuration, booking steps and ongoing support each workflow needs. Indian software listings were used for context. Shopify India lists Starter and Basic commerce plans, DhobiDesk lists a ₹1,499 monthly laundry plan, and Zoho’s field service pricing adds capabilities such as multi-day appointments and maintenance plans at higher tiers. The FullMart prices cover the selected FullMart scope. [Shopify India pricing](https://www.shopify.com/in/pricing) · [DhobiDesk pricing](https://dhobidesk.in/) · [Zoho FSM pricing](https://www.zoho.com/fsm/pricing.html) · [Petpooja restaurant features and plans](https://www.petpooja.com/poss/pricing)
 
-The local `dev` and `preview` commands use SQLite in `web/.fullmart-data/`. That directory holds customer details and is excluded from Git and deploy uploads. This store supports development only. The deployed `/api/fullmart/quotes` function uses PostgreSQL. Configure `DATABASE_URL` as a server-side environment variable and apply [the quote schema](../web/server/fullmart-quotes.sql) to that database before accepting submissions.
+The local `dev` and `preview` commands use SQLite in `web/.fullmart-data/`. For production, the website proxies `/api/fullmart/quotes` to the FullMart service on Shotlin’s CRM server. That service uses CRM-side PostgreSQL with [the quote schema](../web/server/fullmart-quotes.sql), creates PDFs and signs Android APKs. The website deployment needs only the API endpoint and its gateway token.
 
 The server saves the name, normalized phone, configuration, both totals, quote number, submission timestamp, design code and custom ideas. Repeating the same submission returns the saved estimate. The estimate PDF uses an unguessable link, and both the PDF and web demo expire after 30 days. The demo API supplies only the simulated app configuration. The WhatsApp draft includes the estimate and demo links when the page is published. The local preview offers a PDF download to attach manually.
 
-New web demos use `/fullmart/demo/<business-name>/`. Duplicate names get a date, timestamp in milliseconds, and a short random suffix. A unique database index reserves each URL. The receipt shows a generated password and can copy it with the link. Old demo links still work until their original expiration.
+New web demos use `/fullmart/demo/<business-name>/`. Duplicate names get a date, timestamp in milliseconds, and a short random suffix. A unique database index reserves each URL. The receipt opens the 30-day demo directly. Old demo links still work until their original expiration.
 
 ## CRM intake
 
-Copy [the environment template](../web/.env.example) to `web/.env.local` for a local test, or set the same variables on the website host. `FULLMART_PUBLIC_ORIGIN` is the website’s deployed HTTPS address. `FULLMART_CRM_URL` is the CRM’s approved intake endpoint and `FULLMART_CRM_TOKEN` is its server-side bearer token. Set `FULLMART_CRM_PUBLIC_ORIGIN` when the CRM sign-in uses a different host from the intake API. Keep the token out of browser variables and Git.
+Use [the environment template](../web/.env.example) to set the website’s two server-side variables. `FULLMART_CRM_URL` is `https://crm-api.shotlin.in/api/fullmart/quotes`. `FULLMART_CRM_TOKEN` is the website gateway credential. The CRM server holds the website origin, PostgreSQL connection, separate intake credential and Android signing pair. Keep credentials out of browser variables and Git.
 
-The website sends the normalized WhatsApp number, business address, pricing plan, selected requirements and assets server-to-server. It expects the intake to respond with a `clientId`, which it uses to generate the CRM sign-in link in the WhatsApp draft. A failed sync leaves the quote saved and lets the visitor retry. The builder restores the receipt or the current form for up to ten minutes in the same tab.
-
-This adapter targets the FullMart intake contract in the CRM source. The deployed CRM at `crm.shotlin.in` currently serves a session-authenticated CRM API and a Meta-signed webhook. Its FullMart intake route is unavailable. Use the endpoint and credentials supplied by the CRM owner once the matching API is available.
+The FullMart service sends the normalized WhatsApp number, business address, pricing plan, selected requirements and assets to the internal CRM intake. It expects a `clientId` in return. The CRM reference and technical requirements stay on the server. Staff sign in at `https://crm.shotlin.in/login` and open the saved quote through the client’s Activity tab. A failed sync leaves the quote saved and lets the visitor retry. The builder restores the receipt or current form for up to ten minutes in the same tab.
 
 The Details form uses Vercel's IP country hint to default the WhatsApp selector. India and its land-border countries default to India and +91. Other detected countries use their own calling codes. Local previews default to India. The visitor chooses the number's country or pastes the complete international number. FullMart saves the normalized international number. If the server's rate card changes during setup, the builder returns to the itemized estimate with the current totals and keeps the details entered in the form.
 
@@ -58,13 +56,11 @@ Rebuild the APK template after rebuilding the Flutter preview. The Android SDK n
 python3 web/scripts/fullmart_android/build.py --sdk /path/to/android-sdk --java-home /path/to/jdk
 ```
 
-Local development generates a dedicated demo signer with OpenSSL under the ignored `web/.fullmart-data/` directory when the first APK is downloaded. For Vercel, add a dedicated RSA private key and matching X.509 certificate as server-only PEM values in `FULLMART_APK_SIGNING_KEY` and `FULLMART_APK_SIGNING_CERT`. Keep the same signing identity across releases so successive demos from that environment can replace one another.
+Local development generates a dedicated demo signer with OpenSSL under the ignored `web/.fullmart-data/` directory when the first APK is downloaded. On the CRM server, set a dedicated RSA private key and matching X.509 certificate in `FULLMART_APK_SIGNING_KEY` and `FULLMART_APK_SIGNING_CERT`. Keep the same signing identity across releases so successive demos from that environment can replace one another.
 
 ## Internal handoff
 
-Open `/fullmart/team/` with the estimate number and Shotlin's team password. The AES-256 PDF uses the same password to open. It includes `requirements.json`, `design.json`, the logo when provided, and a reproducible Flutter simulation source bundle. The public estimate and demos each have their own endpoints.
-
-Set a strong `FULLMART_HANDOFF_PASSWORD` on the server using 24 to 96 printable ASCII characters. Local development automatically creates a random password at `web/.fullmart-data/handoff-password.secret` with owner-only permissions when the team route is first requested. The Flutter build generates the private source zip at `web/server/assets/fullmart-simulation-source.zip`. Both files stay outside the public site and Git. For deployment, put that zip in private storage and set `FULLMART_HANDOFF_SOURCE_URL` to its HTTPS download endpoint and `FULLMART_HANDOFF_SOURCE_TOKEN` to its server-only bearer credential.
+Sign in to Shotlin CRM and open the client’s FullMart estimate under **Clients → Activity**. The CRM stores the estimate reference, selected requirements, design configuration, and demo and APK links. The internal handoff archive is a CRM download and uses the CRM session. The website’s downloadable PDF contains the commercial estimate. The Flutter build generates the simulator source ZIP at `web/server/assets/fullmart-simulation-source.zip` for private CRM storage.
 
 ## Shotlin artwork
 

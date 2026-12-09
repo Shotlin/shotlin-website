@@ -23,15 +23,12 @@ type Draft = Selection & {
 };
 type SavedQuote = {
   quoteNumber: string;
-  designCode: string;
   createdAt: string;
   totals: Record<Plan, number>;
   demoPrices: boolean;
   pdf: string;
   apk: string | null;
   demo: string;
-  demoPassword: string | null;
-  crm?: string;
   lines: RateLine[];
 };
 type RateLine = { id: string; name: string; monthly: number; purchase: number; description?: string; requires?: string };
@@ -421,21 +418,34 @@ export function initFullmartBuilder() {
   const paymentLabel = () => draft.plan === "monthly" ? "Managed monthly" : "One-time purchase";
   const chosenPrice = (totals: Record<Plan, number>) => `${rowPrice(totals[draft.plan])}${draft.plan === "monthly" ? "/month" : ""}`;
 
+  const shareUrl = (path: string) => new URL(path, location.origin).href;
+  const shareableSite = !["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+
   function whatsapp(quote: SavedQuote) {
-    const names = catalog.modules.filter(({ id }) => draft.modules.includes(id)).map(({ name }) => name);
-    const publicSite = !["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
-    const pdfLink = publicSite ? new URL(quote.pdf, location.origin).href : "";
-    const message = [
-      "Hi Shotlin! I’ve put together a FullMart app.",
+    const names = (group: Group) => quote.lines
+      .filter(({ id }) => catalog[group].some((option) => option.id === id))
+      .map(({ name }) => name).join(", ");
+    const stores = names("modules");
+    const services = names("services");
+    const extras = names("extras");
+    const hasIdeas = draft.ideas.some((idea) => idea.trim());
+    const message = [[
+      "Hi Shotlin! I’d like to discuss my FullMart app.",
+      `Name: ${contact.name}`,
+      `Business: ${draft.brand || "FullMart"}`,
+      `WhatsApp: ${savedPhone}`,
+    ], [
       `Estimate: ${quote.quoteNumber}`,
-      `Plan: ${paymentLabel()}`,
-      `Stores: ${names.join(", ")}`,
-      `${quote.demoPrices ? "Sample estimate" : "Estimate"}: ${chosenPrice(quote.totals)}`,
-      `Design code: ${quote.designCode}`,
-      publicSite && `App demo: ${new URL(quote.demo, location.origin).href}`,
-      pdfLink && `PDF: ${pdfLink}`,
-      quote.crm && `Shotlin CRM: ${quote.crm}`,
-    ].filter(Boolean).join("\n");
+      `Plan: ${paymentLabel()} · ${chosenPrice(quote.totals)}${quote.demoPrices ? " (sample pricing)" : ""}`,
+      stores && `Stores: ${stores}`,
+      services && `Services: ${services}`,
+      extras && `Features: ${extras}`,
+      hasIdeas && "Custom requests included in the submission.",
+    ], [
+      shareableSite && `Web demo: ${shareUrl(quote.demo)}`,
+      shareableSite && quote.apk && `Android APK: ${shareUrl(quote.apk)}`,
+      shareableSite && `Estimate PDF: ${shareUrl(quote.pdf)}`,
+    ]].map((section) => section.filter(Boolean).join("\n")).filter(Boolean).join("\n\n");
     return `https://wa.me/${site.wa}?text=${encodeURIComponent(message)}`;
   }
 
@@ -445,15 +455,13 @@ export function initFullmartBuilder() {
       <p><b>${saved.quoteNumber}</b> · ${ist.format(new Date(saved.createdAt))} IST</p>
       <div class="fm-wizard__receipt"><b>${text(contact.name)}</b><span>${text(draft.brand || "FullMart")} · <bdi dir="ltr">${text(savedPhone)}</bdi></span><span>${paymentLabel()}</span><strong>${chosenPrice(saved.totals)}</strong>
         <small>${rowPrice(saved.totals.monthly)}/month · ${rowPrice(saved.totals.purchase)} one-time purchase</small>
-        <small>Design code · ${saved.designCode}</small>${saved.demoPrices ? "<small>Sample software prices</small>" : ""}</div>
+        ${saved.demoPrices ? "<small>Sample software prices</small>" : ""}</div>
       <section class="fm-wizard__android" aria-labelledby="fullmart-android-title">
         <h4 id="fullmart-android-title">Your branded demo</h4>
         <p>Open your demo in a browser or install it on Android. The web link is available for 30 days.</p>
-        ${saved.demoPassword ? `<p>Demo password <code>${text(saved.demoPassword)}</code></p>` : ""}
         <div class="fm-wizard__receipt-actions">
           <a class="fm-button fm-button--dark" href="${saved.demo}" target="_blank" rel="noopener noreferrer">Open web app ↗</a>
-          <button type="button" class="fm-button fm-button--outline" data-copy-demo>${saved.demoPassword ? "Copy link and password" : "Copy web link"}</button>
-          ${saved.apk ? `<a class="fm-button fm-button--outline" href="${saved.apk}" download>Download Android demo (APK)</a>` : '<p>Android downloads are unavailable on this preview.</p>'}
+          ${saved.apk ? `<a class="fm-button fm-button--outline" href="${saved.apk}" download>Download your Android app (APK)</a>` : '<p>Android downloads are unavailable on this preview.</p>'}
         </div>
       </section>
       <div class="fm-wizard__receipt-actions">
@@ -761,10 +769,6 @@ export function initFullmartBuilder() {
       saveDraft();
       configurePreview();
       query("[data-logo-status]").textContent = draft.logoMode === "generated" ? "Monogram generated." : "Logo removed.";
-    } else if (data.copyDemo !== undefined && saved) {
-      const url = new URL(saved.demo, location.origin).href;
-      navigator.clipboard?.writeText(saved.demoPassword ? `${url}\nDemo password: ${saved.demoPassword}` : url)
-        .then(() => { button.textContent = "Link copied"; }, () => { live.textContent = "Open the web app to copy its address."; });
     } else if (data.quickAdd !== undefined || data.remove) {
       const target = action(data.remove ?? query<HTMLSelectElement>("[data-quick-select]").value);
       if (!target) return;

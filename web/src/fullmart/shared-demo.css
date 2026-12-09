@@ -31,10 +31,6 @@ body { margin: 0; }
 .fm-shared__status h1 { font-size: 25px; margin: 8px 0 0; }
 .fm-shared__status p { color: #515a6c; margin: 0; }
 .fm-shared__status a { margin-top: 8px; color: #2449bf; font-weight: 700; }
-.fm-shared__unlock { display: grid; gap: 10px; width: min(100%, 290px); margin-top: 12px; text-align: start; }
-.fm-shared__unlock label { display: grid; gap: 5px; font-size: 14px; font-weight: 700; }
-.fm-shared__unlock input, .fm-shared__unlock button { min-height: 43px; padding: 8px 11px; border: 1px solid #bdc8dd; border-radius: 8px; font: inherit; }
-.fm-shared__unlock button { color: #fff; background: #2449bf; cursor: pointer; }
 .fm-team { min-height: 100dvh; padding: 24px; display: grid; place-items: center; }
 .fm-team main { width: min(100%, 470px); padding: 24px; background: #fff; border: 1px solid #dbe3f2; border-radius: 18px; box-shadow: 0 16px 45px #202c5515; }
 .fm-team h1 { margin: 10px 0 2px; font-size: 26px; }
