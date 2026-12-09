@@ -1,0 +1,14 @@
+{
+  "name": "shotlin-website",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Root wrapper so hosts that read the repository root can build and run the site in web/.",
+  "scripts": {
+    "install:web": "npm --prefix web ci",
+    "build": "npm --prefix web ci && npm --prefix web run build",
+    "start": "npm --prefix web start"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
