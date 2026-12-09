@@ -72,7 +72,7 @@ const featureRequirements = () => new Map((catalog.extras as RateLine[]).filter(
 
 function readDraft(): Draft {
   const original: Draft = {
-    modules: ["grocery"], services: [], extras: [], brand: "", logo: "", logoMode: "none",
+    modules: catalog.modules.map(({ id }) => id), services: [], extras: [], brand: "", logo: "", logoMode: "none",
     layout: "original", colour: "original", customColour: defaultColour,
     sections: catalog.sections.map(({ id }) => id), ideas: [], plan: "monthly",
   };
@@ -796,4 +796,10 @@ export function initFullmartBuilder() {
     }
   });
   if (session?.open) open(undefined, true);
+  else if (!location.hash) {
+    // First visit in this tab: open the builder with every store ticked, so the page starts on the full picture.
+    let seen = false;
+    try { seen = sessionStorage.getItem("shotlin.fm-auto") === "1"; sessionStorage.setItem("shotlin.fm-auto", "1"); } catch { /* storage off: open once per load */ }
+    if (!seen) window.setTimeout(() => open(), 700);
+  }
 }
