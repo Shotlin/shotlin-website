@@ -1,4 +1,5 @@
 import bundledCatalog from "./catalog.json";
+import { lowEndDevice } from "./device";
 import site from "../../site.config.json";
 import { colourNumber, defaultColour, isHexColour, isLogoData, makePalette } from "./brand.mjs";
 import { makeLogo, readLogo } from "./logo";
@@ -253,7 +254,7 @@ export function initFullmartBuilder() {
     loader.hidden = false;
     loader.textContent = "Loading your FullMart app…";
     frame.inert = true;
-    frame.src = `/fullmart-preview/index.html${media.matches ? "?performance=mobile" : ""}`;
+    frame.src = `/fullmart-preview/index.html${lowEndDevice() ? "?performance=mobile" : ""}`;
     frameTimer = window.setTimeout(() => {
       frameLoading = false;
       loader.replaceChildren(document.createTextNode("The preview is taking longer than usual. "));

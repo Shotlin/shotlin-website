@@ -1,4 +1,5 @@
 import catalog from "./catalog.json";
+import { lowEndDevice } from "./device";
 import { observePhoneFit } from "./phone";
 
 const idleMs = 12_000;
@@ -119,7 +120,7 @@ export function initHeroPreview() {
     loader.hidden = false;
     frame.hidden = false;
     loader.textContent = "Loading the live app…";
-    frame.src = `/fullmart-preview/index.html?view=walkthrough${mobile.matches ? "&performance=mobile" : ""}`;
+    frame.src = `/fullmart-preview/index.html?view=walkthrough${lowEndDevice() ? "&performance=mobile" : ""}`;
     loadTimeout = window.setTimeout(() => {
       const retry = document.createElement("button");
       retry.textContent = "Reload the live app";

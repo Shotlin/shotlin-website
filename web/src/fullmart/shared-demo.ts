@@ -1,4 +1,5 @@
 import "./phone.css";
+import { lowEndDevice } from "./device";
 import "./shared-demo.css";
 import { isLogoData } from "./brand.mjs";
 import { observePhoneFit } from "./phone";
@@ -68,7 +69,7 @@ async function boot() {
       }
     });
     device.hidden = false;
-    frame.src = `/fullmart-preview/index.html${fullScreen.matches ? "?performance=mobile" : ""}`;
+    frame.src = `/fullmart-preview/index.html${lowEndDevice() ? "?performance=mobile" : ""}`;
   } catch {
     fail("Reload this page to try again.");
   }
