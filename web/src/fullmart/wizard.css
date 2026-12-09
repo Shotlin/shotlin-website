@@ -128,17 +128,20 @@
   .fm-wizard__mp-text { flex: 1; min-width: 0; display: grid; gap: 3px; }
   .fm-wizard__mp-text b { font-size: 18px; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; }
   .fm-wizard__mp-text small { font-size: 12px; line-height: 1.25; color: #2f3a05; font-weight: 600; }
+  .fm-mp-back { display: none; }
   .fm-tap3d, .fm-tap-ripple { display: none; position: absolute; pointer-events: none; }
   .fm-tap3d { z-index: 6; right: 12px; bottom: -30px; width: 64px; height: auto; transform-origin: 50% 8%; filter: drop-shadow(0 8px 6px rgba(0,0,0,.28)); }
   .fm-tap-ripple { z-index: 5; right: 20px; top: 8px; width: 46px; height: 46px; border-radius: 50%; border: 3px solid #0e0d0c; background: rgba(48,72,255,.22); opacity: 0; }
   .fm-wizard__mobile-preview.is-hint .fm-tap3d { display: block; animation: fmTapFinger 1.5s ease-in-out infinite; }
   .fm-wizard__mobile-preview.is-hint .fm-tap-ripple { display: block; animation: fmTapRipple 1.5s ease-out infinite; }
   .fm-wizard__mobile-preview.is-hint { animation: fmBtnPulse 1.5s ease-out infinite; }
-  .fm-wizard__mobile-preview.is-back { min-height: 52px; padding: 6px 14px; background: #edf3ff; color: var(--wizard-blue); border-bottom: 1px solid #c9d8fb; }
+  .fm-wizard__mobile-preview.is-back { min-height: 62px; padding: 8px 14px; background: #c8ff2e; color: #0e0d0c; border-bottom: 3px solid #0e0d0c; }
   .fm-wizard__mobile-preview.is-back .fm-wizard__mp-text small { display: none; }
-  .fm-wizard__mobile-preview.is-back .fm-wizard__mp-text b { font-size: 16px; }
-  .fm-wizard__mobile-preview.is-back .fm-wizard__mp-icon { width: 34px; height: 34px; border-radius: 11px; box-shadow: none; background: var(--wizard-blue); }
-  .fm-wizard__mobile-preview.is-back .fm-wizard__mp-icon svg { width: 18px; height: 18px; stroke: #fff; }
+  .fm-wizard__mobile-preview.is-back .fm-wizard__mp-text b { font-size: 18px; }
+  .fm-wizard__mobile-preview.is-back .fm-wizard__mp-icon { width: 40px; height: 40px; border-radius: 13px; }
+  .fm-wizard__mobile-preview.is-back .fm-wizard__mp-icon svg:not(.fm-mp-back) { display: none; }
+  .fm-wizard__mobile-preview.is-back .fm-mp-back { display: block; width: 22px; height: 22px; }
+  .fm-wizard__mobile-preview:active { transform: translateY(1px); }
   .fm-wizard__controls { flex: 1; }
   .fm-wizard--show-phone .fm-wizard__stage { display: flex; flex: 1; order: 1; }
   .fm-wizard--show-phone .fm-wizard__controls { display: none; }

@@ -543,7 +543,7 @@ export function initFullmartBuilder() {
   // Phones: make "Try the live app" look tappable, and show a finger tapping it once per visitor.
   const tapKey = "shotlin.fm-tapped";
   const markTapped = () => { try { localStorage.setItem(tapKey, "1"); } catch { /* ignore */ } };
-  mobile.innerHTML = `<span class="fm-wizard__mp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg></span><span class="fm-wizard__mp-text"><b data-mp-label>Try the live app</b><small>Tap here to see your app work like a real phone</small></span><i class="fm-tap-ripple" aria-hidden="true"></i><img class="fm-tap3d" src="/img/fullmart/finger-3d.svg" alt="" width="64" height="83" decoding="async" aria-hidden="true" />`;
+  mobile.innerHTML = `<span class="fm-wizard__mp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg><svg class="fm-mp-back" viewBox="0 0 24 24"><path d="M11 5 4 12l7 7M4 12h16"/></svg></span><span class="fm-wizard__mp-text"><b data-mp-label>Try the live app</b><small>Tap here to see your app work like a real phone</small></span><i class="fm-tap-ripple" aria-hidden="true"></i><img class="fm-tap3d" src="/img/fullmart/finger-3d.svg" alt="" width="64" height="83" decoding="async" aria-hidden="true" />`;
   function tapHint() {
     let tapped = false;
     try { tapped = localStorage.getItem(tapKey) === "1"; } catch { /* ignore */ }
