@@ -336,7 +336,7 @@ def main():
                        cwd=project, check=True)
         built = project / "build/web"
         shutil.copytree(built, output, dirs_exist_ok=True,
-                        ignore=shutil.ignore_patterns("skwasm*", "wimp*", "*.map", "*.symbols", "flutter.js", "flutter_service_worker.js",
+                        ignore=shutil.ignore_patterns("webparagraph", "NOTICES", "skwasm*", "wimp*", "*.map", "*.symbols", "flutter.js", "flutter_service_worker.js",
                                                       "version.json", ".last_build_id"))
         private = here.parents[1] / "server/assets/fullmart-simulation-source.zip"
         private.parent.mkdir(parents=True, exist_ok=True)
