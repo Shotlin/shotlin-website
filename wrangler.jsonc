@@ -1,0 +1,13 @@
+{
+  "$schema": "web/node_modules/wrangler/config-schema.json",
+  "name": "shotlin-website",
+  "main": "web/worker/index.mjs",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./web/dist",
+    "binding": "ASSETS",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  }
+}

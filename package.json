@@ -6,9 +6,13 @@
   "scripts": {
     "install:web": "npm --prefix web ci",
     "build": "npm --prefix web ci && npm --prefix web run build",
-    "start": "npm --prefix web start"
+    "start": "npm --prefix web start",
+    "deploy": "npm run build && npx --prefix web wrangler deploy"
   },
   "engines": {
     "node": ">=24"
+  },
+  "devDependencies": {
+    "wrangler": "^4.172.1"
   }
 }
