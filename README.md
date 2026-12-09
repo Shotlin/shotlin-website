@@ -28,6 +28,8 @@ The build checks TypeScript and produces static pages in `web/dist`.
 
 Deploy on Vercel with the repository root directory set to `web`, the Vite framework preset, `npm run build` as the build command, and `dist` as the output directory.
 
+For a Node.js host such as Opslin, use `web/` as the application root or upload its contents as a ZIP with `package.json` at the top level. Select Node.js 24, build with `npm ci && npm run build`, and start with `npm start`. Add the two server-only variables in `web/.env.example` through the host settings. The Node server serves the built site and proxies FullMart requests to CRM.
+
 ## Project structure
 
 - `web/src`: TypeScript, styling, page behavior, GSAP animation, Lenis scrolling, and the project brief dialog.
