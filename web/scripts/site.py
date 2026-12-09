@@ -16,8 +16,8 @@ from seo import (SITE, EMAIL, WA, WA_DISPLAY, TEL, S, ORG_ID, WEBSITE_ID, SAYAN_
 from seo_pages import PAGES as SVC_PAGES, HUB as SVC_HUB
 
 UPDATED = TODAY
-PAGES: list[str] = []
-LASTMOD: dict[str, str] = {}
+PAGES: list[str] = ["/fullmart/"]
+LASTMOD: dict[str, str] = {"/fullmart/": "2026-12-09"}
 
 ICONS = {
     "store": "M4 9l1.5-5h13L20 9M4 9h16M4 9v11h16V9M9 20v-6h6v6",
@@ -331,7 +331,8 @@ def build_kits_index():
         <h2 class="h2 split" data-bot="Each kit is a real product already running. Pick one, make it yours.">Check our <span class="hl">launch kits.</span></h2>
         <p class="sec-head__sub">Every kit is a product running in production today — customer apps, partner apps and the dashboard to run the business.</p>
       </div>
-      <div class="kits__stack">{cards}
+      <div class="kits__stack">
+        <!-- @include fullmart-feature.html -->{cards}
       </div>
     </section>
 
@@ -997,6 +998,7 @@ LEGAL = {
     "privacy": ("Privacy policy", "Privacy Policy | Shotlin", "How Shotlin handles the information you share through this website, WhatsApp, email and calls.", [
         ("h2", "What we collect"), ("p", "Only what you choose to send us: your name, contact details and project information when you message us on WhatsApp, email us or book a call."),
         ("h2", "The project brief form"), ("p", "When you send the project brief form, it opens WhatsApp or Gmail with your message pre-filled, and we also save a copy (your name, project details and the contact you give us) in a private Google Sheet that only the Shotlin founders can open, so we can reply and follow up. We keep these only as long as needed to work with you."),
+        ("h2", "FullMart estimates"), ("p", "FullMart saves your unfinished app setup in your browser. When you submit the estimate form, we store your name, WhatsApp number, setup, logo, ideas, pricing and submission time so we can prepare your estimate and follow up. Anyone with the estimate PDF link can open it for up to 30 days. The separate demo link and Android app contain the app name, logo and selected design and features. The shared demo link also lasts for 30 days. If you send the prepared message, WhatsApp handles it under its own privacy policy."),
         ("h2", "How we use it"), ("p", "To reply to you, prepare proposals and deliver projects. We never sell your information or add you to marketing lists without asking."),
         ("h2", "Cookies & analytics"), ("p", "This website does not use advertising cookies. With your permission we use Google Analytics to count visits, see which pages bring enquiries and which buttons get tapped; your IP address is anonymised. If you choose \"No thanks\" in the cookie notice, no analytics cookies are stored. We do not use the data for advertising."),
         ("h2", "Third parties"), ("p", "Messages you send through WhatsApp or email are also handled by those providers under their own privacy policies. Google also processes analytics data and the Google Sheet where we store enquiries."),
@@ -1050,7 +1052,7 @@ def build_sitemap_old():
 
 
 def build_sitemap():
-    pri = {"/": "1.0", "/services/": "0.9", "/launch-kits/": "0.9", "/custom/": "0.9", "/contact/": "0.8", "/about/": "0.8", "/blog/": "0.8"}
+    pri = {"/": "1.0", "/services/": "0.9", "/launch-kits/": "0.9", "/fullmart/": "0.7", "/custom/": "0.9", "/contact/": "0.8", "/about/": "0.8", "/blog/": "0.8"}
     order = ["/"] + sorted([p for p in PAGES if p != "/"], key=lambda u: (0 if u in pri else 1 if u.startswith("/services/") else 2 if u.startswith("/launch-kits/") else 3 if u.startswith("/blog/") else 4, u))
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for u in order:

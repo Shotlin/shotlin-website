@@ -24,14 +24,19 @@ def W(msg): warns.append(msg)
 
 
 pages = {}
+preview = "/fullmart-preview/"
 for f in ROOT.rglob("*.html"):
     rel = f.relative_to(ROOT).as_posix()
     url = "/" if rel == "index.html" else "/" + rel.removesuffix("index.html") if rel.endswith("/index.html") or rel.endswith("index.html") else "/" + rel
     pages[url] = f.read_text(encoding="utf-8")
 
+private_pages = {preview, "/fullmart/demo/", "/fullmart/team/"}
 titles, descs = Counter(), Counter()
 all_links = set()
 for url, h in sorted(pages.items()):
+    if url in private_pages:
+        if not re.search(r'<meta name="robots" content="noindex(?:[,\s]|")', h): E(f"{url}: private FullMart page should be noindex")
+        continue
     is404 = url == "/404.html"
     t = re.search(r"<title>(.*?)</title>", h, re.S)
     d = re.search(r'<meta name="description" content="(.*?)"', h, re.S)
@@ -84,8 +89,9 @@ locs = re.findall(r"<loc>(.*?)</loc>", sm)
 for loc in locs:
     path = urlparse(loc).path
     if path not in pages: E(f"sitemap lists a URL that is not built: {loc}")
+    if path in private_pages: E(f"{path}: private FullMart page should be excluded from the sitemap")
 for url in pages:
-    if url != "/404.html" and SITE + url not in locs: E(f"page missing from sitemap: {url}")
+    if url != "/404.html" and url not in private_pages and SITE + url not in locs: E(f"page missing from sitemap: {url}")
 for need in ("robots.txt", "llms.txt", "site.webmanifest", "img/logo-512.png"):
     if need not in static: E(f"missing {need}")
 rb = (ROOT / "robots.txt").read_text(encoding="utf-8") if (ROOT / "robots.txt").exists() else ""

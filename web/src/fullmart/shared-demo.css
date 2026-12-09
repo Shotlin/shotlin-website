@@ -1,0 +1,45 @@
+:root { color: #151925; background: #eef2fa; color-scheme: light; font-family: system-ui, sans-serif; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+.fm-shared { overflow: hidden; }
+.fm-shared__surface {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  padding: clamp(12px, 2.5vmin, 26px);
+  background: radial-gradient(ellipse at 50% 16%, #fff 0, #f2f5fc 55%, #e6edf9 100%);
+}
+.fm-shared__device { position: relative; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.fm-shared__device.is-ready { opacity: 1; pointer-events: auto; }
+.fm-shared__device .fm-phone { box-shadow: inset 0 0 0 1px #83848a, inset 0 0 0 4px #37383e, inset 0 0 0 7px #1d1e23, 0 28px 65px -23px #17223d80; }
+@media (max-width: 599px), (pointer: coarse) and (max-height: 479px) {
+  .fm-shared__surface { padding: 0; background: #fff; }
+  .fm-shared__device .fm-phone, .fm-shared__device .fm-phone__viewport {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: #fff;
+  }
+  .fm-shared__device .fm-phone { inset: 0; transform: none; }
+  .fm-shared__device :is(.fm-phone__buttons, .fm-phone__status, .fm-phone__island, .fm-phone__home-indicator) { display: none; }
+}
+.fm-shared__status { position: absolute; z-index: 1; inset: 0; display: grid; align-content: center; justify-items: center; gap: 8px; text-align: center; padding: 24px; }
+.fm-shared__status img { border-radius: 12px; }
+.fm-shared__status h1 { font-size: 25px; margin: 8px 0 0; }
+.fm-shared__status p { color: #515a6c; margin: 0; }
+.fm-shared__status a { margin-top: 8px; color: #2449bf; font-weight: 700; }
+.fm-shared__unlock { display: grid; gap: 10px; width: min(100%, 290px); margin-top: 12px; text-align: start; }
+.fm-shared__unlock label { display: grid; gap: 5px; font-size: 14px; font-weight: 700; }
+.fm-shared__unlock input, .fm-shared__unlock button { min-height: 43px; padding: 8px 11px; border: 1px solid #bdc8dd; border-radius: 8px; font: inherit; }
+.fm-shared__unlock button { color: #fff; background: #2449bf; cursor: pointer; }
+.fm-team { min-height: 100dvh; padding: 24px; display: grid; place-items: center; }
+.fm-team main { width: min(100%, 470px); padding: 24px; background: #fff; border: 1px solid #dbe3f2; border-radius: 18px; box-shadow: 0 16px 45px #202c5515; }
+.fm-team h1 { margin: 10px 0 2px; font-size: 26px; }
+.fm-team p { color: #515a6c; }
+.fm-team label { display: grid; gap: 6px; font-size: 14px; font-weight: 700; margin: 14px 0; }
+.fm-team input { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid #aab7cb; border-radius: 7px; font: inherit; }
+.fm-team button { min-height: 43px; margin-top: 2px; padding: 7px 14px; border: 0; border-radius: 7px; color: white; background: #242a3b; font: 700 14px system-ui; cursor: pointer; }
+.fm-team button:disabled { opacity: .6; }

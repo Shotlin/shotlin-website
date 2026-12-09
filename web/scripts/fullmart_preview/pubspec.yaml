@@ -1,0 +1,40 @@
+name: dealker_app
+description: Shotlin’s browser preview of the supplied FullMart customer demo.
+publish_to: none
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  dio: 5.11.1
+  flutter_animate: 4.5.2
+  lottie: 3.7.0
+  maplibre_gl: 0.27.1
+  shimmer: 3.0.0
+  web: 1.1.2
+dev_dependencies:
+  analyzer: 14.7.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/fullmart/grocery/
+    - assets/fullmart/pharmacy/
+    - assets/fullmart/ecommerce/
+    - assets/fullmart/restaurant/
+    - assets/fullmart/services/
+    - assets/fullmart/rides/
+    - assets/fullmart/branding/
+  fonts:
+    - family: DMSans
+      fonts:
+        - { asset: assets/fonts/DMSans-Regular.ttf, weight: 400 }
+        - { asset: assets/fonts/DMSans-Medium.ttf, weight: 500 }
+        - { asset: assets/fonts/DMSans-SemiBold.ttf, weight: 600 }
+        - { asset: assets/fonts/DMSans-Bold.ttf, weight: 700 }
+    - family: PlusJakartaSans
+      fonts:
+        - { asset: assets/fonts/PlusJakartaSans-Regular.ttf, weight: 400 }
+        - { asset: assets/fonts/PlusJakartaSans-Medium.ttf, weight: 500 }
+        - { asset: assets/fonts/PlusJakartaSans-SemiBold.ttf, weight: 600 }
+        - { asset: assets/fonts/PlusJakartaSans-Bold.ttf, weight: 700 }
+        - { asset: assets/fonts/PlusJakartaSans-ExtraBold.ttf, weight: 800 }

@@ -2,6 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
   "cleanUrls": false,
+  "functions": {
+    "api/fullmart/quotes.mjs": { "includeFiles": "server/assets/fullmart-android.apk" }
+  },
+  "rewrites": [
+    { "source": "/fullmart/demo/:business([a-z0-9-]+)/", "destination": "/fullmart/demo/index.html" }
+  ],
   "redirects": [
     { "source": "/(.*)", "has": [{ "type": "host", "value": "shotlin-website.vercel.app" }], "destination": "https://shotlin.in/$1", "permanent": true }
   ],

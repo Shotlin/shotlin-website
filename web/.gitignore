@@ -9,3 +9,7 @@ __pycache__/
 !.env.example
 !.env.sample
 .npmrc
+
+.fullmart-data/
+
+/server/assets/fullmart-simulation-source.zip

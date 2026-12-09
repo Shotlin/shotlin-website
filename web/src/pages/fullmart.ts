@@ -1,0 +1,13 @@
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "@fontsource/instrument-serif/400-italic.css";
+import "../style.css";
+import "../fullmart.css";
+import "../fullmart/wizard.css";
+import { initFullmartBuilder } from "../fullmart/wizard";
+
+import { initHeroPreview } from "../fullmart/hero-preview";
+
+initFullmartBuilder();
+initHeroPreview();

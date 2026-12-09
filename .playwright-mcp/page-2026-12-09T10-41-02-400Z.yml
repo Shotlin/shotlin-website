@@ -1,0 +1,11 @@
+- main "FullMart app demo" [ref=e2]:
+  - generic [ref=e3]:
+    - img "Shotlin" [ref=e4]
+    - heading "Opening your app" [level=1] [ref=e5]
+    - status [ref=e6]: Loading the FullMart demo…
+  - generic:
+    - generic:
+      - generic:
+        - iframe [ref=e7]
+        - generic [aria-hidden]:
+          - generic: 9:41

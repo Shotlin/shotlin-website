@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <title>FullMart App Demo by Shotlin</title>
+  <link rel="icon" href="/favicon.svg" />
+  <script type="module" src="/src/fullmart/shared-demo.ts"></script>
+</head>
+<body class="fm-shared">
+  <main class="fm-shared__surface" aria-label="FullMart app demo">
+    <div class="fm-shared__status" data-status>
+      <img src="/img/logo-512.png" alt="Shotlin" width="48" height="48" />
+      <h1 data-heading>Opening your app</h1>
+      <p data-message role="status">Loading the FullMart demo…</p>
+      <form class="fm-shared__unlock" data-unlock hidden>
+        <label>Demo password <input type="password" name="password" required maxlength="96" autocomplete="off" /></label>
+        <button type="submit">Open demo</button>
+      </form>
+      <a href="/fullmart/" data-return hidden>Build your own FullMart app ↗</a>
+    </div>
+    <div class="fm-shared__device" data-phone-fit hidden inert>
+      <div class="fm-phone" data-phone>
+        <!-- @include fullmart-phone-buttons.html -->
+        <div class="fm-phone__viewport">
+          <iframe data-frame title="FullMart customer demo" allow="clipboard-write" referrerpolicy="no-referrer"></iframe>
+          <!-- @include fullmart-phone-chrome.html -->
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
