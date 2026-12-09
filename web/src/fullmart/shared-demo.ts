@@ -68,7 +68,7 @@ async function boot() {
       }
     });
     device.hidden = false;
-    frame.src = "/fullmart-preview/index.html";
+    frame.src = `/fullmart-preview/index.html${fullScreen.matches ? "?performance=mobile" : ""}`;
   } catch {
     fail("Reload this page to try again.");
   }

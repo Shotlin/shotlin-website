@@ -3,8 +3,17 @@
 
 // A fixed-size iframe can keep its CSS dimensions when the browser moves
 // between displays or changes zoom. Flutter still needs new pixel metrics.
+const compact = new URLSearchParams(location.search).get('performance') === 'mobile';
+const nativeDpr = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio')?.get?.bind(window);
+if (compact && nativeDpr) {
+  Object.defineProperty(window, 'devicePixelRatio', {
+    configurable: true,
+    get: () => Math.min(nativeDpr(), 1.5),
+  });
+}
+
 function watchDisplayResolution() {
-  const current = matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+  const current = matchMedia(`(resolution: ${nativeDpr?.() ?? window.devicePixelRatio}dppx)`);
   current.addEventListener('change', () => {
     watchDisplayResolution();
     requestAnimationFrame(() => {
@@ -14,4 +23,4 @@ function watchDisplayResolution() {
 }
 
 watchDisplayResolution();
-_flutter.loader.load({ config: { canvasKitVariant: 'full' } });
+_flutter.loader.load({ config: { preferWebParagraph: true } });

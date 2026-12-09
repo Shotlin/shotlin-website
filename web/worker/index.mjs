@@ -44,6 +44,10 @@ async function quotes(request, env) {
       if (body.byteLength > maxFormBytes) return fail(413, "This setup is too large. Try a simpler logo.");
     }
     const upstream = await fetch(base, { method: request.method, headers, body, redirect: "manual", signal: AbortSignal.timeout(45000) });
+    if ([301, 302, 303, 307, 308].includes(upstream.status)) {
+      console.error("FullMart CRM gateway returned an unexpected redirect", upstream.status);
+      return fail(503, "The FullMart service is unavailable. Please try again.");
+    }
     if (upstream.status === 401) return fail(503, "The FullMart service is unavailable right now.");
     const out = new Headers(securityHeaders);
     for (const name of forwardedHeaders) {
@@ -70,7 +74,14 @@ export default {
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     for (const [name, value] of Object.entries(securityHeaders)) headers.set(name, value);
-    if (url.pathname.startsWith("/assets/") && response.ok) headers.set("Cache-Control", "public, max-age=31536000, immutable");
+    if (response.ok) {
+      const { pathname } = url;
+      if (pathname.startsWith("/assets/")) headers.set("Cache-Control", "public, max-age=31536000, immutable");
+      // FullMart preview engine and artwork: large and rarely changed, so repeat visits skip the network.
+      else if (/^\/fullmart-preview\/(canvaskit\/|assets\/(?!AssetManifest))/.test(pathname)) headers.set("Cache-Control", "public, max-age=604800, stale-while-revalidate=2592000");
+      else if (pathname.startsWith("/fullmart-preview/")) headers.set("Cache-Control", "public, max-age=3600, stale-while-revalidate=86400");
+      else if (pathname.startsWith("/img/")) headers.set("Cache-Control", "public, max-age=2592000, stale-while-revalidate=86400");
+    }
     return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
   },
 };

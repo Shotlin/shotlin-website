@@ -14,6 +14,9 @@ export function initHeroPreview() {
   const stage = document.querySelector<HTMLElement>("[data-hero-preview]")!;
   const frame = stage.querySelector<HTMLIFrameElement>("[data-hero-frame]")!;
   const toggle = stage.querySelector<HTMLButtonElement>("[data-tour-toggle]")!;
+  const launch = stage.querySelector<HTMLButtonElement>("[data-hero-launch]")!;
+  const poster = stage.querySelector<HTMLImageElement>("[data-hero-poster]")!;
+  const mobile = matchMedia("(max-width: 740px)");
   const loader = stage.querySelector<HTMLElement>("[data-hero-loading]")!;
   const founders = stage.querySelector<HTMLButtonElement>("[data-hero-founders]")!;
   const status = stage.querySelector<HTMLElement>("[data-tour-status]")!;
@@ -23,7 +26,7 @@ export function initHeroPreview() {
 
   let ready = false;
   let visible = false;
-  let enabled = !reducedMotion.matches;
+  let enabled = !reducedMotion.matches && !mobile.matches;
   let resumeAt = 0;
   let timer = 0;
   let loadTimeout = 0;
@@ -33,6 +36,10 @@ export function initHeroPreview() {
 
   function send(message: object) {
     frame.contentWindow?.postMessage(JSON.stringify(message), location.origin);
+  }
+
+  function updateVisibility() {
+    if (ready) send({ type: "fullmart:visibility", visible: visible && !builder.open && !document.hidden });
   }
 
   function schedule(delay = 0) {
@@ -55,10 +62,13 @@ export function initHeroPreview() {
   }
 
   function takeControl() {
+    const wasInControl = resumeAt > Date.now();
     index = 0;
     resumeAt = Date.now() + idleMs;
-    send({ type: "fullmart:tour", action: "interrupt" });
-    status.textContent = "You’re in control";
+    if (!wasInControl) {
+      send({ type: "fullmart:tour", action: "interrupt" });
+      status.textContent = "You’re in control";
+    }
     schedule(idleMs);
   }
 
@@ -86,7 +96,7 @@ export function initHeroPreview() {
       editing = false;
       schedule();
     });
-    for (const event of ["wheel", "keydown", "click", "input"]) doc.addEventListener(event, takeControl, true);
+    for (const event of ["wheel", "keydown", "click", "input"]) doc.addEventListener(event, takeControl, { capture: true, passive: true });
     for (const event of ["focusin", "focusout"]) {
       doc.addEventListener(event, () => {
         queueMicrotask(() => {
@@ -104,8 +114,12 @@ export function initHeroPreview() {
   });
 
   function load() {
+    if (builder.open) return;
+    launch.hidden = true;
+    loader.hidden = false;
+    frame.hidden = false;
     loader.textContent = "Loading the live app…";
-    frame.src = "/fullmart-preview/index.html?view=walkthrough";
+    frame.src = `/fullmart-preview/index.html?view=walkthrough${mobile.matches ? "&performance=mobile" : ""}`;
     loadTimeout = window.setTimeout(() => {
       const retry = document.createElement("button");
       retry.textContent = "Reload the live app";
@@ -125,11 +139,14 @@ export function initHeroPreview() {
       focus: "grocery", brand: "", layout: "original", sections: catalog.sections.map(({ id }) => id), services: [],
     });
     ready = true;
+    frame.hidden = false;
     frame.inert = false;
+    poster.hidden = true;
     loader.hidden = true;
     toggle.hidden = false;
     founders.hidden = false;
     refreshToggle();
+    updateVisibility();
     schedule(1000);
   });
 
@@ -146,20 +163,46 @@ export function initHeroPreview() {
     schedule();
   });
   reducedMotion.addEventListener("change", () => {
-    enabled = !reducedMotion.matches;
+    enabled = !reducedMotion.matches && !mobile.matches;
     if (!enabled) send({ type: "fullmart:tour", action: "interrupt" });
     refreshToggle();
     schedule();
   });
-  document.querySelector("[data-hero-try]")!.addEventListener("click", takeControl);
-  document.addEventListener("visibilitychange", () => schedule());
+  function requestPreview() {
+    if (!frame.hasAttribute("src")) load();
+    else if (ready) takeControl();
+  }
+
+  launch.hidden = !mobile.matches;
+  launch.addEventListener("click", requestPreview);
+  document.querySelector("[data-hero-try]")!.addEventListener("click", requestPreview);
+  document.addEventListener("visibilitychange", () => { updateVisibility(); schedule(); });
   new MutationObserver(() => {
-    if (builder.open) send({ type: "fullmart:tour", action: "interrupt" });
+    if (builder.open) {
+      if (mobile.matches && frame.hasAttribute("src")) {
+        clearTimeout(loadTimeout);
+        ready = false;
+        frame.inert = true;
+        frame.hidden = true;
+        frame.removeAttribute("src");
+        loader.hidden = true;
+        poster.hidden = false;
+        launch.hidden = false;
+        toggle.hidden = true;
+        founders.hidden = true;
+      } else if (ready) {
+        send({ type: "fullmart:tour", action: "interrupt" });
+      }
+    } else if (!mobile.matches && visible && !frame.hasAttribute("src")) {
+      load();
+    }
+    updateVisibility();
     schedule();
   }).observe(builder, { attributes: true, attributeFilter: ["open"] });
   new IntersectionObserver(([entry]) => {
     visible = entry.intersectionRatio >= .25;
-    if (entry.isIntersecting && !frame.hasAttribute("src")) load();
+    if (visible && !mobile.matches && !builder.open && !frame.hasAttribute("src")) load();
+    updateVisibility();
     schedule();
   }, { threshold: [0, .25] }).observe(stage);
 }

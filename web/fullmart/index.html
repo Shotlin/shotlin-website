@@ -47,6 +47,7 @@
       <section class="fm-stage" id="preview" aria-labelledby="preview-title" data-hero-preview>
         <div class="fm-stage__bar">
           <h2 id="preview-title"><span aria-hidden="true"></span> FullMart customer app</h2>
+          <button type="button" class="fm-open-demo" data-hero-launch hidden>Open live app</button>
           <button type="button" class="fm-open-demo" data-tour-toggle hidden>Pause tour</button>
         </div>
         <div class="fm-stage__canvas">
@@ -54,8 +55,9 @@
             <div class="fm-phone" data-hero-phone>
               <!-- @include fullmart-phone-buttons.html -->
               <div class="fm-phone__viewport">
-                <div class="fm-stage__loading" role="status" data-hero-loading>Loading the live app…</div>
-                <iframe title="Interactive FullMart stores" data-hero-frame inert></iframe>
+                <img class="fm-stage__poster" src="/img/fullmart/app/grocery.webp" alt="Grocery preview" width="440" height="952" loading="lazy" decoding="async" data-hero-poster />
+                <div class="fm-stage__loading" role="status" data-hero-loading hidden>Loading the live app…</div>
+                <iframe title="Interactive FullMart stores" data-hero-frame inert hidden></iframe>
                 <!-- @include fullmart-phone-chrome.html -->
               </div>
             </div>
@@ -84,13 +86,13 @@
     </header>
     <div class="fm-wizard__body">
       <div class="fm-wizard__stage">
-        <div class="fm-wizard__stage-top"><span><i></i> iPhone 18 Pro Max</span><button type="button" class="fm-wizard__reset" data-preview-home>App home</button></div>
+        <div class="fm-wizard__stage-top"><span><i></i> <span class="fm-wizard__device-label">iPhone 18 Pro Max</span><span class="fm-wizard__mobile-label">Live app</span></span><button type="button" class="fm-wizard__reset" data-preview-home>App home</button></div>
         <div class="fm-wizard__phone-fit" data-phone-fit>
           <div class="fm-phone" data-phone>
             <!-- @include fullmart-phone-buttons.html -->
             <div class="fm-phone__viewport">
               <div class="fm-wizard__loading" role="status" data-frame-status>Loading your FullMart app…</div>
-              <iframe title="Interactive FullMart customer app" data-frame></iframe>
+              <iframe title="Interactive FullMart customer app" data-frame inert></iframe>
               <!-- @include fullmart-phone-chrome.html -->
             </div>
           </div>
@@ -99,7 +101,7 @@
           <a href="/fullmart-preview/index.html?view=shotlin-banners" target="_blank" rel="noopener noreferrer">View Shotlin banners ↗</a>
         </p>
       </div>
-      <button type="button" class="fm-wizard__mobile-preview" data-mobile-preview aria-expanded="false">Try the live app</button>
+      <button type="button" class="fm-wizard__mobile-preview" data-mobile-preview aria-expanded="false"></button>
       <section class="fm-wizard__controls" aria-label="Setup options">
         <div class="fm-wizard__slide" data-slide></div>
         <div class="fm-wizard__actions">

@@ -217,9 +217,16 @@ export function initFullmartBuilder() {
       services: draft.modules.includes("services")
         ? catalog.services.filter(({ id }) => draft.services.includes(id)).map(({ name }) => name)
         : [],
-      focus: previewFocus, resetHome,
+      focus: previewFocus, resetHome, standalone: media.matches,
     }), location.origin);
     previewFocus = undefined;
+  }
+
+  function updatePreviewVisibility() {
+    if (!frameReady) return;
+    frame.contentWindow?.postMessage(JSON.stringify({
+      type: "fullmart:visibility", visible: dialog.open && (!media.matches || showingPhone) && !document.hidden,
+    }), location.origin);
   }
 
   function loadFrame() {
@@ -227,7 +234,8 @@ export function initFullmartBuilder() {
     frameLoading = true;
     loader.hidden = false;
     loader.textContent = "Loading your FullMart app…";
-    frame.src = "/fullmart-preview/index.html";
+    frame.inert = true;
+    frame.src = `/fullmart-preview/index.html${media.matches ? "?performance=mobile" : ""}`;
     frameTimer = window.setTimeout(() => {
       frameLoading = false;
       loader.replaceChildren(document.createTextNode("The preview is taking longer than usual. "));
@@ -247,10 +255,12 @@ export function initFullmartBuilder() {
       clearTimeout(frameTimer);
       frameReady = true;
       frameLoading = false;
-      loader.hidden = true;
       configurePreview();
+      updatePreviewVisibility();
     } else if (message?.type === "fullmart:active" && typeof message.module === "string") {
       previewActive = message.module;
+      frame.inert = false;
+      loader.hidden = true;
     }
   });
 
@@ -509,7 +519,7 @@ export function initFullmartBuilder() {
     if (focusHeading) {
       slide.scrollTop = 0;
       slide.querySelector("h3")?.focus({ preventScroll: true });
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) slide.animate(
+      if (!media.matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) slide.animate(
         [{ opacity: 0.4, transform: "translateX(12px)" }, { opacity: 1, transform: "translateX(0)" }],
         { duration: 200, easing: "ease-out" },
       );
@@ -520,8 +530,25 @@ export function initFullmartBuilder() {
     showingPhone = show;
     dialog.classList.toggle("fm-wizard--show-phone", show);
     mobile.setAttribute("aria-expanded", String(show));
-    mobile.textContent = show ? "Back to setup" : "Try the live app";
-    if (show) loadFrame();
+    mobile.querySelector("[data-mp-label]")!.textContent = show ? "Back to setup" : "Try the live app";
+    mobile.classList.toggle("is-back", show);
+    if (show) {
+      mobile.classList.remove("is-hint");
+      markTapped();
+      loadFrame();
+    }
+    updatePreviewVisibility();
+  }
+
+  // Phones: make "Try the live app" look tappable, and show a finger tapping it once per visitor.
+  const tapKey = "shotlin.fm-tapped";
+  const markTapped = () => { try { localStorage.setItem(tapKey, "1"); } catch { /* ignore */ } };
+  mobile.innerHTML = `<span class="fm-wizard__mp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg></span><span class="fm-wizard__mp-text"><b data-mp-label>Try the live app</b><small>Tap here to see your app work like a real phone</small></span><i class="fm-tap-ripple" aria-hidden="true"></i><img class="fm-tap3d" src="/img/fullmart/finger-3d.svg" alt="" width="64" height="83" decoding="async" aria-hidden="true" />`;
+  function tapHint() {
+    let tapped = false;
+    try { tapped = localStorage.getItem(tapKey) === "1"; } catch { /* ignore */ }
+    // Until the visitor taps it once, the button pulses and a 3D finger keeps tapping it.
+    if (!tapped && !showingPhone) mobile.classList.add("is-hint");
   }
 
   function changeStep(nextStep: number) {
@@ -556,9 +583,10 @@ export function initFullmartBuilder() {
     document.documentElement.classList.add("fm-builder-open");
     showPhone(false);
     if (select) configurePreview(select);
-    loadFrame();
+    if (!media.matches) loadFrame();
     render(true);
     if (!restoring) saveSession();
+    if (media.matches) tapHint();
   }
 
   function changeSelection({ group, item }: Action, enable: boolean, focus?: string) {
@@ -664,11 +692,18 @@ export function initFullmartBuilder() {
   dialog.addEventListener("cancel", (event) => { if (pending) event.preventDefault(); });
   dialog.addEventListener("close", () => {
     document.documentElement.classList.remove("fm-builder-open");
+    updatePreviewVisibility();
     outgoingFocus?.focus({ preventScroll: true });
+    updatePreviewVisibility();
     saveSession();
   });
   mobile.addEventListener("click", () => showPhone(!showingPhone));
-  media.addEventListener("change", () => showPhone(false));
+  media.addEventListener("change", () => {
+    showPhone(false);
+    if (dialog.open && !media.matches) loadFrame();
+    configurePreview();
+  });
+  document.addEventListener("visibilitychange", updatePreviewVisibility);
   query("[data-preview-home]").addEventListener("click", () => configurePreview(draft.modules.includes(previewActive) ? previewActive : draft.modules[0], true));
   back.addEventListener("click", () => changeStep(step - 1));
   next.addEventListener("click", () => {

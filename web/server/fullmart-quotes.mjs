@@ -3,6 +3,7 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { buffer } from "node:stream/consumers";
+import { isDeepStrictEqual } from "node:util";
 import pg from "pg";
 import PDFDocument from "pdfkit";
 import catalog from "../src/fullmart/catalog.json" with { type: "json" };
@@ -210,7 +211,7 @@ async function readInput(req) {
 
 function sameDraft(previous, current) {
   return ["name", "phone", "plan", "modules", "services", "extras", "design", "ideas", "rateCard"]
-    .every((key) => JSON.stringify(previous[key]) === JSON.stringify(current[key])) &&
+    .every((key) => isDeepStrictEqual(previous[key], current[key])) &&
     (previous.address ?? "") === current.address;
 }
 

@@ -3,7 +3,6 @@ import 'dart:js_interop';
 import 'dart:ui' show PointerDeviceKind;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart';
 import 'package:web/web.dart' as web;
 
 import 'preview_settings.dart';
@@ -22,7 +21,8 @@ import 'shell/module_registry.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  SemanticsBinding.instance.ensureSemantics();
+  // Semantics stay opt-in: Flutter exposes its accessibility switch for screen-reader users. Forcing the
+  // semantics tree on made every frame and tap slower on low-end phones.
   final showBanners = Uri.base.queryParameters['view'] == 'shotlin-banners';
   runApp(showBanners
     ? MaterialApp(
@@ -53,6 +53,8 @@ class _PreviewState extends State<PreviewApp> implements FmShellActions {
   var homeRevision = 0;
   var dataStandalone = false;
   final walkthrough = Uri.base.queryParameters['view'] == 'walkthrough';
+  final compact = Uri.base.queryParameters['performance'] == 'mobile';
+  var visible = true;
   var sliding = false;
   var tourRevision = 0;
 
@@ -65,6 +67,11 @@ class _PreviewState extends State<PreviewApp> implements FmShellActions {
       final Object? data;
       try { data = jsonDecode((event.data as JSString).toDart); } on FormatException { return; }
       if (data is! Map) return;
+      if (data['type'] == 'fullmart:visibility') {
+        final next = data['visible'] == true;
+        if (visible != next) setState(() => visible = next);
+        return;
+      }
       if (walkthrough && data['type'] == 'fullmart:tour') {
         _tour(data['action'], data['module']);
         return;
@@ -193,10 +200,13 @@ class _PreviewState extends State<PreviewApp> implements FmShellActions {
               viewPadding: safeArea,
               padding: media.viewInsets.bottom > 0 ? safeArea.copyWith(bottom: 0) : safeArea,
             );
-        return MediaQuery(data: adjusted, child: child!);
+        return MediaQuery(
+          data: compact ? adjusted.copyWith(disableAnimations: true) : adjusted,
+          child: TickerMode(enabled: visible, child: child!),
+        );
       },
       home: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 300),
+        duration: Duration(milliseconds: compact ? 0 : 300),
         switchInCurve: Curves.easeOut,
         transitionBuilder: (child, animation) {
           final fade = FadeTransition(opacity: animation, child: child);

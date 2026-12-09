@@ -40,8 +40,12 @@
 .fm-wizard__stage-top i { width: 7px; height: 7px; border-radius: 50%; background: #287748; }
 .fm-wizard__reset { min-height: 26px; padding: 0 8px; border: 1px solid #c4d1f2; background: #fff9; border-radius: 6px; color: #2a4285; font-size: 11px; }
 .fm-wizard__phone-fit { position: relative; flex: 1; width: 100%; min-height: 0; }
-.fm-wizard__loading { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; padding: 24px; text-align: center; background: #f6f8ff; color: #34436d; font-size: 14px; }
-.fm-wizard__loading button { color: var(--wizard-blue); text-decoration: underline; }
+.fm-wizard__loading { position: absolute; inset: 0; z-index: 1; display: grid; place-content: end center; padding: 0 24px 76px; text-align: center; background: #f6f8ff url(/img/fullmart/app/grocery.webp) top center / cover no-repeat; color: #fff; font-size: 14px; font-weight: 650; text-shadow: 0 1px 8px rgba(10,16,48,.6); }
+.fm-wizard__loading::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(14,22,64,.82), rgba(14,22,64,.15) 46%, transparent 70%); }
+.fm-wizard__loading::after { content: ""; position: absolute; left: 50%; bottom: 52px; width: 150px; height: 4px; translate: -50% 0; border-radius: 4px; background: linear-gradient(90deg, transparent, #fff 50%, transparent) rgba(255,255,255,.28); background-size: 60% 100%; background-repeat: no-repeat; animation: fmLoad 1.2s ease-in-out infinite; }
+.fm-wizard__loading > * { position: relative; }
+@keyframes fmLoad { from { background-position: -80% 0; } to { background-position: 180% 0; } }
+.fm-wizard__loading button { position: relative; z-index: 1; color: #fff; text-decoration: underline; }
 .fm-wizard__caption { margin: 7px 0 0; color: #394768; text-align: center; font-size: 11px; }
 .fm-wizard__caption a { margin-inline-start: 5px; color: #2449bf; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .fm-wizard__mobile-preview { display: none; }
@@ -118,7 +122,23 @@
   .fm-wizard__close { grid-column: 2; grid-row: 1; }
   .fm-wizard__body { display: flex; flex-direction: column; }
   .fm-wizard__stage { display: none; border: 0; min-height: 0; }
-  .fm-wizard__mobile-preview { display: block; flex: none; min-height: 40px; width: 100%; padding: 0 15px; border-bottom: 1px solid #dce5fa; background: #edf3ff; color: var(--wizard-blue); text-align: start; font-weight: 680; font-size: 13px; }
+  .fm-wizard__mobile-preview { position: relative; z-index: 4; display: flex; align-items: center; gap: 12px; flex: none; min-height: 84px; width: 100%; padding: 10px 104px 10px 14px; border: 0; border-bottom: 3px solid #0e0d0c; background: #c8ff2e; color: #0e0d0c; text-align: start; overflow: visible; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .fm-wizard__mp-icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; background: #0e0d0c; box-shadow: 3px 3px 0 #3048ff; }
+  .fm-wizard__mp-icon svg { width: 25px; height: 25px; fill: none; stroke: #c8ff2e; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .fm-wizard__mp-text { flex: 1; min-width: 0; display: grid; gap: 3px; }
+  .fm-wizard__mp-text b { font-size: 18px; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; }
+  .fm-wizard__mp-text small { font-size: 12px; line-height: 1.25; color: #2f3a05; font-weight: 600; }
+  .fm-tap3d, .fm-tap-ripple { display: none; position: absolute; pointer-events: none; }
+  .fm-tap3d { z-index: 6; right: 12px; bottom: -30px; width: 64px; height: auto; transform-origin: 50% 8%; filter: drop-shadow(0 8px 6px rgba(0,0,0,.28)); }
+  .fm-tap-ripple { z-index: 5; right: 20px; top: 8px; width: 46px; height: 46px; border-radius: 50%; border: 3px solid #0e0d0c; background: rgba(48,72,255,.22); opacity: 0; }
+  .fm-wizard__mobile-preview.is-hint .fm-tap3d { display: block; animation: fmTapFinger 1.5s ease-in-out infinite; }
+  .fm-wizard__mobile-preview.is-hint .fm-tap-ripple { display: block; animation: fmTapRipple 1.5s ease-out infinite; }
+  .fm-wizard__mobile-preview.is-hint { animation: fmBtnPulse 1.5s ease-out infinite; }
+  .fm-wizard__mobile-preview.is-back { min-height: 52px; padding: 6px 14px; background: #edf3ff; color: var(--wizard-blue); border-bottom: 1px solid #c9d8fb; }
+  .fm-wizard__mobile-preview.is-back .fm-wizard__mp-text small { display: none; }
+  .fm-wizard__mobile-preview.is-back .fm-wizard__mp-text b { font-size: 16px; }
+  .fm-wizard__mobile-preview.is-back .fm-wizard__mp-icon { width: 34px; height: 34px; border-radius: 11px; box-shadow: none; background: var(--wizard-blue); }
+  .fm-wizard__mobile-preview.is-back .fm-wizard__mp-icon svg { width: 18px; height: 18px; stroke: #fff; }
   .fm-wizard__controls { flex: 1; }
   .fm-wizard--show-phone .fm-wizard__stage { display: flex; flex: 1; order: 1; }
   .fm-wizard--show-phone .fm-wizard__controls { display: none; }
@@ -159,3 +179,39 @@
 .fm-wizard__dial-code select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .fm-wizard__dial-code:focus-within { outline: 2px solid #2460d8; outline-offset: 2px; }
 .fm-wizard__pricing-notice { padding: 10px 12px; border-radius: 8px; background: #eef3ff; font-weight: 650; }
+
+@keyframes fmBtnPulse { 0% { box-shadow: 0 0 0 0 rgba(200,255,46,.95); } 55%, 100% { box-shadow: 0 0 0 18px rgba(200,255,46,0); } }
+@keyframes fmTapFinger { 0%, 100% { transform: translateY(14px) scale(1); } 40% { transform: translateY(-3px) scale(1); } 48% { transform: translateY(-1px) scale(.9); } 60% { transform: translateY(-3px) scale(1); } }
+@keyframes fmTapRipple { 0%, 44% { transform: scale(.35); opacity: 0; } 50% { opacity: 1; } 90%, 100% { transform: scale(1.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fm-wizard__mobile-preview.is-hint, .fm-wizard__mobile-preview.is-hint .fm-tap3d, .fm-wizard__mobile-preview.is-hint .fm-tap-ripple { animation: none !important; } }
+
+
+.fm-wizard__mobile-label { display: none; }
+@media (max-width: 740px) {
+  .fm-wizard::backdrop { backdrop-filter: none; }
+  .fm-wizard--show-phone .fm-steps { display: none; }
+  .fm-wizard--show-phone .fm-wizard__stage { padding: 0; background: #fff; }
+  .fm-wizard--show-phone .fm-wizard__stage-top {
+    width: 100%;
+    padding: 0 14px;
+    margin: 0;
+    border-bottom: 1px solid #e6e9f3;
+  }
+  .fm-wizard--show-phone .fm-wizard__reset { min-height: 44px; border: 0; background: transparent; }
+  .fm-wizard__mobile-label { display: inline; }
+  .fm-wizard__device-label { display: none; }
+  .fm-wizard--show-phone .fm-wizard__phone-fit { width: 100%; }
+  .fm-wizard--show-phone .fm-phone {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    transform: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .fm-wizard--show-phone .fm-phone__viewport { width: 100%; height: 100%; border-radius: 0; }
+  .fm-wizard--show-phone :is(.fm-phone__buttons, .fm-phone__status, .fm-phone__island, .fm-phone__home-indicator) { display: none; }
+  .fm-wizard--show-phone .fm-wizard__caption { margin: 0; padding: 6px 14px; }
+  .fm-wizard button, .fm-wizard a { touch-action: manipulation; }
+}

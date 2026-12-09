@@ -1,6 +1,7 @@
 """Build the supplied Flutter demo plus its Shotlin browser adapter."""
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -132,6 +133,19 @@ def adapt(project):
     replace(grocery, """                    _gap(ThemedSection(
                       art: 'sec2.webp',""", """                    if (PreviewSettings.shows('seasonal')) _gap(ThemedSection(
                       art: 'sec2.webp',""")
+
+    # The bundled demo data is already loaded. Remove mock first-visit delays
+    # from the adapter copy so taps reveal the destination in the next frame.
+    for home in (
+        grocery, lib / "modules/restaurant/screens/food_home.dart",
+        lib / "modules/pharmacy/screens/home_screen.dart",
+    ):
+        content = home.read_text()
+        content, replaced = re.subn(r"    (?:Future.delayed|Timer)\(const Duration\(milliseconds: (?:350|450|700)\), [^\n]+",
+                                    "    _loading = false;", content, count=1)
+        if replaced != 1:
+            raise ValueError(f"{home}: expected one demo loading delay")
+        home.write_text(content)
 
     cart = lib / "modules/grocery/widgets/cart_bar.dart"
     replace(cart, "import '../grocery_tokens.dart';", "import '../grocery_tokens.dart';\nimport '../../../preview_settings.dart';")
@@ -322,7 +336,7 @@ def main():
                        cwd=project, check=True)
         built = project / "build/web"
         shutil.copytree(built, output, dirs_exist_ok=True,
-                        ignore=shutil.ignore_patterns("chromium", "skwasm*", "wimp*", "*.map", "*.symbols", "flutter.js", "flutter_service_worker.js",
+                        ignore=shutil.ignore_patterns("skwasm*", "wimp*", "*.map", "*.symbols", "flutter.js", "flutter_service_worker.js",
                                                       "version.json", ".last_build_id"))
         private = here.parents[1] / "server/assets/fullmart-simulation-source.zip"
         private.parent.mkdir(parents=True, exist_ok=True)

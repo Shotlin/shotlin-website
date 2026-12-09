@@ -3,6 +3,7 @@
   "name": "shotlin-website",
   "main": "worker/index.mjs",
   "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["global_fetch_strictly_public"],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
