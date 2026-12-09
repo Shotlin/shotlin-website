@@ -5,6 +5,7 @@ Writes launch-kits/, custom/, about/, contact/, blog/, terms/, privacy/, refund/
 public/sitemap.xml and public/robots.txt. Home (index.html) is built by build_home.py.
 Shared nav / footer / CTA live in partials/ and are injected by vite.config.ts at build time.
 """
+from slashless import slashless  # page URLs have no trailing slash
 import json
 import os
 from html import escape
@@ -129,7 +130,7 @@ def page(path: str, title: str, desc: str, body: str, page_id: str, ld: list | N
         target = out
     os.makedirs(os.path.dirname(target) or ".", exist_ok=True)
     with open(target, "w", encoding="utf-8") as f:
-        f.write(html)
+        f.write(slashless(html))
     if page_id != "404":
         PAGES.append(path)
         LASTMOD[path] = modified or TODAY
@@ -1047,7 +1048,7 @@ def build_sitemap_old():
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     xml += "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod><priority>{prio(u)}</priority></url>\n" for u in urls)
     xml += "</urlset>\n"
-    open("public/sitemap.xml", "w", encoding="utf-8").write(xml)
+    open("public/sitemap.xml", "w", encoding="utf-8").write(slashless(xml))
     open("public/robots.txt", "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 
 
@@ -1059,7 +1060,7 @@ def build_sitemap():
         pr = pri.get(u, "0.7" if u.startswith(("/services/", "/launch-kits/")) else "0.6" if u.startswith("/blog/") else "0.3")
         xml += f"  <url><loc>{SITE}{u}</loc><lastmod>{LASTMOD.get(u, TODAY)}</lastmod><priority>{pr}</priority></url>\n"
     xml += "</urlset>\n"
-    open("public/sitemap.xml", "w", encoding="utf-8").write(xml)
+    open("public/sitemap.xml", "w", encoding="utf-8").write(slashless(xml))
 
 
 if __name__ == "__main__":

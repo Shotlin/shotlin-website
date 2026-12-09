@@ -21,7 +21,7 @@ export async function syncFullmartClient(quote, links, localDirectory, createPdf
     body: JSON.stringify({
       quoteNumber: quote.quoteNumber, name: quote.name, phone: quote.phone,
       company: quote.design.brand, address: quote.address || "", createdAt: quote.createdAt, expiresAt: links.expiresAt,
-      plan: quote.plan, total: quote.totals[quote.plan],
+      plan: quote.plan, total: quote.totals[quote.plan], currency: quote.currency ?? "INR",
       demo: absolute(links.demo), pdf: absolute(links.pdf), apk: absolute(links.apk),
       requirements: {
         modules: quote.modules, services: quote.services, extras: quote.extras, ideas: quote.ideas,

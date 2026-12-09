@@ -218,3 +218,5 @@
   .fm-wizard--show-phone .fm-wizard__caption { margin: 0; padding: 6px 14px; }
   .fm-wizard button, .fm-wizard a { touch-action: manipulation; }
 }
+
+.fm-wizard__price-note { margin-top: -6px; font-size: 13px; font-weight: 600; color: #4d5a86; }

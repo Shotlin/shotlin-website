@@ -20,10 +20,12 @@ import { initBrief } from "./brief";
 import { initDevices } from "./devices";
 import { initAnalytics } from "./track";
 import { initPromo } from "./promo";
+import { initWhatsApp } from "./wa-float";
 
 const page = document.body.dataset.page || "";
 initDevices();
 initAnalytics();
+initWhatsApp();
 
 const extras = () => {
   initDoodles();

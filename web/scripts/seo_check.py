@@ -24,13 +24,13 @@ def W(msg): warns.append(msg)
 
 
 pages = {}
-preview = "/fullmart-preview/"
+preview = "/fullmart-preview"
 for f in ROOT.rglob("*.html"):
     rel = f.relative_to(ROOT).as_posix()
-    url = "/" if rel == "index.html" else "/" + rel.removesuffix("index.html") if rel.endswith("/index.html") or rel.endswith("index.html") else "/" + rel
+    url = "/" if rel == "index.html" else "/" + rel.removesuffix("/index.html") if rel.endswith("/index.html") else "/" + rel
     pages[url] = f.read_text(encoding="utf-8")
 
-private_pages = {preview, "/fullmart/demo/"}
+private_pages = {preview, "/fullmart/demo"}
 titles, descs = Counter(), Counter()
 all_links = set()
 for url, h in sorted(pages.items()):

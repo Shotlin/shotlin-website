@@ -8,6 +8,10 @@ import "../fullmart/wizard.css";
 import { initFullmartBuilder } from "../fullmart/wizard";
 
 import { initHeroPreview } from "../fullmart/hero-preview";
+import { initCrew } from "../fullmart/crew";
+import { initWhatsApp } from "../wa-float";
 
 initFullmartBuilder();
 initHeroPreview();
+initCrew();
+initWhatsApp();

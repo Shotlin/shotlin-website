@@ -7,6 +7,7 @@ import { isDeepStrictEqual } from "node:util";
 import pg from "pg";
 import PDFDocument from "pdfkit";
 import catalog from "../src/fullmart/catalog.json" with { type: "json" };
+import { toUsd } from "../src/fullmart/currency.mjs";
 import { canDownloadApk, sendFullmartApk } from "./fullmart-apk.mjs";
 import { isHexColour, isLogoData } from "../src/fullmart/brand.mjs";
 import { fullmartConfiguration } from "./fullmart-config.mjs";
@@ -16,6 +17,7 @@ import { syncFullmartClient } from "./fullmart-crm.mjs";
 const demoSlugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const quoteLifetimeMs = 30 * 24 * 60 * 60 * 1000;
 const price = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
+const dollars = new Intl.NumberFormat("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 const ist = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" });
 
 class RequestError extends Error {
@@ -113,7 +115,7 @@ function saveSnapshot(input) {
   const code = createHash("sha256").update(JSON.stringify({ modules, services, ...design })).digest("hex").slice(0, 10).toUpperCase();
   return {
     requestId: input.requestId, quoteNumber: `FM-${randomBytes(6).toString("hex").toUpperCase()}`,
-    createdAt: new Date().toISOString(), name, phone, address, plan: input.plan, modules, services, extras, design,
+    createdAt: new Date().toISOString(), currency: input.currency === "USD" ? "USD" : "INR", name, phone, address, plan: input.plan, modules, services, extras, design,
     serviceNames: catalog.services.filter(({ id }) => services.includes(id)).map(({ name }) => name),
     designCode: `FM-D-${code}`, designLabels, lines, totals, ideas, rateCard: catalog.rateCard, demoPrices: catalog.demoPrices,
     pdfToken: randomBytes(24).toString("hex"),
@@ -216,7 +218,8 @@ function sameDraft(previous, current) {
 }
 
 function createPdf(quote) {
-  const money = (amount) => `INR ${price.format(amount)}`;
+  // The rate card and the CRM stay in rupees; visitors outside India get the same figures in US dollars.
+  const money = quote.currency === "USD" ? (amount) => `USD ${dollars.format(toUsd(amount))}` : (amount) => `INR ${price.format(amount)}`;
   const title = quote.demoPrices ? "FullMart demo estimate" : "FullMart estimate";
   const doc = new PDFDocument({ margin: 52, size: "A4", info: { Title: `${title} ${quote.quoteNumber}` } });
   doc.font("Helvetica-Bold").fontSize(26).fillColor("#192145").text(title);
@@ -234,7 +237,9 @@ function createPdf(quote) {
   doc.moveDown().font("Helvetica-Bold")
     .text(`Managed monthly: ${money(quote.totals.monthly)}/month`)
     .text(`One-time purchase: ${money(quote.totals.purchase)}`)
-    .text(`Selected: ${quote.plan === "monthly" ? "Managed monthly" : "One-time purchase"}`).font("Helvetica");
+    .text(`Selected: ${quote.plan === "monthly" ? "Managed monthly" : "One-time purchase"}`).font("Helvetica")
+    .moveDown().fontSize(10).fillColor("#555555")
+    .text(quote.currency === "USD" ? "Prices are in US dollars." : "Prices are exclusive of 18% GST.");
   doc.end();
   return doc;
 }
@@ -271,9 +276,13 @@ export async function handleFullmartQuote(req, res, getStore, localDirectory, cr
         console.error("FullMart CRM sync failed", error?.name);
         throw new RequestError(503, "Your estimate was saved. Try again to finish saving it to Shotlin.");
       }
+      const dollarsView = saved.currency === "USD";
       sendJson(res, 201, {
         quoteNumber: saved.quoteNumber, createdAt: saved.createdAt,
-        totals: saved.totals, demoPrices: saved.demoPrices, lines: saved.lines,
+        totals: dollarsView ? { monthly: toUsd(saved.totals.monthly), purchase: toUsd(saved.totals.purchase) } : saved.totals,
+        demoPrices: saved.demoPrices,
+        lines: dollarsView ? saved.lines.map((line) => ({ ...line, monthly: toUsd(line.monthly), purchase: toUsd(line.purchase) })) : saved.lines,
+        currency: saved.currency ?? "INR",
         ...links,
       });
       return;

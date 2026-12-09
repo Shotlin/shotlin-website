@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Template for the FullMart link-preview image (1200x630): silver-violet glow, real app screens, royal blue accent text.
+     Render with Playwright, then convert to JPG: see web/scripts/og/README.md. Paths are relative to this file. -->
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: "Bricolage"; src: url("../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2"); font-weight: 200 800; }
+@font-face { font-family: "InstrumentSerif"; src: url("../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2"); font-style: italic; }
+@font-face { font-family: "GeistMono"; src: url("../../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2"); font-weight: 100 900; }
+:root { --blue: #2348c6; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; background: #e8e4f7; }
+.card { position: relative; width: 1200px; height: 630px; overflow: hidden; color: #0e0d0c; background:
+  radial-gradient(520px 420px at 72% 46%, rgba(150,118,255,.62), rgba(150,118,255,0) 72%),
+  radial-gradient(420px 360px at 98% 100%, rgba(120,96,240,.45), rgba(120,96,240,0) 70%),
+  radial-gradient(520px 300px at 6% -6%, rgba(255,255,255,.95), rgba(255,255,255,0) 70%),
+  radial-gradient(380px 300px at 34% 112%, rgba(255,255,255,.75), rgba(255,255,255,0) 70%),
+  linear-gradient(135deg, #f4f2fc 0%, #e4dff6 48%, #d6cff1 100%); font-family: "Bricolage", system-ui, sans-serif; }
+.rb { color: var(--blue); }
+.copy { position: absolute; left: 64px; top: 56px; width: 560px; }
+.pill { display: inline-block; border: 2px solid var(--blue); border-radius: 999px; }
+.pill span { display: block; padding: 9px 20px; border-radius: 999px; background: rgba(255,255,255,.72); font: 650 15px/1 "GeistMono", monospace; letter-spacing: .09em; text-transform: uppercase; color: var(--blue); }
+h1 { margin-top: 24px; font-weight: 700; font-size: 96px; line-height: .93; letter-spacing: -.055em; color: #0e0d0c; }
+h1 em { font-family: "InstrumentSerif", Georgia, serif; font-weight: 400; font-style: italic; letter-spacing: -.02em; padding-right: .08em; }
+.price { display: flex; align-items: baseline; gap: 14px; margin-top: 24px; }
+.price span { font: 650 15px/1 "GeistMono", monospace; letter-spacing: .09em; text-transform: uppercase; color: #3f4157; }
+.price b { font-weight: 750; font-size: 62px; line-height: .9; letter-spacing: -.05em; color: var(--blue); }
+.price i { font-style: normal; font-weight: 650; font-size: 19px; color: #3f4157; }
+.sub { margin-top: 14px; width: 560px; white-space: nowrap; font-size: 26px; line-height: 1.32; font-weight: 500; color: #3f4157; letter-spacing: -.015em; }
+.sub b { font-weight: 700; }
+.tiles { position: absolute; left: 64px; bottom: 58px; display: flex; gap: 12px; align-items: center; }
+.tiles img { width: 58px; height: 58px; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(20,20,40,.22)); }
+.url { position: absolute; left: 64px; bottom: 22px; font: 600 17px/1 "GeistMono", monospace; letter-spacing: .06em; color: #7a7894; }
+.mock { position: absolute; display: block; height: auto; filter: drop-shadow(0 34px 34px rgba(60,40,130,.38)) drop-shadow(0 6px 12px rgba(40,30,90,.22)); transform-origin: 50% 100%; }
+.p-left  { width: 226px; left: 650px; top: 120px; rotate: -7deg; }
+.p-right { width: 226px; left: 978px; top: 112px; rotate: 7deg; }
+.p-mid   { width: 280px; left: 780px; top: 40px; z-index: 3; }
+</style></head><body>
+<div class="card">
+  <div class="copy">
+    <span class="pill"><span>FullMart by Shotlin</span></span>
+    <h1>Your business.<br><em class="rb">Your app.</em></h1>
+    <div class="price"><span>Monthly base price</span><b>₹5,000</b><i>+ 18% GST</i></div>
+    <p class="sub">Try the <b class="rb">live app</b>. Get your <b class="rb">estimate</b>.</p>
+  </div>
+  <div class="tiles">
+    <img src="../../public/img/fullmart/tile-grocery.webp"><img src="../../public/img/fullmart/tile-food.webp"><img src="../../public/img/fullmart/tile-shop.webp"><img src="../../public/img/fullmart/tile-services.webp"><img src="../../public/img/fullmart/tile-medical.webp"><img src="../../public/img/fullmart/tile-rides.webp">
+  </div>
+  <div class="url">shotlin.in/fullmart</div>
+  <img class="mock p-left" src="phones/food.webp" alt="">
+  <img class="mock p-right" src="phones/rides.webp" alt="">
+  <img class="mock p-mid" src="phones/grocery.webp" alt="">
+</div>
+</body></html>

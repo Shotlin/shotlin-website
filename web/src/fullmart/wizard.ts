@@ -4,10 +4,13 @@ import { colourNumber, defaultColour, isHexColour, isLogoData, makePalette } fro
 import { makeLogo, readLogo } from "./logo";
 import { observePhoneFit } from "./phone";
 import { detectedPhoneCountry, parseWhatsAppNumber, phoneCountry, phoneCountryOptions } from "./phone-country";
+import { toUsd } from "./currency.mjs";
+import { cachedRegion, getRegion } from "../region";
 
 let catalog = bundledCatalog;
 
 type Plan = "monthly" | "purchase";
+type Currency = "INR" | "USD";
 type Group = "modules" | "services" | "extras";
 type Selection = Record<Group, string[]>;
 type Draft = Selection & {
@@ -30,6 +33,8 @@ type SavedQuote = {
   apk: string | null;
   demo: string;
   lines: RateLine[];
+  /** "USD" when the server already converted the amounts; missing means rupees */
+  currency?: Currency;
 };
 type RateLine = { id: string; name: string; monthly: number; purchase: number; description?: string; requires?: string };
 type Action = { group: Group; item: string };
@@ -61,12 +66,18 @@ function readSession(): BuilderSession | null {
   return null;
 }
 
-const money = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
+const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 0, maximumFractionDigits: 2 });
+/** Rupees for India, US dollars everywhere else. Decided from the visitor's location (see ../region). */
+let currency: Currency = cachedRegion() === "INTL" ? "USD" : "INR";
+const priceNote = () => currency === "USD" ? "Prices are in US dollars." : "Prices exclude 18% GST.";
 const ist = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" });
 const text = (value: string) => value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]!);
 const asset = (id: string) => `/img/fullmart/tile-${({ restaurant: "food", ecommerce: "shop", pharmacy: "medical" } as Record<string, string>)[id] ?? id}.webp`;
 const attr = (value: boolean) => value ? "checked" : "";
-const rowPrice = (amount: number) => money.format(amount);
+/** Format an amount for display. `from` says what the amount is in: the rate card and old servers use rupees. */
+const rowPrice = (amount: number, from: Currency = "INR") =>
+  currency === "USD" ? usd.format(from === "USD" ? amount : toUsd(amount)) : inr.format(amount);
 const lineGroup = { modules: "Main modules", services: "Service add-ons", extras: "Feature add-ons" };
 const featureRequirements = () => new Map((catalog.extras as RateLine[]).filter(({ requires }) => requires).map(({ id, requires }) => [id, requires!]));
 
@@ -140,6 +151,13 @@ export function initFullmartBuilder() {
   let pricingNotice = "";
   let savedPhone = session?.savedPhone ?? "";
   let builderContext: Promise<void> | undefined;
+
+  void getRegion().then((region) => {
+    const next: Currency = region === "INTL" ? "USD" : "INR";
+    if (next === currency) return;
+    currency = next;
+    if (dialog.open) render();
+  });
 
   function useCatalog(current: typeof bundledCatalog) {
     if (catalog.rateCard === current.rateCard) return;
@@ -268,6 +286,7 @@ export function initFullmartBuilder() {
     return `
       <h3 tabindex="-1">Choose your stores</h3>
       <p>Choose any combination. They’ll appear together in your app’s navigation.</p>
+      <p class="fm-wizard__price-note">${priceNote()}</p>
       <div class="fm-wizard__store-grid">${catalog.modules.map((item) => `
         <label class="fm-wizard__store">
           <img src="${asset(item.id)}" alt="" width="48" height="48" />
@@ -399,7 +418,7 @@ export function initFullmartBuilder() {
     return `
       <h3 tabindex="-1">Your itemized estimate</h3>
       ${pricingNotice ? `<p class="fm-wizard__pricing-notice" role="status">${pricingNotice}</p>` : ""}
-      <p>Each main module starts at ${rowPrice(catalog.modules[0].monthly)}/month or ${rowPrice(catalog.modules[0].purchase)} one time. Add-ons are priced individually.</p>
+      <p>Each main module starts at ${rowPrice(catalog.modules[0].monthly)}/month or ${rowPrice(catalog.modules[0].purchase)} one time. Add-ons are priced individually. ${priceNote()}</p>
       <fieldset class="fm-wizard__field fm-wizard__plans">
         <legend>Choose how you’d like to pay</legend>
         <div class="fm-wizard__choice-grid">
@@ -426,7 +445,7 @@ export function initFullmartBuilder() {
   }
 
   const paymentLabel = () => draft.plan === "monthly" ? "Managed monthly" : "One-time purchase";
-  const chosenPrice = (totals: Record<Plan, number>) => `${rowPrice(totals[draft.plan])}${draft.plan === "monthly" ? "/month" : ""}`;
+  const chosenPrice = (totals: Record<Plan, number>, from: Currency = "INR") => `${rowPrice(totals[draft.plan], from)}${draft.plan === "monthly" ? "/month" : ""}`;
 
   const shareUrl = (path: string) => new URL(path, location.origin).href;
   const shareableSite = !["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
@@ -446,7 +465,7 @@ export function initFullmartBuilder() {
       `WhatsApp: ${savedPhone}`,
     ], [
       `Estimate: ${quote.quoteNumber}`,
-      `Plan: ${paymentLabel()} · ${chosenPrice(quote.totals)}${quote.demoPrices ? " (sample pricing)" : ""}`,
+      `Plan: ${paymentLabel()} · ${chosenPrice(quote.totals, quote.currency)}${currency === "INR" ? " + 18% GST" : ""}${quote.demoPrices ? " (sample pricing)" : ""}`,
       stores && `Stores: ${stores}`,
       services && `Services: ${services}`,
       extras && `Features: ${extras}`,
@@ -463,8 +482,9 @@ export function initFullmartBuilder() {
     if (saved) return `
       <h3 tabindex="-1">Your estimate is saved</h3>
       <p><b>${saved.quoteNumber}</b> · ${ist.format(new Date(saved.createdAt))} IST</p>
-      <div class="fm-wizard__receipt"><b>${text(contact.name)}</b><span>${text(draft.brand || "FullMart")} · <bdi dir="ltr">${text(savedPhone)}</bdi></span><span>${paymentLabel()}</span><strong>${chosenPrice(saved.totals)}</strong>
-        <small>${rowPrice(saved.totals.monthly)}/month · ${rowPrice(saved.totals.purchase)} one-time purchase</small>
+      <div class="fm-wizard__receipt"><b>${text(contact.name)}</b><span>${text(draft.brand || "FullMart")} · <bdi dir="ltr">${text(savedPhone)}</bdi></span><span>${paymentLabel()}</span><strong>${chosenPrice(saved.totals, saved.currency)}</strong>
+        <small>${rowPrice(saved.totals.monthly, saved.currency)}/month · ${rowPrice(saved.totals.purchase, saved.currency)} one-time purchase</small>
+        <small>${priceNote()}</small>
         ${saved.demoPrices ? "<small>Sample software prices</small>" : ""}</div>
       <section class="fm-wizard__android" aria-labelledby="fullmart-android-title">
         <h4 id="fullmart-android-title">Your branded demo</h4>
@@ -480,14 +500,14 @@ export function initFullmartBuilder() {
         <a class="fm-button fm-button--outline" href="${whatsapp(saved)}" target="_blank" rel="noopener noreferrer">Open WhatsApp ↗</a>
       </div>
       <ul class="fm-wizard__price-list" aria-label="Saved estimate items">
-        ${saved.lines.map((line) => `<li><b>${text(line.name)}</b><strong>${rowPrice(line.monthly)}<small>/mo</small></strong><strong>${rowPrice(line.purchase)}</strong></li>`).join("")}
+        ${saved.lines.map((line) => `<li><b>${text(line.name)}</b><strong>${rowPrice(line.monthly, saved?.currency)}<small>/mo</small></strong><strong>${rowPrice(line.purchase, saved?.currency)}</strong></li>`).join("")}
       </ul>`;
 
     const amount = currentRows(draft).reduce((sum, line) => sum + line[draft.plan], 0);
     return `
       <h3 tabindex="-1">Who is the estimate for?</h3>
       <p>Save your setup and open a ready-to-send WhatsApp message to Shotlin.</p>
-      <div class="fm-wizard__receipt"><b>${paymentLabel()}</b><strong>${rowPrice(amount)}${draft.plan === "monthly" ? "/month" : ""}</strong>${catalog.demoPrices ? "<small>Sample software prices</small>" : ""}</div>
+      <div class="fm-wizard__receipt"><b>${paymentLabel()}</b><strong>${rowPrice(amount)}${draft.plan === "monthly" ? "/month" : ""}</strong><small>${priceNote()}</small>${catalog.demoPrices ? "<small>Sample software prices</small>" : ""}</div>
       <form id="fullmart-contact" data-contact>
         <label class="fm-wizard__input">Your name <input name="name" required maxlength="100" autocomplete="name" value="${text(contact.name)}" /></label>
         <div class="fm-wizard__input">
@@ -502,7 +522,7 @@ export function initFullmartBuilder() {
         </div>
         <label class="fm-wizard__input">Business name <input name="business" maxlength="40" autocomplete="organization" value="${text(draft.brand)}" /></label>
         <label class="fm-wizard__input">Business address (optional) <input name="address" maxlength="240" autocomplete="street-address" value="${text(contact.address)}" /></label>
-        <p class="fm-wizard__note">Shotlin stores these details with your estimate and uses them to follow up. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
+        <p class="fm-wizard__note">Shotlin stores these details with your estimate and uses them to follow up. <a href="/privacy" target="_blank" rel="noopener">Privacy policy</a></p>
         <p class="fm-wizard__error" role="alert" data-contact-error hidden></p>
       </form>`;
   }
@@ -633,7 +653,7 @@ export function initFullmartBuilder() {
     draft.brand = String(details.get("business") ?? draft.brand).trim();
     saveDraft();
     configurePreview();
-    const fields = { ...design, brand: draft.brand, logo: activeLogo(), ...contact, phone: number.number, rateCard: catalog.rateCard, ideas: draft.ideas.filter((idea) => idea.trim()) };
+    const fields = { ...design, brand: draft.brand, logo: activeLogo(), ...contact, phone: number.number, rateCard: catalog.rateCard, currency, ideas: draft.ideas.filter((idea) => idea.trim()) };
     const signature = JSON.stringify(fields);
     if (request?.signature !== signature) request = { id: crypto.randomUUID(), signature };
     saveSession();

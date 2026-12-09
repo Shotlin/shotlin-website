@@ -5,6 +5,7 @@ import { extname, resolve, sep } from "node:path";
 import { pipeline } from "node:stream/promises";
 import { fileURLToPath } from "node:url";
 import quotes from "../api/fullmart/quotes.mjs";
+import region from "../api/region.mjs";
 
 const root = fileURLToPath(new URL("../dist", import.meta.url));
 const quotesPath = /^\/api\/fullmart\/quotes\/?$/;
@@ -29,14 +30,22 @@ createServer(async (req, res) => {
     const url = new URL(req.url, "http://localhost");
     const pathname = decodeURIComponent(url.pathname);
     if (quotesPath.test(pathname)) return await quotes(req, res);
+    if (pathname === "/api/region") return region(req, res);
     if (!["GET", "HEAD"].includes(req.method)) return res.writeHead(405, { Allow: "GET, HEAD" }).end();
+
+    // Page URLs have no trailing slash. Old slash links and /index.html get a permanent redirect.
+    if (!pathname.startsWith("/fullmart-preview/")) {
+      let clean = pathname.endsWith("/index.html") ? pathname.slice(0, -"/index.html".length) || "/" : pathname;
+      if (clean.length > 1) clean = clean.replace(/\/+$/, "") || "/";
+      if (clean !== pathname) return res.writeHead(308, { Location: clean + url.search }).end();
+    }
 
     const page = demoPath.test(pathname) ? "/fullmart/demo/index.html" : pathname;
     let filename = resolve(root, "." + page);
     if (filename !== root && !filename.startsWith(root + sep)) return res.writeHead(404).end();
     let info = await readInfo(filename);
     if (info?.isDirectory()) {
-      if (!pathname.endsWith("/")) return res.writeHead(308, { Location: url.pathname + "/" + url.search }).end();
+      if (pathname.startsWith("/fullmart-preview") && !pathname.endsWith("/")) return res.writeHead(308, { Location: url.pathname + "/" + url.search }).end();
       filename = resolve(filename, "index.html");
       info = await readInfo(filename);
     }

@@ -3,28 +3,37 @@
 
 User-agent: *
 Allow: /
+Disallow: /fullmart-preview/
 
 # AI search crawlers (power ChatGPT Search, Claude and Perplexity answers)
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /fullmart-preview/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /fullmart-preview/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /fullmart-preview/
 
+# The FullMart live preview (app engine and artwork) is not for crawling or training, for any bot.
 # Training crawlers — allowed by choice (change to Disallow: / to opt out; this does not affect Google Search)
 User-agent: GPTBot
 Allow: /
+Disallow: /fullmart-preview/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /fullmart-preview/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /fullmart-preview/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /fullmart-preview/
 
 Sitemap: https://shotlin.in/sitemap.xml

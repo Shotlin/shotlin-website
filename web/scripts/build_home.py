@@ -1,3 +1,4 @@
+from slashless import slashless  # page URLs have no trailing slash
 import json, re, sys
 sys.path.insert(0, "scripts")
 from seo import CFG, organization, website, faq_ld, HOME_FAQ, json_ld
@@ -58,5 +59,5 @@ for k, val in dict(hero=h, logos=P['logos'], work=w, stats=s_, opslin=o, voices=
 t = t.replace('{{ldjson}}', json_ld([organization(), website(), faq_ld(HOME_FAQ)]))
 t = re.sub(r'<(span|b) data-count="(\d+)">0</\1>', lambda m: '<%s class="cnt" data-count="%s"><span class="sr-only">%s</span></%s>' % (m.group(1), m.group(2), m.group(2), m.group(1)), t)
 t = t.replace('%%wa%%', CFG['wa'])
-open('index.html', 'w', encoding='utf-8').write(t)
+open('index.html', 'w', encoding='utf-8').write(slashless(t))
 print('ok', t.count('{{'))
