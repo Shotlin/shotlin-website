@@ -5,6 +5,7 @@
 import { gsap, $, $$, reduced, lenis, bindCursor } from "./core";
 import { botSVG } from "./bot";
 import { waLink, gmailLink, mailtoLink } from "./config";
+import { captureLead } from "./track";
 
 type Opt = { v: string; icon?: string; hint?: string; say?: string };
 type Step = { key: string; label: string; q: string; bot: string; multi?: boolean; opts?: Opt[]; kind?: "range" | "form" | "review" };
@@ -189,6 +190,7 @@ export function initBrief() {
   const send = (how: "wa" | "mail") => {
     const text = message();
     const subject = `Project brief from ${data.name}`;
+    captureLead({ name: String(data.name), type: (data.type as string[]).join(", "), stage: String(data.stage || ""), budget: String(data.budget || ""), timeline: String(data.time || ""), idea: String(data.idea || ""), contact: String(data.contact || ""), channel: how === "wa" ? "whatsapp" : "gmail" });
     if (how === "wa") window.open(waLink(text), "_blank", "noopener");
     else if (!window.open(gmailLink(subject, text), "_blank", "noopener")) location.href = mailtoLink(subject, text);
     talk("Sent! A founder will reply within one working day. 🎉");

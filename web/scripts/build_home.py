@@ -57,7 +57,6 @@ for k, val in dict(hero=h, logos=P['logos'], work=w, stats=s_, opslin=o, voices=
     t = t.replace('{{%s}}' % k, val)
 t = t.replace('{{ldjson}}', json_ld([organization(), website(), faq_ld(HOME_FAQ)]))
 t = re.sub(r'<(span|b) data-count="(\d+)">0</\1>', lambda m: '<%s class="cnt" data-count="%s"><span class="sr-only">%s</span></%s>' % (m.group(1), m.group(2), m.group(2), m.group(1)), t)
-t = t.replace('tel:+916297831930', 'tel:' + CFG['tel']).replace('916297831930', CFG['wa'])
 t = t.replace('%%wa%%', CFG['wa'])
 open('index.html', 'w', encoding='utf-8').write(t)
 print('ok', t.count('{{'))

@@ -10,7 +10,7 @@ import os
 from html import escape
 from urllib.parse import quote
 
-from seo import (SITE, EMAIL, WA, WA_DISPLAY, TEL, FOUNDER_WA, FOUNDER_DISPLAY, FOUNDER_TEL, S, ORG_ID, WEBSITE_ID, SAYAN_ID, SOUVIK_ID,
+from seo import (SITE, EMAIL, WA, WA_DISPLAY, TEL, S, ORG_ID, WEBSITE_ID, SAYAN_ID, SOUVIK_ID,
                  TODAY, FIRST_PUBLISHED, SERVICES, gmail, mailto, organization, website, person_sayan, person_souvik,
                  faq_ld, service_ld, json_ld, HOME_FAQ)
 from seo_pages import PAGES as SVC_PAGES, HUB as SVC_HUB
@@ -783,7 +783,6 @@ def build_contact():
         <a class="way way--wa magnetic" href="{wa("Hi Shotlin! I'd love to talk about a project.")}" target="_blank" rel="noopener">{icon('chat')}<span><small class="mono">WhatsApp · company line · fastest</small><b>{WA_DISPLAY}</b></span><i>↗</i></a>
         <a class="way magnetic" href="{gmail('Project enquiry', MAIL_TEMPLATES[1][3])}" target="_blank" rel="noopener">{icon('receipt')}<span><small class="mono">Email · opens Gmail with the message written</small><b>{EMAIL}</b></span><i>→</i></a>
         <a class="way magnetic" href="tel:{TEL}">{icon('phone')}<span><small class="mono">Call the studio</small><b>{WA_DISPLAY}</b></span><i>→</i></a>
-        <a class="way magnetic" href="{FOUNDER_WA}?text={quote("Hi Souvik! I found Shotlin and want to talk about a project.")}" target="_blank" rel="noopener">{icon('users')}<span><small class="mono">Founder direct · WhatsApp</small><b>{FOUNDER_DISPLAY}</b></span><i>↗</i></a>
         <div class="way way--loc">
           <div class="radar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
           <span><small class="mono">Studio</small><b>Kolkata, West Bengal, India</b><em class="mono">22.57° N · 88.36° E · <span data-clock>--:--</span> IST</em></span>
@@ -997,10 +996,10 @@ LEGAL = {
     ]),
     "privacy": ("Privacy policy", "Privacy Policy | Shotlin", "How Shotlin handles the information you share through this website, WhatsApp, email and calls.", [
         ("h2", "What we collect"), ("p", "Only what you choose to send us: your name, contact details and project information when you message us on WhatsApp, email us or book a call."),
-        ("h2", "The project brief form"), ("p", "The brief form on this site does not store anything on our servers. It opens WhatsApp with your message pre-filled, and nothing is sent until you press send in WhatsApp."),
+        ("h2", "The project brief form"), ("p", "When you send the project brief form, it opens WhatsApp or Gmail with your message pre-filled, and we also save a copy (your name, project details and the contact you give us) in a private Google Sheet that only the Shotlin founders can open, so we can reply and follow up. We keep these only as long as needed to work with you."),
         ("h2", "How we use it"), ("p", "To reply to you, prepare proposals and deliver projects. We never sell your information or add you to marketing lists without asking."),
-        ("h2", "Cookies & analytics"), ("p", "This website does not use advertising cookies. If we add privacy-friendly analytics in the future, this page will say so."),
-        ("h2", "Third parties"), ("p", "Messages you send through WhatsApp or email are also handled by those providers under their own privacy policies."),
+        ("h2", "Cookies & analytics"), ("p", "This website does not use advertising cookies. With your permission we use Google Analytics to count visits, see which pages bring enquiries and which buttons get tapped; your IP address is anonymised. If you choose \"No thanks\" in the cookie notice, no analytics cookies are stored. We do not use the data for advertising."),
+        ("h2", "Third parties"), ("p", "Messages you send through WhatsApp or email are also handled by those providers under their own privacy policies. Google also processes analytics data and the Google Sheet where we store enquiries."),
         ("h2", "Your choices"), ("p", "Email hello@shotlin.in to see, correct or delete the information we hold about you."),
     ]),
     "refund": ("Refund policy", "Refund Policy | Shotlin", "How refunds work for Shotlin projects, milestones and launch kits.", [

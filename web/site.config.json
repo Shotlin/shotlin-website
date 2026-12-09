@@ -5,9 +5,10 @@
   "wa": "917074502635",
   "waDisplay": "+91 70745 02635",
   "tel": "+917074502635",
-  "founderWa": "916297831930",
-  "founderWaDisplay": "+91 62978 31930",
-  "founderTel": "+916297831930",
+  "analytics": {
+    "ga4": "",
+    "leadsEndpoint": ""
+  },
   "social": {
     "linkedin": "https://www.linkedin.com/company/shotlin/",
     "instagram": "https://www.instagram.com/shotlin_official/",

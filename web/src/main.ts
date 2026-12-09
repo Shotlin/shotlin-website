@@ -17,9 +17,11 @@ import { initBot } from "./bot";
 import { initDoodles } from "./doodles";
 import { initBrief } from "./brief";
 import { initDevices } from "./devices";
+import { initAnalytics } from "./track";
 
 const page = document.body.dataset.page || "";
 initDevices();
+initAnalytics();
 
 const extras = () => {
   initDoodles();

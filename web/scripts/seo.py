@@ -17,9 +17,6 @@ WA_NUM = CFG["wa"]
 WA = f"https://wa.me/{WA_NUM}"
 TEL = CFG["tel"]
 WA_DISPLAY = CFG["waDisplay"]
-FOUNDER_WA = f"https://wa.me/{CFG['founderWa']}"
-FOUNDER_DISPLAY = CFG["founderWaDisplay"]
-FOUNDER_TEL = CFG["founderTel"]
 
 ORG_ID = SITE + "/#org"
 WEBSITE_ID = SITE + "/#website"

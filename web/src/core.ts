@@ -5,6 +5,7 @@ import { Flip } from "gsap/Flip";
 import Lenis from "lenis";
 import { initElementsFx } from "./elements-fx";
 import { waLink, gmailLink, mailtoLink } from "./config";
+import { captureLead } from "./track";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, Flip);
 export { gsap, ScrollTrigger, SplitText, Flip };
@@ -269,6 +270,7 @@ brief?.addEventListener("submit", (e) => {
   if (!name) { err.textContent = "Add your name so we know who to reply to."; nameEl.focus(); return; }
   err.textContent = "";
   const text = [`Hi Shotlin! I'm ${name}.`, types.length ? `I want to build: ${types.join(", ")}.` : "", budget ? `Budget: ${budget}.` : "", msg ? `About the idea: ${msg}` : ""].filter(Boolean).join("\n");
+  captureLead({ name, type: types.join(", "), budget: budget || "", idea: msg, channel: "whatsapp" });
   window.open(waLink(text), "_blank", "noopener");
 });
 
