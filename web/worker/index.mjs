@@ -103,8 +103,10 @@ export default {
     if (!pathname.startsWith("/fullmart-preview/")) {
       let clean = pathname.endsWith("/index.html") ? pathname.slice(0, -"/index.html".length) || "/" : pathname;
       if (clean.length > 1) clean = clean.replace(/\/+$/, "") || "/";
-      if (clean !== pathname) {
-        return new Response(null, { status: 308, headers: { Location: new URL(clean + url.search, url).href, "Cache-Control": "public, max-age=3600" } });
+      if (clean !== pathname || url.hostname === "www.shotlin.in") {
+        if (url.hostname === "www.shotlin.in") url.host = "shotlin.in";
+        url.pathname = clean;
+        return new Response(null, { status: 308, headers: { Location: url.href, "Cache-Control": "public, max-age=3600" } });
       }
     }
 

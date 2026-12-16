@@ -1,3 +1,4 @@
+import { track } from "../track";
 import bundledCatalog from "./catalog.json";
 import { lowEndDevice } from "./device";
 import site from "../../site.config.json";
@@ -606,7 +607,10 @@ export function initFullmartBuilder() {
     if (select) configurePreview(select);
     if (!media.matches) loadFrame();
     render(true);
-    if (!restoring) saveSession();
+    if (!restoring) {
+      saveSession();
+      track("fullmart_builder_open");
+    }
     if (media.matches) tapHint();
   }
 
@@ -684,6 +688,7 @@ export function initFullmartBuilder() {
       pricingNotice = "";
       saved = result;
       saveSession();
+      track("generate_lead", { method: "fullmart_estimate", page_path: "/fullmart" });
       live.textContent = "Estimate saved.";
       render(true);
     } catch (err) {
@@ -852,10 +857,4 @@ export function initFullmartBuilder() {
     }
   });
   if (session?.open) open(undefined, true);
-  else if (!location.hash) {
-    // First visit in this tab: open the builder with every store ticked, so the page starts on the full picture.
-    let seen = false;
-    try { seen = sessionStorage.getItem("shotlin.fm-auto") === "1"; sessionStorage.setItem("shotlin.fm-auto", "1"); } catch { /* storage off: open once per load */ }
-    if (!seen) window.setTimeout(() => open(), 700);
-  }
 }

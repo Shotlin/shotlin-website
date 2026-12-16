@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07060f" />
+  <meta name="author" content="Shotlin" />
+  <meta property="og:site_name" content="Shotlin" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("sl-v"))document.documentElement.classList.add("warm")}catch(e){}</script>
+  <style>html.js:not(.ready) body{background:#07060f;margin:0}html.js:not(.ready) body>:not(.veil):not(script){visibility:hidden!important}.veil{display:none}html.js .veil{z-index:9999;color:#fff;--p:0;background:#07060f;place-items:center;font-family:Bricolage Grotesque Variable,system-ui,sans-serif;animation:0s linear 10s forwards vsafe;display:grid;position:fixed;inset:0;overflow:hidden}@keyframes vsafe{to{visibility:hidden;pointer-events:none}}.veil__bg{background:radial-gradient(40% 45% at 50% 46%,#3048ff6b,#0000 70%),radial-gradient(25% 25% at 22% 82%,#c8ff2e1f,#0000 70%);position:absolute;inset:0}.veil__bg:after{content:"";background-image:linear-gradient(#ffffff0d 1px,#0000 1px),linear-gradient(90deg,#ffffff0d 1px,#0000 1px);background-size:56px 56px;position:absolute;inset:0;-webkit-mask-image:radial-gradient(50% 50% at 50% 48%,#000,#0000 80%);mask-image:radial-gradient(50% 50% at 50% 48%,#000,#0000 80%)}.veil__core{flex-direction:column;align-items:center;gap:18px;margin-top:40px;display:flex;position:relative}.veil__orbit{aspect-ratio:1;place-items:center;width:min(240px,62vw);display:grid;position:relative}.veil__ring{width:100%;height:100%;position:absolute;inset:0;transform:rotate(-90deg)}.veil__ring circle{fill:none;stroke-width:3px}.vr-track{stroke:#ffffff1a}.vr-arc{stroke:#c8ff2e;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p));filter:drop-shadow(0 0 6px #c8ff2e99)}.veil__spin{border-radius:50%;animation:2.6s linear infinite vspin;position:absolute;inset:-14px}.veil__spin--2{animation-duration:4.2s;animation-direction:reverse;inset:-30px}.veil__spin i{background:#38d6ff;border-radius:50%;width:10px;height:10px;margin-left:-5px;position:absolute;top:0;left:50%;box-shadow:0 0 14px #38d6ff}.veil__spin--2 i{background:#ff5cc8;width:7px;height:7px;box-shadow:0 0 14px #ff5cc8}@keyframes vspin{to{transform:rotate(360deg)}}.veil__bot{width:58%;margin-top:8%;position:relative}.veil__bot svg{width:100%;height:auto;display:block;overflow:visible}.vb-armL{transform-origin:44px 110px;animation:.18s ease-in-out infinite alternate vtype}.vb-armR{transform-origin:96px 110px;animation:.18s ease-in-out 90ms infinite alternate vtype}@keyframes vtype{to{transform:translateY(3px)rotate(4deg)}}.vb-eyes{transform-origin:70px 56px;animation:3.2s infinite vblink}@keyframes vblink{0%,46%,50%,to{transform:scaleY(1)}48%{transform:scaleY(.1)}}.vb-glow{animation:1.4s ease-in-out infinite alternate vglow}@keyframes vglow{to{opacity:.35}}.veil__glyphs{width:0;height:0;position:absolute;top:44%;left:50%}.veil__glyphs b{color:#c8ff2e;opacity:0;font:700 14px Geist Mono Variable,ui-monospace,monospace;animation:1.8s linear infinite vglyph;position:absolute}.veil__glyphs b:nth-child(2){color:#38d6ff;animation-delay:.3s;left:-28px}.veil__glyphs b:nth-child(3){color:#ff5cc8;animation-delay:.6s;left:22px}.veil__glyphs b:nth-child(4){animation-delay:.9s;left:-12px}.veil__glyphs b:nth-child(5){color:#ffd23f;animation-delay:1.2s;left:30px}.veil__glyphs b:nth-child(6){color:#38d6ff;animation-delay:1.5s;left:-36px}@keyframes vglyph{0%{opacity:0;transform:translateY(0)scale(.6)}15%{opacity:1}to{opacity:0;transform:translateY(-90px)scale(1.1)}}.veil__iconw{z-index:2;width:40%;position:absolute;top:-20%;left:50%;translate:-50%}.veil__icon{width:100%;height:auto;opacity:calc(.45 + var(--p)/180);filter:grayscale(calc(1 - var(--p)/100)) drop-shadow(0 16px 26px #0000008c);animation:2.2s ease-in-out infinite alternate vfloat;display:block}@keyframes vfloat{0%{transform:translateY(0)rotate(-4deg)}to{transform:translateY(-10px)rotate(4deg)}}.veil__log{color:#ffffff73;text-align:left;gap:4px;min-height:58px;margin:0;padding:0;font:500 11px Geist Mono Variable,ui-monospace,monospace;list-style:none;display:grid}.veil__log li{opacity:0;transition:opacity .3s,transform .3s;transform:translateY(6px)}.veil__log li.on{opacity:1;transform:none}.veil__log li.on:before{content:"✓ ";color:#c8ff2e}.veil__label{letter-spacing:-.05em;margin:0;font-size:clamp(34px,5vw,64px);font-weight:700;line-height:1}.veil__sub{letter-spacing:.06em;text-transform:uppercase;color:#fff9;align-items:center;gap:10px;margin:0;font:500 11px Geist Mono Variable,ui-monospace,monospace;display:flex}.veil__sub b{color:#c8ff2e;text-align:right;min-width:3ch}.veil__sub i{background:#c8ff2e;border-radius:50%;width:6px;height:6px;animation:.8s infinite alternate vblink2}@keyframes vblink2{to{opacity:.2}}.reduced .veil{display:none!important}</style>
+
+  <title>Shotlin — App, SaaS &amp; Website Development Company in Kolkata</title>
+  <meta name="description" content="Shotlin is a Kolkata product studio building mobile apps, SaaS platforms, AI agents and websites for startups. 150+ projects shipped by the founders." />
+  <meta name="keywords" content="Shotlin, app development company Kolkata, startup app development India, SaaS development, Flutter app developers, website development agency, AI agent development, DevOps, prebuilt app solutions" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://shotlin.in/" />
+  <link rel="alternate" hreflang="en-IN" href="https://shotlin.in/" />
+  <link rel="alternate" hreflang="x-default" href="https://shotlin.in/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shotlin.in/" />
+  <meta property="og:title" content="Shotlin — Build your startup with founders who ship" />
+  <meta property="og:description" content="Apps, SaaS, AI agents and the cloud they run on. Designed, engineered and launched by Shotlin in Kolkata." />
+  <meta property="og:image" content="https://shotlin.in/img/hero/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Shotlin founders Sayan Mondal and Souvik" />
+  <meta name="twitter:title" content="Shotlin — Build your startup with founders who ship" />
+  <meta name="twitter:description" content="Apps, SaaS, AI agents and the cloud they run on. Designed, engineered and launched by Shotlin in Kolkata." />
+  <meta name="twitter:image" content="https://shotlin.in/img/hero/og.jpg" />
+  <meta name="geo.region" content="IN-WB" />
+  <meta name="geo.placename" content="Kolkata" />
+  <link rel="preload" as="image" href="/img/hero/duo_base.webp" fetchpriority="high" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://shotlin.in/#org","name":"Shotlin","alternateName":["Shotlin Studio","Shotlin Official"],"url":"https://shotlin.in/","logo":{"@type":"ImageObject","url":"https://shotlin.in/img/logo-512.png","width":512,"height":512},"image":"https://shotlin.in/img/hero/og.jpg","description":"Shotlin is a product studio in Kolkata, India that designs and builds mobile apps, SaaS platforms, websites, AI agents and the cloud infrastructure behind them for startups and brands.","slogan":"Build your startup with founders who ship.","email":"hello@shotlin.in","telephone":"+91-70745-02635","address":{"@type":"PostalAddress","addressLocality":"Kolkata","addressRegion":"West Bengal","addressCountry":"IN"},"areaServed":[{"@type":"Country","name":"India"},{"@type":"AdministrativeArea","name":"Worldwide"}],"foundingLocation":{"@type":"Place","name":"Kolkata, West Bengal, India"},"founder":[{"@type":"Person","@id":"https://shotlin.in/about#sayan","name":"Sayan Mondal","jobTitle":"Founder","description":"Founder of Shotlin and Opslin. Leads engineering, cloud infrastructure and DevOps.","url":"https://www.sayanthecoder.in/","image":"https://shotlin.in/img/founders/sayan_park.webp","sameAs":["https://www.sayanthecoder.in/","https://www.linkedin.com/in/sayanthe-coder/","https://www.instagram.com/sayanthecoder/"],"worksFor":[{"@id":"https://shotlin.in/#org"},{"@type":"Organization","name":"Opslin","url":"https://www.opslin.com/"}],"knowsAbout":["DevOps","Cloud infrastructure","Next.js","Flutter","Go","Docker","AI agents"]},{"@type":"Person","@id":"https://shotlin.in/about#souvik","name":"Souvik","jobTitle":"Co-founder, COO & Chief Engineer","description":"Co-founder, COO and chief engineer of Shotlin. Leads product, delivery and engineering.","url":"https://souvikthecoder.in/","image":"https://shotlin.in/img/founders/souvik_office.webp","alternateName":"Souvik the Coder","sameAs":["https://souvikthecoder.in/","https://www.linkedin.com/in/souvik-kumar-barai-994127282/","https://www.instagram.com/julfiker198/","https://github.com/Souvik988"],"worksFor":[{"@id":"https://shotlin.in/#org"},{"@type":"Organization","name":"Opslin","url":"https://www.opslin.com/"}],"knowsAbout":["Flutter","Product engineering","AI agents","MCP","System architecture","Operations"]}],"sameAs":["https://www.linkedin.com/company/shotlin/","https://www.instagram.com/shotlin_official/","https://www.sayanthecoder.in/work/shotlin"],"knowsAbout":["Mobile app development","Flutter","Android app development","iOS app development","SaaS development","Next.js","Node.js","AI agents","WhatsApp automation","Model Context Protocol (MCP)","DevOps","Docker","VPS deployment","Quick commerce apps","Marketplace apps","Website development","Technical SEO"],"contactPoint":[{"@type":"ContactPoint","contactType":"sales","telephone":"+91-70745-02635","email":"hello@shotlin.in","availableLanguage":["English","Hindi","Bengali"],"areaServed":"IN"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Shotlin services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Mobile app development","url":"https://shotlin.in/services/mobile-app-development-kolkata"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Flutter app development","url":"https://shotlin.in/services/flutter-app-development"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"SaaS & web platform development","url":"https://shotlin.in/services/saas-development"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI agent & automation development","url":"https://shotlin.in/services/ai-agent-development"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"DevOps & cloud deployment","url":"https://shotlin.in/services/devops-cloud-deployment"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Website development & SEO","url":"https://shotlin.in/services/website-development-seo"}}]}},{"@type":"WebSite","@id":"https://shotlin.in/#website","url":"https://shotlin.in/","name":"Shotlin","alternateName":["Shotlin Studio","shotlin.in"],"inLanguage":"en-IN","publisher":{"@id":"https://shotlin.in/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long does it take to deliver a launch kit?","acceptedAnswer":{"@type":"Answer","text":"A launch kit starts from a product we have already shipped, so most of the time goes into your branding, content, integrations and store review. You get a written timeline after the first call."}},{"@type":"Question","name":"Do you hand over the complete source code?","acceptedAnswer":{"@type":"Answer","text":"Yes. You own the code, the accounts and the servers. We deploy on infrastructure in your name."}},{"@type":"Question","name":"Launch kit or custom build — what is the difference?","acceptedAnswer":{"@type":"Answer","text":"A launch kit is a proven product adapted to your brand: faster and more affordable. A custom build is designed and engineered from scratch around a unique idea."}},{"@type":"Question","name":"Do you provide maintenance after launch?","acceptedAnswer":{"@type":"Answer","text":"Yes. We monitor, update and keep improving your product, deployed through Opslin on servers you own."}},{"@type":"Question","name":"Which technologies do you use?","acceptedAnswer":{"@type":"Answer","text":"Flutter for Android and iOS; Next.js, React and Node.js for web; Go and Docker for infrastructure; RAG, MCP and LLM tooling for AI."}}]}]}</script>
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-P2Xu9kJm.js"></script>
+  <script type="module" crossorigin src="/assets/wa-float-DWCOIKzL.js"></script>
+  <script type="module" crossorigin src="/assets/main-HpSGLE8k.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/wa-float-BzmUvUXX.css">
+  <link rel="stylesheet" crossorigin href="/assets/main-oZPKtg2S.css">
+</head>
+<body data-page="home" data-bot-hello="Hi! I&#39;m Shotbot. Scroll on and I&#39;ll show you around — or tap me to jump ahead.">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="veil" data-veil data-nosnippet aria-hidden="true">
+    <div class="veil__bg"></div>
+    <div class="veil__core" data-veil-core>
+      <div class="veil__orbit">
+        <svg class="veil__ring" viewBox="0 0 200 200"><circle class="vr-track" cx="100" cy="100" r="96"/><circle class="vr-arc" cx="100" cy="100" r="96" pathLength="100"/></svg>
+        <span class="veil__spin"><i></i></span><span class="veil__spin veil__spin--2"><i></i></span>
+        <span class="veil__iconw" data-veil-iconw><img class="veil__icon" data-veil-icon src="/img/icons/home.webp" alt="" width="160" height="160" /></span>
+        <div class="veil__glyphs"><b>&lt;/&gt;</b><b>{ }</b><b>;</b><b>01</b><b>=&gt;</b><b>#</b></div>
+        <div class="veil__bot">
+          <svg viewBox="0 0 140 172">
+            <line x1="70" y1="24" x2="70" y2="10" stroke="#0e0d0c" stroke-width="4" stroke-linecap="round"/><circle cx="70" cy="8" r="6.5" fill="#38d6ff" stroke="#0e0d0c" stroke-width="3.5"/>
+            <rect x="10" y="46" width="14" height="26" rx="7" fill="#ff5cc8" stroke="#0e0d0c" stroke-width="3.5"/><rect x="116" y="46" width="14" height="26" rx="7" fill="#ff5cc8" stroke="#0e0d0c" stroke-width="3.5"/>
+            <rect x="20" y="22" width="100" height="72" rx="26" fill="#c8ff2e" stroke="#0e0d0c" stroke-width="4"/>
+            <rect x="31" y="33" width="78" height="48" rx="16" fill="#0e0d0c"/>
+            <g class="vb-eyes"><rect x="45" y="48" width="15" height="18" rx="7.5" fill="#38d6ff"/><rect x="80" y="48" width="15" height="18" rx="7.5" fill="#ff7a2e"/></g>
+            <rect x="61" y="90" width="18" height="10" rx="3" fill="#0e0d0c"/>
+            <rect x="42" y="98" width="56" height="42" rx="15" fill="#3048ff" stroke="#0e0d0c" stroke-width="4"/>
+            <g class="vb-armL"><path d="M44 110c-12 6-18 18-20 34" fill="none" stroke="#0e0d0c" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="148" r="7.5" fill="#c8ff2e" stroke="#0e0d0c" stroke-width="3.5"/></g>
+            <g class="vb-armR"><path d="M96 110c12 6 18 18 20 34" fill="none" stroke="#0e0d0c" stroke-width="4" stroke-linecap="round"/><circle cx="118" cy="148" r="7.5" fill="#c8ff2e" stroke="#0e0d0c" stroke-width="3.5"/></g>
+            <rect x="26" y="114" width="88" height="48" rx="8" fill="#1d1d28" stroke="#0e0d0c" stroke-width="3.5"/>
+            <circle class="vb-glow" cx="70" cy="138" r="9" fill="#c8ff2e"/>
+            <path d="M12 162h116l-9 8H21z" fill="#2c2c3a" stroke="#0e0d0c" stroke-width="3.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <p class="veil__label" data-veil-label>Shotlin</p>
+      <p class="veil__sub"><i></i><span data-veil-sub>Booting the studio</span><b data-veil-pct>0</b>%</p>
+      <ul class="veil__log" data-veil-log><li data-at="12">resolving route</li><li data-at="42">compiling motion</li><li data-at="78">warming up Shotbot</li></ul>
+    </div>
+    <script>(function(){var M=[["/launch-kits","Launch kits","Unpacking launch kits","kits"],["/custom","Custom builds","Compiling custom builds","custom"],["/about","About us","Meeting the founders","about"],["/blog","Blog","Brewing fresh notes","blog"],["/contact","Contact","Opening a line to the founders","contact"],["/terms","Terms","Fetching the fine print","blog"],["/privacy","Privacy","Fetching the fine print","blog"],["/refund","Refunds","Fetching the fine print","blog"]];
+window.__vctx=function(p){for(var i=0;i<M.length;i++)if(p.indexOf(M[i][0])===0)return M[i];return["/","Shotlin","Booting the studio","home"]};
+var v=document.currentScript.parentNode,c=__vctx(location.pathname);v.querySelector("[data-veil-label]").textContent=c[1];v.querySelector("[data-veil-sub]").textContent=c[2];v.querySelector("[data-veil-icon]").src="/img/icons"+c[3]+".webp";
+var p=v.querySelector("[data-veil-pct]"),w=document.documentElement.classList.contains("warm"),n=w?58:0;window.__vp=function(){return n};
+var L=v.querySelectorAll("[data-veil-log] li");window.__vlog=function(x){for(var i=0;i<L.length;i++)L[i].classList.toggle("on",x>=+L[i].dataset.at)};["home","kits","custom","about","blog","contact"].forEach(function(k){var im=new Image();im.src="/img/icons"+k+".webp"});(function t(){if(window.__vdone)return;n+=(96-n)*(w?.07:.035);p.textContent=Math.round(n);v.style.setProperty("--p",n);__vlog(n);requestAnimationFrame(t)})();})();</script>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><div class="cursor__ring"><span class="cursor__label"></span></div><div class="cursor__dot"></div></div>
+
+  <header class="nav" data-nav>
+    <a href="/" class="nav__logo" aria-label="Shotlin home">shotlin<span class="dot"></span></a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="/services">Services</a>
+      <a href="/launch-kits">Launch kits</a>
+      <a href="/fullmart" class="nav__fm">FullMart<em>Hot</em></a>
+      <a href="/custom">Custom builds</a>
+      <a href="/about">About</a>
+      <a href="/blog">Blog</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="nav__right">
+      <span class="nav__status mono"><i class="live"></i>Kolkata · <span data-clock>--:--</span></span>
+      <a href="/contact" class="btn btn--dark btn--sm magnetic" data-open-brief><span>Start a project</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <button class="nav__burger" aria-label="Open menu" aria-expanded="false" data-burger><i></i><i></i></button>
+    </div>
+  </header>
+  <div class="menu" data-menu aria-hidden="true">
+    <nav class="menu__links" aria-label="Mobile">
+      <a href="/">Home</a><a href="/services">Services</a><a href="/launch-kits">Launch kits</a><a href="/fullmart" class="menu__fm">FullMart<em>Hot</em></a><a href="/custom">Custom builds</a><a href="/about">About</a><a href="/blog">Blog</a><a href="/contact">Contact</a>
+    </nav>
+    <div class="menu__foot mono"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@shotlin.in&amp;su=Project%20enquiry&amp;body=Hi%20Shotlin%20team%2C%0A%0AI%27d%20like%20to%20talk%20about%20a%20project.%0A%0AMy%20idea%3A%20%5Bone%20or%20two%20lines%5D%0ABudget%3A%20%5Brange%5D%0ATimeline%3A%20%5Bmonth%5D%0A%0AThanks%2C%0A%5BYour%20name%5D" target="_blank" rel="noopener">hello@shotlin.in</a><a href="https://wa.me/917074502635" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+  </div>
+
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" data-hero>
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="dz dz--hero" data-doodles="eyes,spark,code,heart,bolt,cursor" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--ice" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--fire" aria-hidden="true"></div>
+
+      <div class="hero__top">
+        <p class="eyebrow mono reveal-up"><span class="pill-dot"></span>Product studio · Kolkata → Worldwide</p>
+        <ul class="hero__proof reveal-up" aria-label="Highlights">
+          <li><b><span class="cnt" data-count="150"><span class="sr-only">150</span></span>+</b><span>projects shipped</span></li>
+          <li><b class="cnt" data-count="4"><span class="sr-only">4</span></b><span>cities live</span></li>
+          <li><b class="cnt" data-count="2"><span class="sr-only">2</span></b><span>companies run</span></li>
+        </ul>
+      </div>
+
+      <div class="hero__stage" data-stage>
+        <figure class="hero__photo" data-photo>
+          <img class="hero__img" src="/img/hero/duo_base.webp" alt="Shotlin founders Sayan Mondal and Souvik standing side by side with arms crossed" width="1536" height="1024" fetchpriority="high" />
+          <canvas class="hero__gl" data-gl aria-hidden="true"></canvas>
+        </figure>
+
+        <div class="tag tag--ice" data-tag="ice">
+          <span class="tag__icon"><img src="/img/founders/sayan_park.webp" alt="" width="900" height="1350" /></span>
+          <span><b>Sayan Mondal</b><small>Founder · Engineering &amp; Cloud</small></span>
+        </div>
+        <div class="tag tag--fire" data-tag="fire">
+          <span class="tag__icon"><img src="/img/founders/souvik_office.webp" alt="" width="900" height="1350" /></span>
+          <span><b>Souvik</b><small>Co-founder · COO &amp; Chief Engineer</small></span>
+        </div>
+
+      </div>
+
+      <h1 class="hero__title" data-hero-title aria-label="Build your startup with Shotlin">
+        <span class="line"><span class="w">Build</span> <span class="w">your</span> <span class="w serif">startup</span></span>
+        <span class="line"><span class="w">with</span> <span class="w brand">shotlin<span class="dot"></span></span></span>
+      </h1>
+
+      <div class="hero__foot">
+        <p class="hero__sub reveal-up">Apps, SaaS, AI and the cloud they run on — built by two founders who ship.</p>
+        <div class="hero__ctas reveal-up">
+          <a href="/contact" class="btn btn--primary magnetic" data-open-brief data-cursor="Let's talk"><span>Start your project</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#work" class="btn btn--ghost magnetic"><span>See what we shipped</span></a>
+        </div>
+      </div>
+
+      <div class="hero__scroll mono" aria-hidden="true"><span>Scroll</span><i></i></div>
+    </section>
+
+    <!-- ============ LOGO MARQUEE ============ -->
+    <section class="logos" aria-label="Brands we've built, launched and run">
+      <p class="logos__label mono">Brands we've built, launched &amp; run</p>
+      <div class="marquee" data-marquee>
+        <div class="marquee__track">
+          <span class="logo"><img src="/img/brands/opslin.webp" alt="Opslin" height="40" loading="lazy" /></span>
+          <span class="logo"><img src="/img/brands/bakaloo.webp" alt="Bakaloo" height="40" loading="lazy" /></span>
+          <span class="logo logo--txt"><img src="/img/brands/freshcart.webp" alt="" height="34" loading="lazy" />FreshCart</span>
+          <span class="logo"><img src="/img/brands/dealker.webp" alt="Dealker" height="40" loading="lazy" /></span>
+          <span class="logo"><img src="/img/brands/lndry-horizontal.webp" alt="LNDRY" height="36" loading="lazy" /></span>
+          <span class="logo logo--txt"><img src="/img/brands/radha.webp" alt="" height="34" loading="lazy" />Radha</span>
+          <span class="logo"><img src="/img/brands/agnix-studio.webp" alt="Agnix Studio" height="44" loading="lazy" /></span>
+          <span class="logo logo--word">Jimmy <i>&amp;</i> Wax</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BUILD: how an idea becomes an app (real assets) ============ -->
+    <section class="story" data-story aria-label="How an idea becomes an app">
+      <div class="story__pin" data-story-pin>
+        <p class="story__kick mono" data-story-kick>How an app is born at Shotlin</p>
+        <div class="story__line" aria-hidden="true">
+          <span class="story__w story__w--l" data-story-l>From idea</span>
+          <span class="story__gap"></span>
+          <span class="story__w story__w--r" data-story-r>to <span class="serif">shipped.</span></span>
+        </div>
+        <h2 class="sr-only">From idea to shipped: sketch, wireframe, design, code and launch.</h2>
+        <div class="story__media forge" data-story-media>
+          <div class="forge__glow" aria-hidden="true"></div>
+          <div class="forge__grid" aria-hidden="true"></div>
+          <ol class="forge__steps" data-forge-steps>
+            <li><span class="mono">01</span><b>Napkin sketch</b><small>We draw it with you on the first call.</small></li>
+            <li><span class="mono">02</span><b>Wireframe</b><small>Every screen, every flow, mapped.</small></li>
+            <li><span class="mono">03</span><b>Pixel-perfect UI</b><small>Your brand, designed to convert.</small></li>
+            <li><span class="mono">04</span><b>Real code</b><small>Flutter, Node &amp; the cloud behind it.</small></li>
+            <li><span class="mono">05</span><b>Shipped</b><small>Play Store, App Store &amp; your servers.</small></li>
+          </ol>
+          <div class="forge__stage" data-forge-stage>
+            <div class="forge__device" data-forge-phone>
+              <div class="forge__phone">
+                <div class="forge__screen">
+                  <img class="fl-sketch" src="/img/build/app_sketch.webp" alt="Hand-drawn sketch of a grocery delivery app" width="540" height="1304" />
+                  <img class="fl-wire" src="/img/build/app_wire.webp" alt="Wireframe of the grocery delivery app" width="540" height="1304" />
+                  <img class="fl-ui" src="/img/build/app_ui.webp" alt="Final designed grocery delivery app screen" width="540" height="1304" />
+                  <i class="forge__scan" data-forge-scan aria-hidden="true"></i>
+                </div>
+              </div>
+              <div class="forge__notes" data-notes-wire aria-hidden="true">
+                <span style="--x:-112%;--y:12%">8pt grid</span>
+                <span style="--x:104%;--y:30%">48px tap targets</span>
+                <span style="--x:-118%;--y:62%">Every flow mapped</span>
+              </div>
+              <div class="forge__notes" data-notes-ui aria-hidden="true">
+                <span class="sw" style="--x:-122%;--y:16%"><i style="--c:#c8ff2e"></i><i style="--c:#3048ff"></i><i style="--c:#ff5cc8"></i><i style="--c:#ffd23f"></i></span>
+                <span style="--x:106%;--y:26%"><b>Aa</b> Bricolage · 800</span>
+                <span style="--x:-104%;--y:66%">Real product photos</span>
+              </div>
+              <div class="forge__push" data-forge-push aria-hidden="true"><span class="forge__app">fresh.</span><span><b>Order on the way 🛵</b><small>Arriving in 24 min · 4 items</small></span></div>
+              <div class="forge__stores" data-forge-stores aria-hidden="true">
+                <span><svg viewBox="0 0 24 24"><defs><linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38d6ff"/><stop offset=".45" stop-color="#7bd35b"/><stop offset=".75" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff4d6d"/></linearGradient></defs><path d="M5 2.8 18.6 12 5 21.2c-.6.4-1.3 0-1.3-.7V3.5c0-.7.7-1.1 1.3-.7z" fill="url(#gp)"/></svg><em><small>Get it on</small>Google Play</em></span>
+                <span><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.9-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 6.9 1.2 9.2.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.6zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z" fill="#0e0d0c"/></svg><em><small>Download on the</small>App Store</em></span>
+                <span><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1-.6-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z" fill="#3048ff"/><path d="m9.5 13 2 2 3.5-4" fill="none" stroke="#c8ff2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><em><small>Deployed on</small>Opslin</em></span>
+              </div>
+            </div>
+            <div class="forge__code" data-forge-code aria-hidden="true">
+              <div class="forge__bar"><i></i><i></i><i></i><span class="mono">home_screen.dart</span><b class="mono" data-build-status>building…</b></div>
+<pre><span class="cl"><span class="k">class</span> <span class="t">HomeScreen</span> <span class="k">extends</span> <span class="t">StatelessWidget</span> {</span>
+<span class="cl">  <span class="t">Widget</span> <span class="f">build</span>(ctx) =&gt; <span class="t">Scaffold</span>(</span>
+<span class="cl">    appBar: <span class="t">FreshBar</span>(city: <span class="s">"Mumbai"</span>),</span>
+<span class="cl">    body: [<span class="t">PromoBanner</span>(<span class="s">"Fresh in 30 min"</span>),</span>
+<span class="cl">           <span class="t">ProductGrid</span>(api.<span class="f">top</span>(<span class="n">4</span>))],</span>
+<span class="cl">    bottom: <span class="t">OrderBar</span>(onTap: checkout),</span>
+<span class="cl">  );</span>
+<span class="cl">}</span></pre>
+            </div>
+          </div>
+          <div class="dz" data-doodles="spark,star,plus,spark,heart,bolt" aria-hidden="true"></div>
+          <div class="forge__progress" aria-hidden="true"><i data-forge-bar></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES: pinned switcher ============ -->
+    <section class="svc" id="services" data-svc aria-label="What we build">
+      <div class="svc__pin" data-svc-pin>
+        <div class="svc__side">
+          <div class="dz" data-doodles="code,cursor,spark,eyes" aria-hidden="true"></div>
+          <p class="mono kicker">Streamline your business</p>
+          <h2 class="svc__h" data-bot="Scroll and watch each service come alive: apps, dashboards, AI, cloud, websites and games.">Flexible options. <span class="hl">One studio.</span></h2>
+          <ol class="svc__list" data-svc-list>
+            <li class="is-on"><span class="mono">01</span>Mobile apps</li>
+            <li><span class="mono">02</span>SaaS &amp; dashboards</li>
+            <li><span class="mono">03</span>AI agents</li>
+            <li><span class="mono">04</span>Cloud &amp; DevOps</li>
+            <li><span class="mono">05</span>Websites &amp; SEO</li>
+            <li><span class="mono">06</span>Games</li>
+          </ol>
+          <div class="svc__progress"><i data-svc-bar></i></div>
+        </div>
+        <div class="svc__stage" data-svc-stage>
+          <article class="scene scene--apps is-on">
+            <div class="scene__vis">
+              <div class="phone s-ph1"><img src="/img/work/bakaloo-home.webp" alt="Bakaloo grocery app" loading="lazy" width="540" height="1161" /></div>
+              <div class="phone s-ph2"><img src="/img/work/lndry-customer.webp" alt="LNDRY laundry app" loading="lazy" width="540" height="1161" /></div>
+              <div class="phone s-ph3"><img src="/img/work/freshcart-home.webp" alt="FreshCart delivery app" loading="lazy" width="540" height="1161" /></div>
+            </div>
+            <p class="scene__cap"><b>Android &amp; iOS in Flutter.</b> Customer, vendor and rider apps with payments, maps and live tracking.</p>
+          </article>
+          <article class="scene scene--saas">
+            <div class="scene__vis">
+              <div class="browser s-br"><div class="browser__bar"><i></i><i></i><i></i><span>pos.lndry.in/dashboard</span></div><img src="/img/work/lndry-pos-dashboard.webp" alt="LNDRY POS dashboard" loading="lazy" width="1100" height="496" /></div>
+              <div class="kpi s-k1"><small class="mono">Orders today</small><b data-ticker="248">248</b><i class="spark"></i></div>
+              <div class="kpi s-k2"><small class="mono">GST ready</small><b>✓</b></div>
+            </div>
+            <p class="scene__cap"><b>Admin HQs, POS &amp; CRMs.</b> Multi-tenant SaaS in Next.js and Node.</p>
+          </article>
+          <article class="scene scene--ai">
+            <div class="scene__vis">
+              <div class="chat">
+                <div class="chat__top"><span class="chat__av">AI</span><span><b>Store assistant</b><small>online · replies instantly</small></span></div>
+                <p class="bub bub--in">Do you deliver to Adajan before 8 pm?</p>
+                <p class="bub bub--out">Yes! Slots open till 8:30 pm. Want me to add your usual basket? 🧺</p>
+                <p class="bub bub--in">Yes please, and add 2 litres of milk</p>
+                <p class="bub bub--out">Done — 14 items, ₹1,240. Pay on delivery or UPI?</p>
+                <p class="bub bub--typing"><i></i><i></i><i></i></p>
+              </div>
+            </div>
+            <p class="scene__cap"><b>Agents that do real work.</b> WhatsApp AI, RAG and MCP tools with a human in the loop.</p>
+          </article>
+          <article class="scene scene--ops">
+            <div class="scene__vis">
+              <div class="term">
+                <div class="term__bar"><i></i><i></i><i></i><span>deploy · opslin</span></div>
+                <pre class="term__body"><span class="t-d">$</span> git push opslin main
+<span class="t-m">→ build</span>   docker image   <span class="t-ok">✓ 38s</span>
+<span class="t-m">→ health</span>  /api/health    <span class="t-ok">✓ 200</span>
+<span class="t-m">→ ssl</span>     api.yourapp.in <span class="t-ok">✓ issued</span>
+<span class="t-m">→ release</span> v42 → live    <span class="t-ok">✓ 0 downtime</span>
+<span class="t-d">$</span> <span class="t-cur"></span></pre>
+              </div>
+            </div>
+            <p class="scene__cap"><b>Your servers, our pipelines.</b> Docker, CI/CD, SSL, monitoring and rollback.</p>
+          </article>
+          <article class="scene scene--web">
+            <div class="scene__vis">
+              <div class="browser s-br2"><div class="browser__bar"><i></i><i></i><i></i><span>lndry.in</span></div><img src="/img/work/lndry-website-home.webp" alt="LNDRY marketing website" loading="lazy" width="1280" height="720" /></div>
+              <div class="browser s-br3"><div class="browser__bar"><i></i><i></i><i></i><span>agnixstudio.com</span></div><img src="/img/work/agnix-website-home.webp" alt="Agnix Studio website" loading="lazy" width="1280" height="720" /></div>
+              <div class="kpi s-k3"><small class="mono">Lighthouse SEO</small><b>100</b></div>
+            </div>
+            <p class="scene__cap"><b>Immersive sites built to drive enquiries.</b> Motion, speed and SEO from day one.</p>
+          </article>
+          <article class="scene scene--games">
+            <div class="scene__vis">
+              <div class="browser s-br4"><div class="browser__bar"><i></i><i></i><i></i><span>Rustbloom — gameplay</span></div><img src="/img/work/rustbloom.webp" alt="Rustbloom game by Agnix Studio" loading="lazy" width="1100" height="439" /></div>
+            </div>
+            <p class="scene__cap"><b>2D &amp; 2.5D games.</b> Unity and Godot for mobile and PC.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STACK WHEEL ============ -->
+    <section class="wheel" data-wheel aria-label="Our technology stack">
+      <div class="wheel__pin" data-wheel-pin>
+        <div class="wheel__copy">
+          <div class="dz" data-doodles="code,spark,bolt,cursor" aria-hidden="true"></div>
+          <p class="mono kicker">Our stack</p>
+          <h2 class="h2" data-bot="The wheel spins as you scroll. Every tool here runs in a live product.">25 tools.<br /><span class="hl">One team.</span></h2>
+          <p class="sec-head__sub">From the first Figma frame to the server it runs on — we pick the right tool, not the trendy one.</p>
+          <div class="wheel__count mono"><b data-wheel-idx>01</b> / 25</div>
+        </div>
+        <div class="wheel__drum" data-wheel-drum>
+          <ul class="wheel__list" data-wheel-list>
+            <li style="--c:#38d6ff"><i>F</i>Flutter</li><li style="--c:#0e0d0c"><i>N</i>Next.js</li><li style="--c:#38d6ff"><i>R</i>React</li><li style="--c:#3048ff"><i>TS</i>TypeScript</li>
+            <li style="--c:#7bd35b"><i>N</i>Node.js</li><li style="--c:#00add8"><i>Go</i>Go</li><li style="--c:#ffd23f"><i>Py</i>Python</li><li style="--c:#336791"><i>Pg</i>PostgreSQL</li>
+            <li style="--c:#47a248"><i>M</i>MongoDB</li><li style="--c:#ff4d12"><i>R</i>Redis</li><li style="--c:#2496ed"><i>D</i>Docker</li><li style="--c:#009639"><i>Nx</i>Nginx</li>
+            <li style="--c:#f38020"><i>CF</i>Cloudflare</li><li style="--c:#ffca28"><i>Fb</i>Firebase</li><li style="--c:#3048ff"><i>₹</i>Razorpay</li><li style="--c:#25d366"><i>W</i>WhatsApp API</li>
+            <li style="--c:#c8ff2e"><i>AI</i>LLM agents</li><li style="--c:#8a5cff"><i>M</i>MCP servers</li><li style="--c:#ff5cc8"><i>V</i>RAG &amp; vector DBs</li><li style="--c:#0e0d0c"><i>3</i>Three.js</li>
+            <li style="--c:#88ce02"><i>G</i>GSAP</li><li style="--c:#0e0d0c"><i>U</i>Unity</li><li style="--c:#478cbf"><i>Gd</i>Godot</li><li style="--c:#ff5cc8"><i>Fg</i>Figma</li><li style="--c:#ff4d12"><i>O</i>Opslin</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK (horizontal) ============ -->
+    <section class="work" id="work" data-work>
+      <div class="ring" data-ring>
+        <div class="ring__pin" data-ring-pin>
+          <p class="mono kicker ring__kick">Turning visions into digital reality</p>
+          <h2 class="ring__title" data-bot="150+ products shipped and counting. These are a few — the wheel spins as you scroll."><span class="sr-only">150+ products shipped.</span><span class="ring__vis" aria-hidden="true" data-nosnippet><span class="ring__num"><span class="odo" data-odo-ring></span><i>+</i></span><span class="ring__sub">products <span class="serif">shipped.</span></span></span></h2>
+          <div class="ring__stage" aria-hidden="true"><div class="ring__wheel" data-ring-wheel>
+          <figure class="rc rc--ph" style="--accent:#7b3fe4"><img src="/img/work/bakaloo-home.webp" alt="" loading="lazy" width="540" height="1161" /><figcaption><b>Bakaloo</b><span>Grocery app</span></figcaption></figure>
+          <figure class="rc" style="--accent:#7b3fe4"><img src="/img/work/bakaloo-builder.webp" alt="" loading="lazy" width="1100" height="564" /><figcaption><b>Bakaloo HQ</b><span>Storefront builder</span></figcaption></figure>
+          <figure class="rc rc--ph" style="--accent:#e5242b"><img src="/img/work/freshcart-home.webp" alt="" loading="lazy" width="540" height="1161" /><figcaption><b>FreshCart</b><span>Meat &amp; fish delivery</span></figcaption></figure>
+          <figure class="rc rc--ph" style="--accent:#e5242b"><img src="/img/work/freshcart-vendor.webp" alt="" loading="lazy" width="540" height="1161" /><figcaption><b>FreshCuts</b><span>Vendor app</span></figcaption></figure>
+          <figure class="rc rc--ph" style="--accent:#3048ff"><img src="/img/work/dealker-home.webp" alt="" loading="lazy" width="540" height="1161" /><figcaption><b>Dealker</b><span>Marketplace &amp; auctions</span></figcaption></figure>
+          <figure class="rc" style="--accent:#5b4cf5"><img src="/img/work/lndry-pos-dashboard.webp" alt="" loading="lazy" width="1100" height="496" /><figcaption><b>LNDRY POS</b><span>Counter POS &amp; GST</span></figcaption></figure>
+          <figure class="rc rc--ph" style="--accent:#5b4cf5"><img src="/img/work/lndry-customer.webp" alt="" loading="lazy" width="540" height="1161" /><figcaption><b>LNDRY</b><span>Laundry app</span></figcaption></figure>
+          <figure class="rc rc--ph" style="--accent:#ff7a00"><img src="/img/work/radha-store.webp" alt="" loading="lazy" width="540" height="1171" /><figcaption><b>Radha</b><span>Retail AI</span></figcaption></figure>
+          <figure class="rc" style="--accent:#4f7cff"><img src="/img/work/opslin-overview.webp" alt="" loading="lazy" width="1100" height="571" /><figcaption><b>Opslin</b><span>Deploy platform</span></figcaption></figure>
+          <figure class="rc" style="--accent:#b5653a"><img src="/img/work/rustbloom.webp" alt="" loading="lazy" width="1100" height="439" /><figcaption><b>Rustbloom</b><span>2.5D game</span></figcaption></figure>
+          <figure class="rc" style="--accent:#c8a24a"><img src="/img/work/agnix-website-home.webp" alt="" loading="lazy" width="1280" height="720" /><figcaption><b>Agnix Studio</b><span>Cinematic website</span></figcaption></figure>
+          <figure class="rc rc--ph" style="--accent:#c9a24a"><img src="/img/work/jimmywax-home.webp" alt="" loading="lazy" width="540" height="920" /><figcaption><b>Jimmy &amp; Wax</b><span>D2C store app</span></figcaption></figure>
+          </div></div>
+          <p class="ring__cap mono" data-ring-cap><b data-ring-name>Bakaloo</b> · <span data-ring-type>Grocery app</span></p>
+        </div>
+      </div>
+      <div class="work__intro">
+        <p class="mono kicker kicker--light">Turning visions into digital reality</p>
+        <h2 class="h2 split" data-bot="A few favourites from 150+ projects, each with its own case study. Scroll sideways!">Products, <span class="hl">not prototypes.</span></h2>
+        <p class="work__lead">Featured from 150+ projects — real apps, dashboards and users across India.</p>
+        <div class="work__progress mono"><span data-work-idx>01</span> / 07 <i><b data-work-bar></b></i></div>
+      </div>
+      <div class="work__pin" data-work-pin>
+        <div class="work__track" data-work-track>
+
+          <article class="case" style="--accent:#7b3fe4">
+            <div class="case__info">
+              <span class="case__n mono">01</span>
+              <img class="case__logo case__logo--inv" src="/img/brands/bakaloo.webp" alt="Bakaloo" height="34" loading="lazy" />
+              <p class="case__meta mono">Grocery quick commerce · Surat, Gujarat</p>
+              <h3 class="case__title">Local stores, delivered in under an hour.</h3>
+              <p class="case__desc">Customer app with a 59-minute promise, a visual storefront builder, live coverage maps and a WhatsApp CRM with agentic AI.</p>
+              <ul class="chips chips--dark"><li>Flutter</li><li>Node.js</li><li>WhatsApp API</li><li>Agentic AI</li></ul>
+              <div class="case__links"><a class="case__cta" href="https://wa.me/917074502635?text=Hi%20Shotlin!%20I%20saw%20Bakaloo%20and%20want%20to%20build%20something%20like%20it." target="_blank" rel="noopener">Build something like Bakaloo <span>↗</span></a><a class="case__study" href="https://souvikthecoder.in/work/bakaloo/" target="_blank" rel="noopener">Full case study <span>↗</span></a></div>
+            </div>
+            <div class="case__visual">
+              <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>dash.bakaloo.in/theme-builder</span></div><img src="/img/work/bakaloo-builder.webp" alt="Bakaloo storefront builder dashboard" loading="lazy" width="1100" height="564" /></div>
+              <div class="phone phone--a"><img src="/img/work/bakaloo-home.webp" alt="Bakaloo customer app home" loading="lazy" width="540" height="1161" /></div>
+              <div class="phone phone--b"><img src="/img/work/bakaloo-festive.webp" alt="Bakaloo festive campaign screen" loading="lazy" width="540" height="1161" /></div>
+            </div>
+          </article>
+
+          <article class="case" style="--accent:#e5242b">
+            <div class="case__info">
+              <span class="case__n mono">02</span>
+              <span class="case__brand"><img src="/img/brands/freshcart.webp" alt="" height="30" loading="lazy" />FreshCart</span>
+              <p class="case__meta mono">Meat, fish &amp; seafood q-commerce · Hyderabad</p>
+              <h3 class="case__title">Fresh cuts in 30 minutes.</h3>
+              <p class="case__desc">B2C and B2B shopping modes, weight-based cuts, voice search, plus the FreshCuts vendor app for requests, supplies and earnings.</p>
+              <ul class="chips chips--dark"><li>Flutter</li><li>REST APIs</li><li>Maps</li><li>Payments</li></ul>
+              <div class="case__links"><a class="case__cta" href="https://wa.me/917074502635?text=Hi%20Shotlin!%20I%20saw%20FreshCart%20and%20want%20to%20build%20something%20like%20it." target="_blank" rel="noopener">Build something like FreshCart <span>↗</span></a><a class="case__study" href="https://souvikthecoder.in/work/freshcart/" target="_blank" rel="noopener">Full case study <span>↗</span></a></div>
+            </div>
+            <div class="case__visual case__visual--phones">
+              <div class="phone phone--c"><img src="/img/work/freshcart-home.webp" alt="FreshCart customer app" loading="lazy" width="540" height="1161" /></div>
+              <div class="phone phone--d"><img src="/img/work/freshcart-vendor.webp" alt="FreshCuts vendor app" loading="lazy" width="540" height="1161" /></div>
+            </div>
+          </article>
+
+          <article class="case" style="--accent:#3048ff">
+            <div class="case__info">
+              <span class="case__n mono">03</span>
+              <img class="case__logo case__logo--inv" src="/img/brands/dealker.webp" alt="Dealker" height="38" loading="lazy" />
+              <p class="case__meta mono">Electronics marketplace · Delhi</p>
+              <h3 class="case__title">Shop. Bid. Repair.</h3>
+              <p class="case__desc">Brand-led discovery, live deals, auctions and repair booking in one app — backed by vendor &amp; rider apps and an ops dashboard.</p>
+              <ul class="chips chips--dark"><li>Flutter</li><li>Node.js</li><li>Marketplace</li></ul>
+              <div class="case__links"><a class="case__cta" href="https://wa.me/917074502635?text=Hi%20Shotlin!%20I%20saw%20Dealker%20and%20want%20to%20build%20something%20like%20it." target="_blank" rel="noopener">Build something like Dealker <span>↗</span></a><a class="case__study" href="https://souvikthecoder.in/work/dealker/" target="_blank" rel="noopener">Full case study <span>↗</span></a></div>
+            </div>
+            <div class="case__visual case__visual--phones">
+              <div class="phone phone--c"><img src="/img/work/dealker-home.webp" alt="Dealker marketplace app" loading="lazy" width="540" height="1161" /></div>
+              <div class="stat-card"><b>3</b><span>apps + ops dashboard</span></div>
+            </div>
+          </article>
+
+          <article class="case" style="--accent:#5b4cf5">
+            <div class="case__info">
+              <span class="case__n mono">04</span>
+              <img class="case__logo" src="/img/brands/lndry-horizontal.webp" alt="LNDRY" height="32" loading="lazy" />
+              <p class="case__meta mono">India's first garment-care marketplace · Pune</p>
+              <h3 class="case__title">Drop your dirty work.</h3>
+              <p class="case__desc">Customer, partner and rider apps plus a full counter POS with GST finance — and the marketing site at lndry.in.</p>
+              <ul class="chips chips--dark"><li>Flutter</li><li>Next.js</li><li>POS</li><li>WhatsApp</li></ul>
+              <div class="case__links"><a class="case__cta" href="https://lndry.in/" target="_blank" rel="noopener">Visit lndry.in <span>↗</span></a><a class="case__study" href="https://souvikthecoder.in/work/lndry/" target="_blank" rel="noopener">Full case study <span>↗</span></a></div>
+            </div>
+            <div class="case__visual">
+              <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>pos.lndry.in/dashboard</span></div><img src="/img/work/lndry-pos-dashboard.webp" alt="LNDRY POS dashboard" loading="lazy" width="1100" height="496" /></div>
+              <div class="phone phone--a"><img src="/img/work/lndry-customer.webp" alt="LNDRY customer app" loading="lazy" width="540" height="1161" /></div>
+              <div class="phone phone--b"><img src="/img/work/lndry-partner.webp" alt="LNDRY partner app" loading="lazy" width="540" height="1161" /></div>
+            </div>
+          </article>
+
+          <article class="case" style="--accent:#ff7a00;--fg:#0e0d0c">
+            <div class="case__info">
+              <span class="case__n mono">05</span>
+              <span class="case__brand"><img src="/img/brands/radha.webp" alt="" height="30" loading="lazy" />Radha</span>
+              <p class="case__meta mono">Retail intelligence &amp; nutrition AI</p>
+              <h3 class="case__title">Scan. Track. Act.</h3>
+              <p class="case__desc">A barcode scan becomes a store action: inventory, expiry alerts, audits and a live health score — plus nutrient scanning for shoppers.</p>
+              <ul class="chips chips--dark"><li>Flutter</li><li>Computer vision</li><li>OCR</li><li>AI</li></ul>
+              <div class="case__links"><a class="case__cta" href="https://wa.me/917074502635?text=Hi%20Shotlin!%20I%20saw%20Radha%20and%20want%20to%20build%20something%20like%20it." target="_blank" rel="noopener">Build something like Radha <span>↗</span></a><a class="case__study" href="https://souvikthecoder.in/work/radha/" target="_blank" rel="noopener">Full case study <span>↗</span></a></div>
+            </div>
+            <div class="case__visual case__visual--phones">
+              <div class="phone phone--c"><img src="/img/work/radha-store.webp" alt="Radha store app" loading="lazy" width="540" height="1171" /></div>
+              <div class="stat-card"><b>82<small>/100</small></b><span>store health, live</span></div>
+            </div>
+          </article>
+
+          <article class="case" style="--accent:#ffd23f;--fg:#0e0d0c">
+            <div class="case__info">
+              <span class="case__n mono">06</span>
+              <span class="case__brand case__brand--word">Jimmy <i>&amp;</i> Wax</span>
+              <p class="case__meta mono">Premium shoe-care commerce</p>
+              <h3 class="case__title">Shine that lasts.</h3>
+              <p class="case__desc">A navy-and-gold catalogue of polishes, kits and gift packs with best sellers and a smooth cart-to-order flow.</p>
+              <ul class="chips chips--dark"><li>Flutter</li><li>Commerce</li></ul>
+              <div class="case__links"><a class="case__cta" href="https://wa.me/917074502635?text=Hi%20Shotlin!%20I%20saw%20Jimmy%20%26%20Wax%20and%20want%20to%20build%20something%20like%20it." target="_blank" rel="noopener">Build something like this <span>↗</span></a><a class="case__study" href="https://souvikthecoder.in/work/jimmywax/" target="_blank" rel="noopener">Full case study <span>↗</span></a></div>
+            </div>
+            <div class="case__visual case__visual--phones">
+              <div class="phone phone--c"><img src="/img/work/jimmywax-home.webp" alt="Jimmy &amp; Wax app" loading="lazy" width="540" height="920" /></div>
+            </div>
+          </article>
+
+          <article class="case" style="--accent:#c8ff2e;--fg:#0e0d0c">
+            <div class="case__info">
+              <span class="case__n mono">07</span>
+              <img class="case__logo" src="/img/brands/agnix-studio.webp" alt="Agnix Studio" height="40" loading="lazy" />
+              <p class="case__meta mono">Games · Android &amp; PC</p>
+              <h3 class="case__title">Rustbloom &amp; ANTAR — The Last Flame.</h3>
+              <p class="case__desc">Our story-mode 2.5D platformer in a flowering clockwork garden, and the cinematic studio site for Agnix Studio's upcoming title.</p>
+              <ul class="chips chips--dark"><li>Unity</li><li>Godot</li><li>2.5D</li></ul>
+              <div class="case__links"><a class="case__cta" href="https://www.agnixstudio.com/" target="_blank" rel="noopener">agnixstudio.com <span>↗</span></a><a class="case__study" href="https://www.sayanthecoder.in/work/antar" target="_blank" rel="noopener">Full case study <span>↗</span></a></div>
+            </div>
+            <div class="case__visual case__visual--stack">
+              <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>Rustbloom — gameplay</span></div><img src="/img/work/rustbloom.webp" alt="Rustbloom gameplay" loading="lazy" width="1100" height="439" /></div>
+              <div class="browser browser--sm"><div class="browser__bar"><i></i><i></i><i></i><span>agnixstudio.com</span></div><img src="/img/work/agnix-website-home.webp" alt="Agnix Studio website" loading="lazy" width="1280" height="720" /></div>
+            </div>
+          </article>
+
+          <article class="case case--end">
+            <div class="end">
+              <p class="mono kicker kicker--light">Your turn</p>
+              <h3 class="end__title">Number 08 <span class="serif">could be yours.</span></h3>
+              <a href="/contact" data-open-brief class="btn btn--primary btn--lg magnetic"><span>Start your project</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats stats--odo" aria-label="Shotlin in numbers">
+      <div class="stats__sweep" aria-hidden="true"></div>
+      <div class="stat"><b><span class="sr-only">150+</span><span class="stat__v" aria-hidden="true" data-nosnippet><span class="odo" data-odo="150"></span><i>+</i></span></b><p>projects shipped for startups &amp; brands</p></div>
+      <div class="stat"><b><span class="sr-only">25</span><span class="stat__v" aria-hidden="true" data-nosnippet><span class="odo" data-odo="25"></span></span></b><p>tools in our everyday stack</p></div>
+      <div class="stat"><b><span class="sr-only">4</span><span class="stat__v" aria-hidden="true" data-nosnippet><span class="odo" data-odo="4"></span></span></b><p>cities live: Surat, Hyderabad, Delhi, Pune</p></div>
+      <div class="stat"><b><span class="sr-only">About 5</span><span class="stat__v" aria-hidden="true" data-nosnippet>~<span class="odo" data-odo="5"></span><small>min</small></span></b><p>to deploy on Opslin, our own platform</p></div>
+    </section>
+
+    <!-- ============ FOUNDERS ============ -->
+    <section class="founders" id="founders" data-founders>
+      <div class="dz" data-doodles="heart,eyes,star,spark,chat,heart" aria-hidden="true"></div>
+      <div class="sec-head sec-head--center">
+        <p class="mono kicker">Team behind the wonders</p>
+        <h2 class="h2 split" data-bot="Meet my makers! Sayan architects the cloud, Souvik runs product and code. Tap a card.">Two founders. <span class="hl">Zero hand-offs.</span></h2>
+      </div>
+      <div class="pduo">
+        <a class="pcard pcard--ice" href="/about#sayan" data-cursor="Meet Sayan">
+          <figure class="pcard__media"><img src="/img/founders/sayan_park.webp" alt="Sayan Mondal, founder of Shotlin, sitting on a park bench in Kolkata" loading="lazy" width="900" height="1350" /></figure>
+          <div class="pcard__cap">
+            <span class="pcard__el mono" aria-hidden="true">01</span>
+            <h3>Sayan Mondal</h3>
+            <p class="roles mono" data-roles="Founder|DevOps engineer|Cloud architect|App developer"><span>Founder</span></p>
+          </div>
+        </a>
+        <a class="pcard pcard--fire" href="/about#souvik" data-cursor="Meet Souvik">
+          <figure class="pcard__media"><img src="/img/founders/souvik_office.webp" alt="Souvik, co-founder, COO and chief engineer of Shotlin, in the studio office" loading="lazy" width="900" height="1350" /></figure>
+          <div class="pcard__cap">
+            <span class="pcard__el mono" aria-hidden="true">02</span>
+            <h3>Souvik</h3>
+            <p class="roles mono" data-roles="Co-founder &amp; COO|Chief engineer|Operator|Coder|Product lead"><span>Co-founder &amp; COO</span></p>
+          </div>
+        </a>
+      </div>
+      <p class="founders__more"><a href="/about" class="link-arrow">Our story <span>→</span></a></p>
+    </section>
+
+    <!-- ============ OPSLIN ============ -->
+    <section class="opslin" id="opslin" data-opslin>
+      <div class="opslin__inner">
+        <div class="opslin__copy">
+          <p class="mono kicker kicker--light">Our sister company</p>
+          <img class="opslin__logo" src="/img/brands/opslin-white.webp" alt="Opslin" height="44" loading="lazy" />
+          <h2 class="h2 h2--light split" data-bot="Opslin is our sister company. It deploys apps on servers YOU own.">Your server. <span class="serif">Your rules.</span></h2>
+          <p class="opslin__lead">Every product needs a home. Connect a Linux VPS you own and go live in about five minutes — domains, SSL, databases, logs and one-click rollback.</p>
+          <ul class="opslin__feats">
+            <li><span>→</span>Git push → health-checked release</li>
+            <li><span>→</span>Outbound-only Go agent</li>
+            <li><span>→</span>PostgreSQL · MySQL · MongoDB · Redis</li>
+            <li><span>→</span>Opslin MCP for ChatGPT, Claude &amp; Gemini</li>
+          </ul>
+          <div class="opslin__ctas">
+            <a href="https://www.opslin.com/" target="_blank" rel="noopener" class="btn btn--light magnetic"><span>Visit opslin.com</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a href="https://dash.opslin.com/register" target="_blank" rel="noopener" class="btn btn--ghost-light magnetic"><span>Start free beta</span></a>
+          </div>
+          <p class="opslin__note mono">Every Shotlin product can ship on Opslin — on infrastructure you own.</p>
+        </div>
+        <div class="opslin__screens" data-opslin-screens>
+          <div class="browser browser--dark s1"><div class="browser__bar"><i></i><i></i><i></i><span>dash.opslin.com/overview</span></div><img src="/img/work/opslin-overview.webp" alt="Opslin fleet overview" loading="lazy" width="1100" height="571" /></div>
+          <div class="browser browser--dark s2"><div class="browser__bar"><i></i><i></i><i></i><span>dash.opslin.com/servers</span></div><img src="/img/work/opslin-servers.webp" alt="Opslin servers screen" loading="lazy" width="1100" height="571" /></div>
+          <div class="browser browser--dark s3"><div class="browser__bar"><i></i><i></i><i></i><span>dash.opslin.com/databases</span></div><img src="/img/work/opslin-databases.webp" alt="Opslin databases screen" loading="lazy" width="1100" height="562" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS: horizontal rhythm panels ============ -->
+    <section class="flow" id="process" data-flow aria-label="How we work">
+      <div class="flow__intro">
+        <p class="mono kicker">How we work</p>
+        <h2 class="h2 flow__h" data-bot="Four steps, no surprises. Keep scrolling and they slide past like a film reel.">From your idea to a <span class="hl">launch-ready</span> product.</h2>
+      </div>
+      <div class="flow__pin" data-flow-pin>
+        <div class="flow__track" data-flow-track>
+          <article class="fp fp--1">
+            <span class="fp__n">01</span>
+            <div class="fp__vis" aria-hidden="true">
+              <svg viewBox="0 0 320 240"><g class="v-notes"><rect x="40" y="40" width="90" height="70" rx="8" fill="#ffd23f"/><rect x="150" y="30" width="90" height="70" rx="8" fill="#ff5cc8"/><rect x="90" y="120" width="90" height="70" rx="8" fill="#38d6ff"/><rect x="200" y="120" width="80" height="62" rx="8" fill="#c8ff2e"/></g><g class="v-lens"><circle cx="150" cy="120" r="42" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="8"/><path d="M180 150l40 40" stroke="#fff" stroke-width="12" stroke-linecap="round"/></g></svg>
+            </div>
+            <h3 class="flow__word">Discover</h3>
+            <p>A call with both founders. Written scope, timeline &amp; fixed quote.</p>
+            <span class="fp__t mono">Week 0</span>
+          </article>
+          <article class="fp fp--2">
+            <span class="fp__n">02</span>
+            <div class="fp__vis" aria-hidden="true">
+              <svg viewBox="0 0 320 240"><rect x="70" y="20" width="180" height="200" rx="22" fill="none" stroke="#fff" stroke-width="5"/><path class="v-draw" d="M95 55h130M95 80h80M95 110h130v50H95zM95 180h55M170 180h55" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="v-pen"><path d="M232 150l40-40 14 14-40 40-20 6z" fill="#ffd23f" stroke="#0e0d0c" stroke-width="4" stroke-linejoin="round"/></g></svg>
+            </div>
+            <h3 class="flow__word">Design</h3>
+            <p>Flows, interface &amp; a clickable prototype before any code.</p>
+            <span class="fp__t mono">Week 1–2</span>
+          </article>
+          <article class="fp fp--3">
+            <span class="fp__n">03</span>
+            <div class="fp__vis" aria-hidden="true">
+              <svg viewBox="0 0 320 240"><text x="40" y="150" font-family="Geist Mono Variable, monospace" font-size="120" font-weight="700" fill="#fff">&lt;/&gt;</text><g class="v-bars"><rect x="40" y="185" width="70" height="12" rx="6" fill="#c8ff2e"/><rect x="120" y="185" width="110" height="12" rx="6" fill="#ffd23f"/><rect x="40" y="205" width="140" height="12" rx="6" fill="#38d6ff"/></g></svg>
+            </div>
+            <h3 class="flow__word">Develop</h3>
+            <p>Weekly demos on real devices. You always know where it stands.</p>
+            <span class="fp__t mono">Sprint by sprint</span>
+          </article>
+          <article class="fp fp--4">
+            <span class="fp__n">04</span>
+            <div class="fp__vis" aria-hidden="true">
+              <svg viewBox="0 0 320 240"><g class="v-rocket"><path d="M160 30c30 24 40 64 30 110h-60c-10-46 0-86 30-110z" fill="#fff" stroke="#0e0d0c" stroke-width="5"/><circle cx="160" cy="88" r="14" fill="#38d6ff" stroke="#0e0d0c" stroke-width="5"/><path d="M130 120l-24 30h28M190 120l24 30h-28" fill="#ffd23f" stroke="#0e0d0c" stroke-width="5" stroke-linejoin="round"/><path class="v-fire" d="M140 142c6 30 14 44 20 48 6-4 14-18 20-48-7 6-13 4-20-6-7 10-13 12-20 6z" fill="#ffd23f" stroke="#0e0d0c" stroke-width="4"/></g></svg>
+            </div>
+            <h3 class="flow__word">Launch</h3>
+            <p>Stores, servers, monitoring — and we stay after launch.</p>
+            <span class="fp__t mono">Launch + beyond</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="voices" data-nosnippet aria-label="Testimonials">
+      <div class="dz" data-doodles="heart,star,heart,chat,spark" aria-hidden="true"></div>
+      <div class="sec-head sec-head--center">
+        <p class="mono kicker">Client testimonials</p>
+        <h2 class="h2 split">Happy clients. <span class="serif">Kind words.</span></h2>
+      </div>
+      <!-- PLACEHOLDER testimonials: replace quotes, names & avatars with real client words before launch -->
+      <div class="tmarquee" data-tmarquee>
+        <div class="tmarquee__row">
+          <figure class="quote"><blockquote>“They didn't just build our app — they built the dashboard, the CRM and the server it runs on. One team, zero hand-offs.”</blockquote><figcaption><img src="/img/avatars/a1.webp" alt="" loading="lazy" width="240" height="240" /><span><b>Client name</b><small>Founder · Quick commerce</small></span><em class="mono">sample</em></figcaption></figure>
+          <figure class="quote"><blockquote>“Weekly demos on real phones. We always knew exactly where the product stood.”</blockquote><figcaption><img src="/img/avatars/a2.webp" alt="" loading="lazy" width="240" height="240" /><span><b>Client name</b><small>Owner · Retail chain</small></span><em class="mono">sample</em></figcaption></figure>
+          <figure class="quote"><blockquote>“Launch day was boring — in the best way. Everything just worked.”</blockquote><figcaption><img src="/img/avatars/a3.webp" alt="" loading="lazy" width="240" height="240" /><span><b>Client name</b><small>Product lead · Marketplace</small></span><em class="mono">sample</em></figcaption></figure>
+          <figure class="quote"><blockquote>“The AI agent on WhatsApp now handles most of our first replies. Our team finally breathes.”</blockquote><figcaption><img src="/img/avatars/a4.webp" alt="" loading="lazy" width="240" height="240" /><span><b>Client name</b><small>Director · D2C brand</small></span><em class="mono">sample</em></figcaption></figure>
+          <figure class="quote"><blockquote>“Fast, honest and obsessed with details. It felt like having co-founders, not vendors.”</blockquote><figcaption><img src="/img/avatars/a5.webp" alt="" loading="lazy" width="240" height="240" /><span><b>Client name</b><small>Founder · Services startup</small></span><em class="mono">sample</em></figcaption></figure>
+          <figure class="quote"><blockquote>“From idea to Play Store faster than we planned — and the app feels premium.”</blockquote><figcaption><img src="/img/avatars/a6.webp" alt="" loading="lazy" width="240" height="240" /><span><b>Client name</b><small>Co-founder · Consumer app</small></span><em class="mono">sample</em></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq">
+      <div class="faq__head">
+        <p class="mono kicker">Frequently asked</p>
+        <h2 class="h2 split" data-bot="The most-asked questions. Still stuck? WhatsApp a founder — real humans reply.">Good <span class="serif">questions.</span></h2>
+        <p class="sec-head__sub">Still curious? <a href="https://wa.me/917074502635" target="_blank" rel="noopener" class="u">Message us on WhatsApp</a> — a founder replies.</p>
+      </div>
+      <div class="faq__list">
+        <details class="qa"><summary>How long does it take to deliver a launch kit?<i></i></summary><div class="qa__a"><p>A launch kit starts from a product we've already shipped, so most of the time goes into your branding, content, integrations and store review. You get a written timeline after the first call.</p></div></details>
+        <details class="qa"><summary>Do you hand over the complete source code?<i></i></summary><div class="qa__a"><p>Yes. You own the code, the accounts and the servers — we deploy on infrastructure in your name.</p></div></details>
+        <details class="qa"><summary>Launch kit or custom build — what's the difference?<i></i></summary><div class="qa__a"><p>A <a class="u" href="/launch-kits">launch kit</a> is a proven product adapted to your brand: faster and more affordable. A <a class="u" href="/custom">custom build</a> is designed and engineered from scratch around a unique idea.</p></div></details>
+        <details class="qa"><summary>Do you provide maintenance after launch?<i></i></summary><div class="qa__a"><p>Yes. We monitor, update and keep improving your product, deployed through Opslin on servers you own.</p></div></details>
+        <details class="qa"><summary>Which technologies do you use?<i></i></summary><div class="qa__a"><p>Flutter for Android &amp; iOS; Next.js, React and Node.js for web; Go and Docker for infrastructure; RAG, MCP and LLM tooling for AI.</p></div></details>
+      </div>
+    </section>
+
+    <section class="cta cta--band" data-cta>
+      <canvas class="cta__fx" data-cta-fx aria-hidden="true"></canvas>
+      <div class="dz" data-doodles="eyes,spark,heart,code,star,bolt,chat,plus" aria-hidden="true"></div>
+      <div class="cta__inner cta__inner--band">
+        <p class="mono kicker kicker--light">Let's build</p>
+        <h2 class="cta__title split" data-bot="This is the fun part: a free 30-minute call with both founders. Tap the button!">Got an idea? <span class="serif">Let's make it</span> <span class="grad">ship.</span></h2>
+        <div class="cta__row">
+          <a href="/contact" class="btn btn--light btn--lg magnetic" data-cursor="Let's talk" data-open-brief><span>Book a discovery call</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="https://wa.me/917074502635?text=Hi%20Shotlin!%20I%27d%20love%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" class="btn btn--ghost-light btn--lg magnetic"><span>WhatsApp us</span></a>
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@shotlin.in&amp;su=Project%20enquiry&amp;body=Hi%20Shotlin%20team%2C%0A%0AI%27d%20like%20to%20talk%20about%20a%20project.%0A%0AMy%20idea%3A%20%5Bone%20or%20two%20lines%5D%0ABudget%3A%20%5Brange%5D%0ATimeline%3A%20%5Bmonth%5D%0A%0AThanks%2C%0A%5BYour%20name%5D" target="_blank" rel="noopener" class="btn btn--ghost-light btn--lg magnetic"><span>Email us in Gmail</span></a>
+        </div>
+        <ul class="cta__facts mono"><li>30-min call · free</li><li>Reply in 1 working day</li><li>Scope, timeline &amp; quote in writing</li></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="peek" data-peek aria-hidden="true"></div>
+    <div class="footer__panel">
+    <div class="footer__lead"><p class="footer__tag">Build faster.<br /><span class="serif">Ship without the hassle.</span></p><a href="/contact" class="btn btn--lime magnetic" data-open-brief><span>Start a project</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+    <div class="footer__cols">
+      <div>
+        <p class="mono kicker">Studio</p>
+        <a href="/services">Services</a><a href="/launch-kits">Launch kits</a><a href="/fullmart">FullMart</a><a href="/custom">Custom builds</a><a href="/about">About us</a><a href="/blog">Blog</a><a href="/contact">Contact</a>
+      </div>
+      <div>
+        <p class="mono kicker">Services</p>
+        <a href="/services/mobile-app-development-kolkata">Mobile app development</a>
+        <a href="/services/flutter-app-development">Flutter app development</a>
+        <a href="/services/saas-development">SaaS development</a>
+        <a href="/services/ai-agent-development">AI agent development</a>
+        <a href="/services/devops-cloud-deployment">DevOps &amp; cloud</a>
+        <a href="/services/website-development-seo">Website development &amp; SEO</a>
+      </div>
+      <div>
+        <p class="mono kicker">Follow Shotlin</p>
+        <a href="https://www.linkedin.com/company/shotlin/" target="_blank" rel="me noopener">Shotlin on LinkedIn ↗</a>
+        <a href="https://www.instagram.com/shotlin_official/" target="_blank" rel="me noopener">Shotlin on Instagram ↗</a>
+        <p class="mono kicker footer__k2">The founders</p>
+        <a href="https://www.sayanthecoder.in/" target="_blank" rel="me noopener">Sayan Mondal — Founder ↗</a>
+        <a href="https://www.linkedin.com/in/sayanthe-coder/" target="_blank" rel="me noopener">Sayan on LinkedIn ↗</a>
+        <a href="https://www.instagram.com/sayanthecoder/" target="_blank" rel="me noopener">Sayan on Instagram ↗</a>
+        <a href="https://souvikthecoder.in/" target="_blank" rel="me noopener">Souvik — Founder &amp; COO ↗</a>
+        <a href="https://www.linkedin.com/in/souvik-kumar-barai-994127282/" target="_blank" rel="me noopener">Souvik on LinkedIn ↗</a>
+        <a href="https://www.instagram.com/julfiker198/" target="_blank" rel="me noopener">Souvik on Instagram ↗</a>
+      </div>
+      <div>
+        <p class="mono kicker">Say hi</p>
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@shotlin.in&amp;su=Project%20enquiry&amp;body=Hi%20Shotlin%20team%2C%0A%0AI%27d%20like%20to%20talk%20about%20a%20project.%0A%0AMy%20idea%3A%20%5Bone%20or%20two%20lines%5D%0ABudget%3A%20%5Brange%5D%0ATimeline%3A%20%5Bmonth%5D%0A%0AThanks%2C%0A%5BYour%20name%5D" target="_blank" rel="noopener">hello@shotlin.in ↗</a>
+        <a href="https://wa.me/917074502635" target="_blank" rel="noopener">+91 70745 02635 ↗</a>
+        <a href="tel:+917074502635">Call the studio</a>
+        <p class="mono kicker footer__k2">Family</p>
+        <a href="https://www.opslin.com/" target="_blank" rel="noopener">Opslin — deploy on your servers ↗</a>
+        <a href="https://dash.opslin.com/register" target="_blank" rel="noopener">Opslin free beta ↗</a>
+        <span class="mono footer__time">Kolkata · <span data-clock>--:--</span> IST</span>
+      </div>
+    </div>
+    <div class="footer__word" data-footer-word aria-hidden="true">shotlin<span class="dot"></span></div>
+    <div class="footer__base mono"><span>© 2026 Shotlin · Kolkata, India</span><span class="footer__legal"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a></span><a href="#top" data-top>Back to top ↑</a></div>
+    </div>
+  </footer>
+
+  <a href="/contact" class="mcta" data-mcta data-open-brief>Start your project <span>→</span></a>
+
+
+</body>
+</html>

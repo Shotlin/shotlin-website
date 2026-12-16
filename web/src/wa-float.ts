@@ -16,6 +16,7 @@ function message(path: string, region: Region): string {
     const price = region === "INTL" ? "$65" : "₹5,000 + 18% GST";
     return `Hi Shotlin, I want to make my app with FullMart. The monthly base price is ${price}. Please tell me more.`;
   }
+  if (path.startsWith("/launch-kits/marketplace")) return "Hi Shotlin, I want to connect local shops in a multi-vendor marketplace. Could we discuss seller onboarding, commissions and pricing?";
   if (path.startsWith("/launch-kits")) return "Hi Shotlin, I have a software inquiry about your launch kits. I need software for my business.";
   if (path.startsWith("/services")) return "Hi Shotlin, I have a software inquiry. I'd like to talk about building software with you.";
   return "Hi Shotlin, I have a software inquiry. I need software built for my business.";

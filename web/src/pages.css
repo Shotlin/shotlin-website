@@ -520,3 +520,43 @@
   .pj__body { padding: 22px; }
   .way { padding: 18px; }
 }
+
+.market-model {
+  padding: clamp(48px, 7vw, 110px) 6vw;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 5vw;
+  scroll-margin-top: 80px;
+}
+.market-model p:not(.kicker) { margin-top: 1em; max-width: 60ch; line-height: 1.6; }
+.market-model fieldset {
+  min-width: 0;
+  padding: clamp(18px, 3vw, 42px);
+  border: 1px solid var(--line-2);
+  border-radius: 24px;
+  background: var(--paper);
+}
+.market-model legend { padding: 6px 12px; background: var(--ink); color: white; border-radius: 20px; }
+.market-model label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.market-model input {
+  width: 40%;
+  padding: 12px;
+  font: 500 16px var(--f-body);
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  color: var(--ink);
+  background: white;
+}
+.market-model output {
+  display: block;
+  margin: 22px 0 12px;
+  color: #3048ff;
+  font: 700 clamp(24px, 2.2vw, 38px)/1.12 var(--f-display);
+  overflow-wrap: anywhere;
+}
+.market-model small { display: block; line-height: 1.5; }
+@media (max-width: 850px) {
+  .market-model { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  body:has(.market-model:focus-within) :is(.mcta, .wa-fab) { visibility: hidden !important; }
+}

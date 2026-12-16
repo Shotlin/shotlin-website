@@ -1,0 +1,66 @@
+- link "Skip to content":
+  - /url: "#main"
+- banner:
+  - link "Shotlin home":
+    - /url: /
+    - text: shotlin
+  - navigation "Primary":
+    - link "Launch kits":
+      - /url: /launch-kits
+  - button "Get started"
+- main:
+  - region "Your business. Your app.":
+    - paragraph: FullMart by Shotlin
+    - heading "Your business. Your app." [level=1]:
+      - text: Your business.
+      - emphasis: Your app.
+    - paragraph: Pick what you want to sell or offer. Try your customer’s experience, then make it yours with your name, colours and features.
+    - paragraph: Monthly base price ₹5,000 + 18% GST · $65 outside India
+    - button "Get started"
+    - link "Try the live app":
+      - /url: "#preview"
+    - paragraph: Explore the demo without signing up.
+    - region "FullMart customer app":
+      - heading "FullMart customer app" [level=2]
+      - button "Open live app"
+      - img "Grocery preview"
+      - text: Live demo
+  - region "Find your starting point":
+    - heading "Find your starting point" [level=2]
+    - paragraph: Pick a store to begin your setup.
+    - group "Choose a module to preview":
+      - button "Grocery Neighbourhood shops, essentials and delivery":
+        - strong: Grocery
+        - text: Neighbourhood shops, essentials and delivery
+      - button "Food Restaurant menus, add-ons and orders":
+        - strong: Food
+        - text: Restaurant menus, add-ons and orders
+      - button "Services Local bookings and provider workflows":
+        - strong: Services
+        - text: Local bookings and provider workflows
+      - button "Shop An online storefront, bag and orders":
+        - strong: Shop
+        - text: An online storefront, bag and orders
+      - button "Medical Sample pharmacy and appointment workflows":
+        - strong: Medical
+        - text: Sample pharmacy and appointment workflows
+      - button "Rides Vehicle selection, trips and parcels":
+        - strong: Rides
+        - text: Vehicle selection, trips and parcels
+  - region "Built by two founders who ship.":
+    - paragraph: The people behind FullMart
+    - heading "Built by two founders who ship." [level=2]:
+      - text: Built by two founders who
+      - emphasis: ship.
+    - paragraph: Sayan and Souvik design, build and launch every FullMart app themselves. You talk to the founders, not a ticket queue.
+    - button "Start your FullMart app"
+    - link "Talk to the founders":
+      - /url: /contact
+    - figure:
+      - img "Shotlin founders Sayan Mondal and Souvik, the team behind FullMart"
+    - paragraph: Sayan Mondal Founder · Engineering & cloud
+    - paragraph: Souvik Co-founder · COO & Chief Engineer
+  - region "What FullMart is, and what we sell":
+    - heading "What FullMart is, and what we sell" [level=2]
+    - paragraph:
+      - strong: FullMart is a

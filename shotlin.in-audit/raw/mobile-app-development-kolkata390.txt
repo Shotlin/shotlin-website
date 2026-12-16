@@ -1,0 +1,55 @@
+- link "Skip to content":
+  - /url: "#main"
+- banner:
+  - link "Shotlin home":
+    - /url: /
+    - text: shotlin
+  - button "Open menu"
+- main:
+  - paragraph: Services · Mobile app development · Kolkata
+  - heading "Mobile app development in Kolkata that ships." [level=1]
+  - paragraph: Android and iOS apps for startups and brands — designed, built and launched by the two founders.
+  - link "Get a free quote":
+    - /url: /contact
+  - link "WhatsApp a founder":
+    - /url: https://wa.me/917074502635?text=Hi%20Shotlin%21%20I%27m%20looking%20for%20mobile%20app%20development.
+  - paragraph: Shotlin is a mobile app development company in Kolkata, India. We design and build Android and iOS apps in Flutter for startups and growing brands — customer apps, vendor apps, rider apps and the admin dashboard behind them — and launch them to the Play Store and App Store on infrastructure you own.
+  - paragraph: What you get
+  - heading "What's included in our mobile app development." [level=2]
+  - article:
+    - heading "Android & iOS from one codebase" [level=3]
+    - paragraph: Flutter apps that feel native on both stores, built and tested together.
+  - article:
+    - heading "The whole app suite" [level=3]
+    - paragraph: Customer, store or vendor, and rider apps, plus an admin dashboard to run the business.
+  - article:
+    - heading "Payments that work in India" [level=3]
+    - paragraph: UPI, cards, wallets and cash on delivery, with GST-ready invoices where you need them.
+  - article:
+    - heading "Maps and live tracking" [level=3]
+    - paragraph: Delivery zones, slots, live rider location and order status that updates instantly.
+  - article:
+    - heading "Push, WhatsApp and SMS" [level=3]
+    - paragraph: Order updates, offers and reminders that bring customers back.
+  - article:
+    - heading "You own everything" [level=3]
+    - paragraph: Source code, store listings, domains and servers are created in your name.
+  - paragraph: How it works
+  - heading "How a project works." [level=2]
+  - list:
+    - listitem: "01 Discover: a call with both founders, then a written scope, timeline and fixed quote."
+    - listitem: "02 Design: flows, interface and a clickable prototype before any production code."
+    - listitem: "03 Build: weekly demos on real phones so you always know where it stands."
+    - listitem: "04 Launch: store submission, servers, monitoring — and we stay on after go-live."
+  - paragraph: Proof
+  - heading "Products we've shipped." [level=2]
+  - paragraph:
+    - text: Real apps with real users. See all of them on our
+    - link "custom builds":
+      - /url: /custom
+    - text: page.
+  - article:
+    - link "Bakaloo case study":
+      - /url: https://souvikthecoder.in/work/bakaloo/
+      - text: dash.bakaloo.in
+      - img "dash.bakaloo.in"
