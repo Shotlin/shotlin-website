@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@theme {
+  --color-violet-deep: #3652cf;
+  --font-display: "Inter Variable", sans-serif;
+}
+:root {
+  --font-inter: "Inter Variable", system-ui, sans-serif;
+}
+body {
+  color: #1e1b16;
+  font-family: var(--font-inter);
+  overflow-x: clip;
+}
+::selection {
+  background: #e8ecff;
+  color: #3652cf;
+}
+:focus-visible {
+  outline: 3px solid #879dff;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html,
+  [data-reading] {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The product screenshots were captured in the old purple theme; shift them to Shotlin blue until they are retaken. */
+img[src$="/laundry/software/dashboard.webp"],
+img[src$="/laundry/software/pos.webp"],
+img[src$="/laundry/software/03_orders.webp"],
+img[src$="/laundry/software/04_book.webp"],
+img[src$="/laundry/software/05_analytics.webp"],
+img[src$="/laundry/software/receipt.webp"],
+img[src$="/laundry/software/tag.webp"] {
+  filter: hue-rotate(-20deg) saturate(1.05);
+}

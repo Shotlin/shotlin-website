@@ -1,0 +1,16 @@
+export const company = {
+  legalName: "Shotlin",
+  brandName: "Shotlin Laundry POS",
+  tagline: "Bill, tag and track every garment",
+  registeredOffice: "Kolkata, West Bengal, India",
+  email: "hello@shotlin.in",
+  supportEmail: "hello@shotlin.in",
+  phonePlaceholder: "+91 70745 02635",
+  whatsappPlaceholder: "+91 70745 02635",
+  supportPhoneHref: "tel:+917074502635",
+  whatsappHref: "https://wa.me/917074502635",
+  instagramHref: "https://www.instagram.com/shotlin_official",
+  siteUrl: "https://shotlin.in/laundry",
+  parentUrl: "https://shotlin.in",
+  businessHours: "Monday–Saturday, 10:00 AM to 7:00 PM",
+};
