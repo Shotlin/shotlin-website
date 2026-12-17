@@ -14,7 +14,7 @@
 - [Mobile app development in Kolkata](https://shotlin.in/services/mobile-app-development-kolkata): Android and iOS apps for startups
 - [Flutter app development](https://shotlin.in/services/flutter-app-development): one codebase, two app stores
 - [SaaS development](https://shotlin.in/services/saas-development): multi-tenant platforms, dashboards, POS and CRM
-- [Shotlin Laundry POS](https://shotlin.in/services/laundry-pos-software): laundry billing, garment tags, pickup and delivery (live at pos.lndry.in)
+- [Shotlin Laundry POS](https://shotlin.in/services/laundry-pos-software): laundry billing, garment tags, pickup and delivery (live at laundry.shotlin.in)
 - [AI agent development](https://shotlin.in/services/ai-agent-development): WhatsApp AI, RAG and MCP servers
 - [DevOps and cloud deployment](https://shotlin.in/services/devops-cloud-deployment): Docker, CI/CD and servers you own
 - [Website development and SEO](https://shotlin.in/services/website-development-seo): fast, animated, SEO-first websites
