@@ -97,6 +97,9 @@ export default {
     if (previewPath.test(url.pathname) && !previewAllowed(request, url)) return denied();
     const { pathname } = url;
 
+    // Short link: shotlin.in/pos -> the Shotlin Laundry POS page.
+    if (url.pathname.replace(/\/+$/, "") === "/pos") return new Response(null, { status: 302, headers: { Location: "https://shotlin.in/launch-kits/laundry-pos" } });
+
     // Page URLs have no trailing slash: /fullmart, not /fullmart/. Old links that still have one (or end in
     // /index.html) get a permanent redirect, so search engines and shared links settle on the clean URL.
     // The FullMart preview folder keeps its slash because the app loads its files relative to it.
