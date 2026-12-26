@@ -276,6 +276,13 @@ export default function home() {
   });
 
 
+  /* ---------------- Shelf: tiles pop up, phones rise inside them ---------------- */
+  if (!reduced) $$(".tile").forEach((t, i) => {
+    gsap.from(t, { y: 80, scale: 0.94, autoAlpha: 0, duration: 1, ease: "expo.out", delay: (i % 4) * 0.07, clearProps: "transform", scrollTrigger: { trigger: t, start: "top 94%" } });
+    const ph = $(".tile__ph img", t);
+    if (ph) gsap.fromTo(ph, { yPercent: 14 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: t, start: "top bottom", end: "center center", scrub: true } });
+  });
+
   /* ---------------- Founders (headroom-safe parallax) ---------------- */
   $$(".pcard").forEach((card, i) => {
     const media = $(".pcard__media", card);

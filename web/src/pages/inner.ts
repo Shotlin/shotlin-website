@@ -61,6 +61,7 @@ function kit() {
       });
       box.addEventListener("pointerleave", () => gsap.to(vis, { rotateY: 0, rotateX: 0, duration: 1, ease: "power3" }));
     }
+    if ($("[data-hub]")) {
     // hub: lines draw from the core, nodes pop in
     const paths = $$<SVGPathElement>(".hub__lines path");
     paths.forEach((p) => { const l = p.getTotalLength(); gsap.set(p, { strokeDasharray: l, strokeDashoffset: l }); });
@@ -68,6 +69,7 @@ function kit() {
       .from(".hub__core", { scale: 0.4, autoAlpha: 0, duration: 1, ease: "back.out(1.8)" })
       .to(paths, { strokeDashoffset: 0, duration: 1, ease: "power2.inOut", stagger: 0.12 }, 0.4)
       .from(".hub__node", { scale: 0.5, autoAlpha: 0, duration: 0.8, ease: "back.out(2)", stagger: 0.12 }, 0.8);
+    }
     rise(".feat", ".feats__grid", 0.07);
   }
   // gallery: horizontal pin when it overflows
@@ -79,6 +81,29 @@ function kit() {
     gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: "[data-gal]", start: "top top", end: () => `+=${dist()}`, pin: true, scrub: 1, invalidateOnRefresh: true } });
   });
   rise(".mini", ".others__row", 0.06);
+}
+
+/* ---------------- Work index: rows slide in, the phone peeks under the pointer ---------------- */
+function work() {
+  if (reduced) return;
+  $$("[data-wrow]").forEach((r) => {
+    gsap.from(r, { y: 60, autoAlpha: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: r, start: "top 94%" } });
+    if (!finePointer) return;
+    const peek = $(".wrow__peek", r);
+    const x = gsap.quickTo(peek, "x", { duration: 0.7, ease: "power3" }), rot = gsap.quickTo(peek, "rotation", { duration: 0.7, ease: "power3" });
+    r.addEventListener("pointermove", (e) => { const b = r.getBoundingClientRect(), p = (e.clientX - b.left) / b.width - 0.5; x(p * 70); rot(p * 14); });
+  });
+  rise(".mini", ".others__row", 0.06);
+}
+
+/* ---------------- Work detail: kit motion + the scene opens up on scroll ---------------- */
+function workp() {
+  kit();
+  const sc = $("[data-wscene]");
+  if (!sc || reduced) return;
+  gsap.fromTo(sc, { clipPath: "inset(6% 9% 6% 9% round 40px)" }, { clipPath: "inset(0% 0% 0% 0% round 28px)", ease: "none", scrollTrigger: { trigger: sc, start: "top 95%", end: "top 25%", scrub: true } });
+  gsap.fromTo($(".wscene__img img", sc), { scale: 1.2, yPercent: -6 }, { scale: 1.04, yPercent: 4, ease: "none", scrollTrigger: { trigger: sc, start: "top bottom", end: "bottom top", scrub: true } });
+  gsap.from($$(".wfacts li", sc), { y: 30, autoAlpha: 0, stagger: 0.08, duration: 0.9, ease: "expo.out", scrollTrigger: { trigger: sc, start: "top 45%" } });
 }
 
 /* ---------------- Custom builds ---------------- */
@@ -177,6 +202,6 @@ function contact() {
 
 export default function inner(page: string) {
   orbs();
-  ({ kits, kit, custom, about, contact, blog, post, legal: post } as Record<string, () => void>)[page]?.();
+  ({ kits, kit, work, workp, custom, about, contact, blog, post, legal: post } as Record<string, () => void>)[page]?.();
   bindCursor();
 }

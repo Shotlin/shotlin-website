@@ -68,7 +68,7 @@ Search volumes are **not measured** here (no paid keyword tool connected). Use S
 2. Every profile uses the **same name, description and link**: *Shotlin — product studio in Kolkata · https://shotlin.in* (LinkedIn, Instagram, Facebook, Google Business Profile, GitHub, X, YouTube, directories).
 3. Both founders' LinkedIn headlines/About link to `https://shotlin.in/` ("Founder & CEO at Opslin; building Shotlin" etc.) and the LinkedIn company page website field is exactly `https://shotlin.in/`.
 4. `sayanthecoder.in` and `souvikthecoder.in` link to `https://shotlin.in/` with the anchor "Shotlin" in their header/footer and on case-study pages ("Built with Shotlin").
-5. Every client site you control gets a footer credit: **"Built by Shotlin"** → `https://shotlin.in/` (Bakaloo, FreshCart, Dealker, LNDRY, Radha, Jimmy & Wax, Agnix Studio, Opslin). These are real, relevant, contextual links — your best quick win.
+5. Every client site you control gets a footer credit: **"Built by Shotlin"** → `https://shotlin.in/` (Bakaloo, FreshCuts, Dealkr, LNDRY, Radha, Jimmy & Wax, Agnix Studio, Opslin). These are real, relevant, contextual links — your best quick win.
 6. Get a few third-party mentions with the brand name (guest posts, podcasts, directory profiles). Brand mentions correlate with AI-answer visibility more than raw link counts.
 
 ## 6. Backlink plan (white-hat only)
@@ -89,7 +89,7 @@ NAP consistency: Name **Shotlin**, Website **https://shotlin.in/**, Email **hell
 
 **Short bio (≈300 chars):** Shotlin is a product studio in Kolkata founded by Sayan Mondal and Souvik. We design, build and launch mobile apps (Flutter), SaaS platforms, AI agents and SEO-first websites — 150+ projects shipped — and deploy them on servers our clients own. https://shotlin.in
 
-**Long description:** Shotlin helps startups go from idea to a running product with one team that owns the outcome. Services: mobile app development (Android & iOS), SaaS and dashboards (Next.js, Node.js), AI agents and WhatsApp automation (RAG, MCP), DevOps and cloud deployment, and fast SEO-first websites. Launch kits (grocery delivery, marketplace, laundry & POS, retail AI, D2C) start from products already running in production. Shipped products include Bakaloo, FreshCart, Dealker, LNDRY, Radha, Jimmy & Wax and Opslin, our own deployment platform. Based in Kolkata, working across India and worldwide.
+**Long description:** Shotlin helps startups go from idea to a running product with one team that owns the outcome. Services: mobile app development (Android & iOS), SaaS and dashboards (Next.js, Node.js), AI agents and WhatsApp automation (RAG, MCP), DevOps and cloud deployment, and fast SEO-first websites. Launch kits (grocery delivery, marketplace, laundry & POS, retail AI, D2C) start from products already running in production. Shipped products include Bakaloo, FreshCuts, Dealkr, LNDRY, Radha, Jimmy & Wax and Opslin, our own deployment platform. Based in Kolkata, working across India and worldwide.
 
 **Instagram bio:** Product studio · Kolkata · apps, SaaS & AI for startups · 150+ shipped 🚀 shotlin.in
 

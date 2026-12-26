@@ -11,6 +11,7 @@ import "./blog.css";
 import "./devices.css";
 import "./mobile.css";
 import "./seo.css";
+import "./work.css";
 
 import { ScrollTrigger, initSplits, roles, countOnScroll, openVeil, heroHeadline, lenis, isWarm } from "./core";
 import { initBot } from "./bot";
