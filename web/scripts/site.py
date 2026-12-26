@@ -15,7 +15,7 @@ from seo import (SITE, EMAIL, WA, WA_DISPLAY, TEL, S, ORG_ID, WEBSITE_ID, SAYAN_
                  TODAY, FIRST_PUBLISHED, SERVICES, gmail, mailto, organization, website, person_sayan, person_souvik,
                  faq_ld, service_ld, json_ld, HOME_FAQ)
 from seo_pages import PAGES as SVC_PAGES, HUB as SVC_HUB
-from work_data import WORK, BY_NAME, live_links
+from work_data import WORK, BY_NAME, GROUPS, live_links
 
 UPDATED = TODAY
 PAGES: list[str] = ["/fullmart/"]
@@ -60,6 +60,8 @@ def shot(name: str, alt: str, url: str = "", extra: str = "", lazy=True) -> str:
     ld = ' loading="lazy"' if lazy else ""
     if name in PHONES or "-app-" in name:
         return f'<div class="phone {extra}"><img src="/img/work/{name}.webp" alt="{escape(alt)}"{ld} /></div>'
+    if name.startswith("scene/"):   # no screenshots yet: artwork card
+        return f'<div class="browser browser--art {extra}"><img src="/img/{name}.webp" alt="{escape(alt)}"{ld} /></div>'
     return (f'<div class="browser {extra}"><div class="browser__bar"><i></i><i></i><i></i><span>{escape(url or alt)}</span></div>'
             f'<img src="/img/work/{name}.webp" alt="{escape(alt)}"{ld} /></div>')
 
@@ -274,9 +276,9 @@ PROJECTS = [
 # projects with public links (work_data.py): same card, linked to their own /work/ page
 for _p in PROJECTS:
     if _p["name"] in BY_NAME:
-        _p["page"] = f"/work/{BY_NAME[_p['name']]['slug']}/"
+        _p["page"] = BY_NAME[_p["name"]]["page"]
 PROJECTS[4:4] = [dict(name=w["name"], cat=w["filt"], meta=f"{w['cat']} · {w['place'].split(',')[0]}", accent=w["accent"], fg=w["fg"], logo=f"app-{w['img']}.webp", word=w["name"],
-                      points=w["points"], shots=[next(x for x in w["shots"] if x[0].endswith("-web")), w["shots"][0]], link=f"/work/{w['slug']}/", page=f"/work/{w['slug']}/")
+                      points=w["points"], shots=[next((x for x in w["shots"] if x[0].endswith("-web")), w["shots"][0])] + [x for x in w["shots"] if "-app-" in x[0]][:1] if "-app-" not in w["shots"][0][0] or w["store"] else w["shots"][:2], link=w["page"], page=w["page"])
                  for w in WORK if w["name"] not in {p["name"] for p in PROJECTS}]
 
 
@@ -312,7 +314,7 @@ def numbered(points: list[str], cls="nlist") -> str:
 # =====================================================================
 def kit_live(k: dict) -> str:
     w = BY_NAME.get(k["brand"])
-    return f'<div class="kitlive"><p class="mono">Try the live {escape(w["name"])} product</p>{live_links(w)}</div>' if w else ""
+    return f'<div class="kitlive"><p class="mono">Try the live {escape(w["name"])} product</p>{live_links(w)}</div>' if w and any(x[0] != "chat" for x in w["links"]) else ""
 
 
 def build_kits_index():
@@ -673,48 +675,46 @@ def build_work():
     rows = ""
     for i, w in enumerate(WORK):
         dl = f'<span class="wrow__dl mono">{w["dl"]} on Google Play</span>' if w["dl"] else ""
-        s, a = w["shots"][0]
+        s = next((x[0] for x in w["shots"] if "-app-" in x[0] or x[0] in PHONES), w["shots"][0][0])
+        wide = "" if "-app-" in s or s in PHONES else " wrow__peek--wide"
+        src = f"/img/{s}.webp" if s.startswith("scene/") else f"/img/work/{s}.webp"
         rows += f"""
-        <article class="wrow" style="--accent:{w['accent']};--fg:{w['fg']}" data-wrow>
-          <span class="wrow__n mono">{i+1:02d}</span>
+        <article class="wrow" style="--accent:{w['accent']};--fg:{w['fg']}" data-wrow data-cat="{w['grp']}">
           <img class="wrow__ico" src="/img/brands/app-{w['img']}.webp" alt="{escape(w['name'])} app icon" loading="lazy" />
           <div class="wrow__txt">
-            <h2 class="wrow__name"><a href="/work/{w['slug']}/">{escape(w['name'])}</a></h2>
+            <h2 class="wrow__name"><a href="{w['page']}">{escape(w['name'])}</a></h2>
             <p>{escape(w['tag'])}</p>
           </div>
           <div class="wrow__meta"><span class="mono">{escape(w['cat'])}</span>{dl}</div>
           {live_links(w)}
-          <span class="wrow__peek" aria-hidden="true"><img src="/img/work/{s}.webp" alt="" loading="lazy" /></span>
+          <span class="wrow__peek{wide}" aria-hidden="true"><img src="{src}" alt="" loading="lazy" /></span>
         </article>"""
     icons = "".join(f'<img src="/img/brands/app-{w["img"]}.webp" alt="" />' for w in WORK)
-    more = "".join(f'<a class="mini" href="{p["link"]}" target="_blank" rel="noopener" style="--accent:{p["accent"]}"><span class="mono">{escape(p["meta"])}</span><b>{escape(p["name"])}</b><i>↗</i></a>'
-                   for p in PROJECTS if not p.get("page"))
-    n_links = sum(w["n_live"] for w in WORK)
-    body = phero("Our work · live apps &amp; websites", 'Real projects.<br /><span class="serif">Live links.</span>',
-                 f"{len(WORK)} products and {n_links} links you can open right now. Download the apps, visit the websites and judge for yourself.",
+    tabs = "".join(f'<button role="tab" aria-selected="{"true" if k == "all" else "false"}" data-filter="{k}"{" class=\"is-on\"" if k == "all" else ""}>{escape(t)}</button>' for k, t in GROUPS)
+    body = phero("Our work", 'Every project.<br /><span class="serif">One place.</span>',
+                 "Apps, marketplaces, websites, business tools and games. Tap any project to look inside, or open the live product.",
                  f"""      <div class="phero__ctas" data-up>
         <a href="#list" class="btn btn--primary magnetic"><span>Browse the projects</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
         <a href="/contact/" class="btn btn--ghost magnetic" data-open-brief><span>Start yours</span></a>
       </div>
       <div class="dock" aria-hidden="true"><div class="dock__track">{icons}{icons}</div></div>""", "phero--work")
-    body += f"""    <section class="wlist" id="list" aria-label="Projects">{rows}
-    </section>
-
-    <section class="others">
-      <p class="mono kicker">More from the studio</p>
-      <div class="others__row">{more}</div>
+    body += f"""    <section class="wlist" id="list" aria-label="Projects">
+      <div class="wtabs"><div class="tabs" role="tablist" aria-label="Filter projects" data-tabs>{tabs}<i class="tabs__pill" data-tabs-pill></i></div></div>{rows}
     </section>
 """
     ld = [{"@type": "CollectionPage", "@id": SITE + "/work/#collection", "name": "Shotlin projects", "url": SITE + "/work/", "about": {"@id": ORG_ID}},
           {"@type": "ItemList", "name": "Shotlin projects", "itemListElement": [
-              {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/work/{w['slug']}/", "name": w["name"]} for i, w in enumerate(WORK)]}]
-    page("/work/", "Our Work — Live Apps, Marketplaces & Websites | Shotlin",
-         "Explore live projects from Shotlin's portfolio: grocery, fashion, ride-hailing, laundry, resale and electronics apps, each with Google Play and website links.",
-         body, "work", ld, hello="Everything on this page is live. Pick a project and open the real app!", crumb="Our work",
+              {"@type": "ListItem", "position": i + 1, "url": SITE + w["page"], "name": w["name"]} for i, w in enumerate(WORK)]}]
+    page("/work/", "Our Work — Apps, Platforms, Websites & Games | Shotlin",
+         "Browse every Shotlin project: grocery, fashion, ride-hailing and laundry apps, business tools, websites and games, with links to open the live products.",
+         body, "work", ld, hello="Every project is right here. Pick one and look inside!", crumb="Our work",
          kw="Shotlin projects, app development portfolio, Flutter app portfolio India, grocery app examples, marketplace app examples")
 
     # ---- one page per project ----
     for i, w in enumerate(WORK):
+        if w["page"] != f"/work/{w['slug']}/":
+            continue   # has its own page elsewhere (FullMart, Laundry POS)
+        art = w["shots"][0][0].startswith("scene/")
         nm = escape(w["name"])
         shots = w["shots"]
         hero = shots[:3] if len(shots) > 2 else shots
@@ -722,7 +722,7 @@ def build_work():
         feats = "".join(f'<article class="feat">{icon(ic)}<h3>{escape(t)}</h3><p>{escape(d)}</p></article>' for ic, t, d in w["feats"])
         gallery = "".join(shot(s, a, a, "gal__item") for s, a in shots)
         apps = [x for x in w["links"] if x[0] == "play"]
-        facts = [("Type", w["cat"]), ("Market", w["place"]), ("Live links", f'{len(apps)} app{"s" if len(apps) > 1 else ""} + website')]
+        facts = list(w["facts"]) if w.get("facts") else [("Type", w["cat"]), ("Market", w["place"]), ("Live links", f'{len(apps)} app{"s" if len(apps) > 1 else ""} + website')]
         if w["dl"]:
             facts.append(("Google Play", w["dl"] + " downloads"))
         facts_h = "".join(f"<li><span class='mono'>{k}</span><b>{escape(v)}</b></li>" for k, v in facts)
@@ -730,28 +730,41 @@ def build_work():
         demo = (f'<a class="wdemo" href="{wa(f"Hi Shotlin! Please share demo access for {w["name"]}.")}" target="_blank" rel="noopener">Want to see the vendor or admin side? <u>Ask for demo access</u></a>'
                 if w.get("demo") else "")
         nxt = [WORK[(i + d) % len(WORK)] for d in (1, 2, 3)]
-        rel = "".join(f'<a class="mini mini--ico" href="/work/{o["slug"]}/" style="--accent:{o["accent"]}"><img src="/img/brands/app-{o["img"]}.webp" alt="" loading="lazy" /><span class="mono">{escape(o["cat"])}</span><b>{escape(o["name"])}</b><i>→</i></a>' for o in nxt)
+        rel = "".join(f'<a class="mini mini--ico" href="{o["page"]}" style="--accent:{o["accent"]}"><img src="/img/brands/app-{o["img"]}.webp" alt="" loading="lazy" /><span class="mono">{escape(o["cat"])}</span><b>{escape(o["name"])}</b><i>→</i></a>' for o in nxt)
         if w.get("kit"):
             rel += f'<a class="mini" href="/launch-kits/{w["kit"]}/" style="--accent:#c8ff2e"><span class="mono">Want the same for your brand?</span><b>See the launch kit</b><i>→</i></a>'
+        scene = "" if art else f"""    <section class="wscene" style="--accent:{w['accent']};--fg:{w['fg']}" data-wscene>
+      <div class="wscene__img"><img src="/img/scene/{w['img']}.webp" alt="" loading="lazy" /></div>
+      <ul class="wfacts">{facts_h}</ul>
+    </section>
+
+"""
+        live = any(x[0] != "chat" for x in w["links"])
+        gal = "" if art else f"""    <section class="gal" data-gal style="--accent:{w['accent']};--fg:{w['fg']}">
+      <div class="gal__head">
+        <p class="mono kicker kicker--light">{"Screens from the live product" if live else "Real product screens"}</p>
+        <h2 class="h2 h2--light split" data-bot="{"These are real screens. Open the live links to try it yourself." if live else "These are real screens from the product."}">See it <span class="serif">in action.</span></h2>
+        {study}
+      </div>
+      <div class="gal__track" data-gal-track>{gallery}</div>
+    </section>
+
+"""
+        inline = f'<ul class="wfacts wfacts--inline" data-up>{facts_h}</ul>' if art else ""
         body = f"""    <section class="khero" style="--accent:{w['accent']};--fg:{w['fg']}" data-khero>
       <div class="khero__copy">
         <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/work/">Our work</a><span>/</span><span aria-current="page">{nm}</span></nav>
         <p class="wbrand" data-up><img src="/img/brands/app-{w['img']}.webp" alt="{nm} app icon" /><span class="mono">{escape(w['cat'])}</span></p>
         <h1 class="phero__h phero__h--left" data-h1>{nm}</h1>
         <p class="phero__sub" data-up>{escape(w['tag'])}</p>
-        <div data-up>{live_links(w, "lvs--lg")}{demo}</div>
+        <div data-up>{live_links(w, "lvs--lg")}{demo}</div>{inline}
       </div>
       <div class="khero__vis khero__vis--{len(hero)}" data-khero-vis>{hero_vis}</div>
     </section>
 
     <section class="answer"><p class="answer__t">{escape(w['answer'])}</p></section>
 
-    <section class="wscene" style="--accent:{w['accent']};--fg:{w['fg']}" data-wscene>
-      <div class="wscene__img"><img src="/img/scene/{w['img']}.webp" alt="" loading="lazy" /></div>
-      <ul class="wfacts">{facts_h}</ul>
-    </section>
-
-    <section class="feats">
+{scene}    <section class="feats">
       <div class="sec-head">
         <p class="mono kicker">Inside the product</p>
         <h2 class="h2 split" data-bot="Here is what people can do inside this product.">What it does, <span class="serif">simply.</span></h2>
@@ -759,26 +772,21 @@ def build_work():
       <div class="feats__grid">{feats}</div>
     </section>
 
-    <section class="gal" data-gal style="--accent:{w['accent']};--fg:{w['fg']}">
-      <div class="gal__head">
-        <p class="mono kicker kicker--light">Screens from the live product</p>
-        <h2 class="h2 h2--light split" data-bot="These are real screens. Open the live links to try it yourself.">See it <span class="serif">in action.</span></h2>
-        {study}
-      </div>
-      <div class="gal__track" data-gal-track>{gallery}</div>
-    </section>
-
-    <section class="others">
+{gal}    <section class="others">
       <p class="mono kicker">Next projects</p>
       <div class="others__row">{rel}</div>
     </section>
 """
-        ld = [{"@type": "MobileApplication", "@id": f"{SITE}/work/{w['slug']}/#app", "name": w["name"], "description": w["answer"], "operatingSystem": "Android",
-               "applicationCategory": "TravelApplication" if w["slug"] == "yatri-sathi" else "LifestyleApplication" if w["slug"] == "indyx" else "ShoppingApplication",
-               "installUrl": apps[0][2], "sameAs": [x[2] for x in w["links"]], "image": f"{SITE}/img/brands/app-{w['img']}.webp",
-               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}]
-        page(f"/work/{w['slug']}/", w["title"], f"{w['name']}: {w['cat'].lower()} with live app and website links. {w['points'][0]} {w['points'][1]}",
-             body, "workp", ld, og_img=f"/img/og/{w['img']}.jpg", hello=f"This is {w['name']}. The buttons open the real product!", crumb=w["name"],
+        ld = [{"@type": "MobileApplication" if apps else w.get("schema", "CreativeWork"), "@id": f"{SITE}/work/{w['slug']}/#app", "name": w["name"], "description": w["answer"],
+               "image": f"{SITE}/img/brands/app-{w['img']}.webp", "url": f"{SITE}/work/{w['slug']}/"}]
+        same = [x[2] for x in w["links"] if x[0] != "chat"]
+        if same:
+            ld[0]["sameAs"] = same
+        if apps:
+            ld[0].update({"operatingSystem": "Android", "installUrl": apps[0][2], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
+                          "applicationCategory": "TravelApplication" if w["slug"] == "yatri-sathi" else "LifestyleApplication" if w["slug"] == "indyx" else "ShoppingApplication"})
+        page(f"/work/{w['slug']}/", w["title"], f"{w['name']}: {w['cat'].lower()} with live app and website links. {w['points'][0]} {w['points'][1]}" if apps else f"{w['name']}: {w['tag']} {w['points'][0]} {w['points'][1]} {w['points'][2]}",
+             body, "workp", ld, og_img=f"/img/og/{w['img']}.jpg", hello=f"This is {w['name']}. The buttons open the real product!" if live else f"This is {w['name']}. Want a walkthrough? Just ask!", crumb=w["name"],
              kw=f"{w['name']}, {w['name']} app, {w['cat'].lower()} app development, Shotlin projects")
 
 

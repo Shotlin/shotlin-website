@@ -1,8 +1,13 @@
-"""Projects with a public link: one entry = one /work/<slug>/ page, one row on /work/, one tile on the home shelf.
+"""Projects with a public link: one entry = one /work/<slug>/ page, one row on /work/ (plus a tile on the home shelf when it is on Google Play).
 
 Facts here come from the live store listings and websites. `dl` is the Google Play install badge (checked 2026-12).
 Never put demo logins or passwords in this file: it is published. Visitors ask for demo access on WhatsApp instead.
 """
+from html import escape
+from urllib.parse import quote
+
+from seo import WA
+
 PLAY = "https://play.google.com/store/apps/details?id="
 
 
@@ -118,16 +123,127 @@ WORK = [
                 ("leaf", "Impact view", "See how much was kept out of landfill."), ("card", "Gift cards", "Turn credits into popular gift cards."), ("map", "Bag tracking", "Follow a give-back bag online.")],
          links=[play("com.tooused.app", "Resale app"), web("https://tooused.com/")],
          shots=[("tooused-app-1", "Tooused app home"), ("tooused-web", "tooused.com"), ("tooused-app-2", "Tooused swap store"), ("tooused-app-3", "Tooused categories")]),
+    dict(slug="fullmart", name="FullMart", cat="Branded app platform", place="Worldwide", accent="#c8ff2e", fg="#0e0d0c", filt="apps platforms", grp="shop tools", page="/fullmart/",
+         tag="Pick what you sell. Get your own branded app.",
+         points=["Ready-made store app in your brand.", "Grocery, food, shop, services, medical and rides.", "Try your own version live in the browser.", "Instant estimate for your setup."],
+         links=[("web", "Try it live", "https://shotlin.in/fullmart")],
+         shots=[("fullmart-app-1", "FullMart grocery app"), ("fullmart-app-2", "FullMart food app")]),
+    dict(slug="laundry-pos", name="Shotlin Laundry POS", cat="Laundry billing software", place="India", accent="#5b4cf5", filt="platforms web", grp="tools", page="/launch-kits/laundry-pos/", img="laundrypos",
+         tag="From the counter to the final handover.",
+         points=["Counter billing with GST invoices.", "Garment tags and order stages.", "Pickup and delivery tracking.", "WhatsApp updates for customers."],
+         links=[("web", "Open the POS", "https://laundry.shotlin.in")],
+         shots=[("lndry-pos-booking", "Laundry POS · order booking"), ("laundrypos-app-1", "Laundry POS store overview")]),
+    dict(slug="bakaloo-crm", name="Bakaloo CRM & Builder", cat="WhatsApp CRM & storefront builder", place="Surat, India", accent="#12805c", filt="platforms", grp="tools", img="bakaloocrm",
+         title="Bakaloo CRM — WhatsApp CRM & Store Builder | Shotlin",
+         tag="Conversations, commerce and the storefront, connected.",
+         answer="Bakaloo CRM & Builder is the operations platform behind Bakaloo. It joins a shared WhatsApp inbox, a customer pipeline, team chat and AI workflows with a visual builder that changes the storefront without code.",
+         points=["Shared WhatsApp inbox for the team.", "Customer pipeline from lead to repeat order.", "AI workflows that help with replies.", "Visual theme and section builder."],
+         feats=[("chat", "Shared inbox", "Every WhatsApp chat with an owner, labels and customer details."), ("users", "Customer pipeline", "Move people from first message to repeat order."), ("spark", "AI workflows", "Automated help with common customer conversations."),
+                ("bell", "Message templates", "Approved WhatsApp templates, ready to send."), ("layout", "Section builder", "Banners, grids and themes, placed visually."), ("store", "B2B and B2C", "One platform for shoppers and bulk buyers.")],
+         facts=[("Type", "WhatsApp CRM"), ("Platform", "Web dashboard"), ("Client", "Bakaloo")],
+         shots=[("bakaloocrm-inbox", "WhatsApp inbox"), ("bakaloo-builder", "Section builder"), ("bakaloocrm-pipeline", "Customer pipeline"), ("bakaloocrm-templates", "WhatsApp templates")],
+         study="https://www.sayanthecoder.in/work/bakaloo-platform"),
+    dict(slug="opslin", name="Opslin", cat="Deployment platform", place="Worldwide", accent="#2f5bff", filt="platforms", grp="tools", schema="SoftwareApplication",
+         title="Opslin — Deploy Apps on Your Own Server | Shotlin",
+         tag="Your server. Your rules.",
+         answer="Opslin is a deployment platform for your own Linux server. Connect a VPS, deploy from GitHub, and manage domains, SSL, databases, logs, monitoring and rollback in one dashboard. It is our own product, and it runs the apps we ship.",
+         points=["Deploy from GitHub to your own VPS.", "Domains, SSL and databases in one place.", "Live monitoring, logs and rollback.", "AI assistants can run deploys through MCP."],
+         feats=[("server", "Your own VPS", "Connect a Linux server and keep full ownership."), ("bolt", "Git to live", "Push code and get a health-checked release."), ("shield", "SSL and domains", "Certificates and domains handled for you."),
+                ("box", "Databases", "Create and manage databases from the dashboard."), ("pulse", "Monitoring", "CPU, memory, disk and network at a glance."), ("spark", "MCP beta", "Let an AI assistant deploy, with permissions you set.")],
+         facts=[("Type", "Our own product"), ("Platform", "Web dashboard"), ("Status", "Public beta")],
+         links=[("web", "Visit website", "https://www.opslin.com/")],
+         shots=[("opslin-overview", "Overview"), ("opslin-monitoring", "Monitoring"), ("opslin-servers", "Servers"), ("opslin-databases", "Databases")],
+         study="https://www.sayanthecoder.in/work/opslin"),
+    dict(slug="radha", name="Radha", cat="Retail operations & AI", place="India", accent="#ff7a00", fg="#0e0d0c", filt="apps", grp="tools",
+         title="Radha — Retail Store Management App | Shotlin",
+         tag="A clearer picture of the shop floor.",
+         answer="Radha is a mobile command centre for retail stores. Staff scan products, catch items before they expire, complete tasks and audits, and see a live health score for the whole store. Shoppers can also scan products for nutrition details.",
+         points=["Barcode scanning that starts an action.", "Expiry and stock alerts.", "Store audits with a health score.", "Nutrition scanning for shoppers."],
+         feats=[("scan", "Barcode scanning", "Scan a product and act on it straight away."), ("bell", "Expiry alerts", "Know what needs attention before it is wasted."), ("chart", "Store health", "One score for audits, stock and tasks."),
+                ("box", "Inventory", "A clear view of what is on the shelf."), ("users", "Team tasks", "Daily work assigned and tracked."), ("leaf", "Nutrition AI", "Simple nutrition details from a scan.")],
+         facts=[("Type", "Retail operations"), ("Platform", "Mobile app"), ("Built with", "Flutter")],
+         shots=[("radha-store", "Radha store overview")],
+         study="https://souvikthecoder.in/work/radha/", kit="retail-ai"),
+    dict(slug="jimmy-and-wax", name="Jimmy & Wax", cat="Shoe-care e-commerce", place="India", accent="#ffd23f", fg="#0e0d0c", filt="apps", grp="shop", img="jimmywax",
+         title="Jimmy & Wax — Shoe-Care Shopping App | Shotlin",
+         tag="Shine that lasts.",
+         answer="Jimmy & Wax is a shopping app for a premium shoe-care brand. It presents polishes, care kits, accessories and gift packs in a rich navy and gold catalogue, with best sellers up front and a smooth path from cart to order.",
+         points=["Premium navy and gold catalogue.", "Best sellers and gift packs.", "Smooth cart-to-order flow.", "One Flutter app for Android and iOS."],
+         feats=[("store", "Brand catalogue", "Polishes, kits and accessories, beautifully arranged."), ("spark", "Best sellers", "Popular products right on the home screen."), ("gift", "Gift packs", "Ready-made sets for easy gifting."),
+                ("card", "Simple checkout", "From cart to order in a few taps."), ("truck", "Order history", "Past and current orders in one place."), ("phone", "Android and iOS", "One app for both platforms.")],
+         facts=[("Type", "D2C shopping app"), ("Platform", "Android and iOS"), ("Built with", "Flutter")],
+         shots=[("jimmywax-home", "Jimmy & Wax app home")],
+         study="https://souvikthecoder.in/work/jimmywax/", kit="d2c-store"),
+    dict(slug="agnix-studio", name="Agnix Studio", cat="Game studio website", place="India", accent="#1a0f08", filt="web", grp="play", img="agnix",
+         title="Agnix Studio — Cinematic Game Studio Website | Shotlin",
+         tag="A cinematic stage for an original studio.",
+         answer="Agnix Studio is a game studio, and this is its company website. It introduces the studio and its first game, ANTAR — The Last Flame, with atmospheric artwork, original branding and one clear announcement.",
+         points=["Cinematic company website.", "Original studio branding.", "Launch announcement for ANTAR.", "Fast and responsive on every screen."],
+         feats=[("spark", "Studio identity", "The Agnix mark leads the whole design."), ("layout", "Cinematic layout", "Full-screen artwork with very little text."), ("bell", "Clear announcement", "One message: the first game is coming."),
+                ("phone", "Responsive", "Made for phones, laptops and big screens."), ("bolt", "Fast loading", "Heavy artwork, light pages."), ("globe", "Ready for search", "Structured and easy to find.")],
+         facts=[("Type", "Company website"), ("Platform", "Web"), ("Industry", "Games")],
+         links=[("web", "Visit website", "https://www.agnixstudio.com/")],
+         shots=[("agnix-website-home", "agnixstudio.com")],
+         study="https://www.sayanthecoder.in/work/agnix-studio"),
+    dict(slug="antar", name="ANTAR — The Last Flame", cat="Action-platformer game", place="India", accent="#7a2e0c", filt="games", grp="play", schema="VideoGame",
+         title="ANTAR: The Last Flame — Mythological Game | Shotlin",
+         tag="A mythological world, ready for its first reveal.",
+         answer="ANTAR — The Last Flame is a cinematic Indian mythological action-platformer from Agnix Studio. Its story is about memory, courage, compassion and sacred fire. The game has been announced and is preparing for launch.",
+         points=["Indian mythological action-platformer.", "A story of memory, courage and sacred fire.", "Cinematic art direction.", "Announced and preparing for launch."],
+         feats=[("spark", "Original world", "A new story drawn from Indian mythology."), ("leaf", "Story first", "Memory, courage, compassion and sacred fire."), ("bolt", "Action platforming", "Movement and combat at the centre."),
+                ("layout", "Cinematic art", "Dark scenes lit by a single flame."), ("users", "In-house studio", "Made by the Agnix Studio team."), ("bell", "Coming soon", "Follow the official website for the launch.")],
+         facts=[("Type", "Game"), ("Studio", "Agnix Studio"), ("Status", "Coming soon")],
+         links=[("web", "Official website", "https://www.agnixstudio.com/")],
+         shots=[("agnix-website-home", "Official announcement")],
+         study="https://www.sayanthecoder.in/work/antar"),
+    dict(slug="rustbloom", name="Rustbloom", cat="2.5D platformer game", place="Android & PC", accent="#b5653a", filt="games", grp="play", schema="VideoGame",
+         title="Rustbloom — 2.5D Platformer Game | Shotlin Projects",
+         tag="A world of overgrown clockwork.",
+         answer="Rustbloom is a story-mode 2.5D platformer in development for Android and PC. Players explore a flowering clockwork garden with running, climbing and combat, using touch or keyboard controls.",
+         points=["Story-mode 2.5D platformer.", "A flowering clockwork garden world.", "Touch and keyboard controls.", "In development for Android and PC."],
+         feats=[("leaf", "Living world", "Layers of flowers, brass and clockwork."), ("bolt", "Movement", "Run, jump and climb with a vine."), ("shield", "Combat", "Quick actions made for touch and keys."),
+                ("layout", "2.5D depth", "Flat gameplay inside a deep, layered scene."), ("chart", "Graphics options", "Presets and frame-rate limits up to 120 FPS."), ("phone", "Android and PC", "One game for both screens.")],
+         facts=[("Type", "Game"), ("Platform", "Android and PC"), ("Status", "In development")],
+         shots=[("rustbloom", "Gameplay"), ("rustbloom-combat", "Combat"), ("rustbloom-world", "The garden world"), ("rustbloom-settings", "Graphics settings")],
+         study="https://souvikthecoder.in/work/rustbloom/"),
+    dict(slug="shotvault", name="ShotVault", cat="Media storage & delivery", place="Self-hosted", accent="#3a2a63", filt="platforms", grp="tools", schema="SoftwareApplication",
+         title="ShotVault — Self-Hosted Media Storage | Shotlin",
+         tag="One binary. All your media.",
+         answer="ShotVault is our self-hosted media platform. It stores files through an S3-style API and delivers images in the right size on demand, all from one small Go program that runs on your own server.",
+         points=["S3-style object storage.", "Images resized on demand.", "One small Go program.", "Runs on your own server."],
+         feats=[("box", "Object storage", "Store files through a familiar S3-style API."), ("scan", "Image delivery", "The right image size, made when it is needed."), ("server", "Self-hosted", "Your media stays on your own server."),
+                ("bolt", "One program", "A single Go binary, simple to run."), ("layout", "Containers", "Ships ready for a container setup."), ("users", "Shared by products", "One media layer for several apps.")],
+         facts=[("Type", "Our own product"), ("Platform", "Self-hosted server"), ("Built with", "Go")],
+         shots=[("scene/shotvault", "ShotVault artwork")],
+         study="https://www.sayanthecoder.in/work/shotvault"),
+    dict(slug="full-bag", name="Full Bag", cat="Commerce platform", place="India", accent="#ff6f61", fg="#0e0d0c", filt="apps platforms", grp="shop", img="fullbag",
+         title="Full Bag — Mobile Commerce Platform | Shotlin",
+         tag="Commerce, thoughtfully connected.",
+         answer="Full Bag is a commerce platform from the Shotlin product family. It connects a mobile shopping app with the backend that runs it. A closer walkthrough is available on request.",
+         points=["Mobile shopping experience.", "Backend built alongside the app.", "Part of the Shotlin product family.", "Walkthrough on request."],
+         feats=[("phone", "Mobile shopping", "The customer side, made for the phone."), ("server", "Connected backend", "The app and its backend work as one."), ("chat", "See it with us", "Ask for a walkthrough and we will show you around.")],
+         facts=[("Type", "Our own product"), ("Platform", "Mobile and backend"), ("Access", "Walkthrough on request")],
+         shots=[("scene/fullbag", "Full Bag artwork")],
+         study="https://www.sayanthecoder.in/work/fullbag"),
 ]
+
+GROUPS = [("all", "All"), ("shop", "Shopping & delivery"), ("life", "Fashion & lifestyle"), ("ride", "Rides & services"), ("tools", "Business tools"), ("play", "Games & studios")]
+_GRP = {"bakaloo": "shop", "freshcuts": "shop", "dealkr": "shop", "lndry": "ride tools", "yatri-sathi": "ride", "showpo": "life shop", "indyx": "life", "anveshan": "shop", "aapka-bazar": "shop", "smart-basket": "shop", "tooused": "life shop"}
 
 for _w in WORK:
     _w.setdefault("img", _w["slug"])      # /img/brands/app-<img>.webp and /img/scene/<img>.webp
     _w.setdefault("fg", "#fff")
-    _w["n_live"] = len(_w["links"])
+    _w.setdefault("dl", "")
+    _w.setdefault("grp", _GRP.get(_w["slug"], "tools"))
+    _w.setdefault("page", f"/work/{_w['slug']}/")
+    # no public product page yet: the button asks us for a demo on WhatsApp
+    _w.setdefault("links", [("chat", "Ask for a demo", WA + "?text=" + quote(f"Hi Shotlin! Please show me {_w['name']}."))])
+    _w["store"] = any(x[0] == "play" for x in _w["links"])
 
 BY_NAME = {w["name"]: w for w in WORK}
 
-ICON = {"play": "M5 3.2v17.6c0 .7.8 1.1 1.4.7l13.4-8.8c.5-.3.5-1.1 0-1.4L6.4 2.5C5.8 2.1 5 2.5 5 3.2z",
+ICON = {"chat": "M12 2.5a9.4 9.4 0 0 0-8 14.3L2.6 21.4l4.7-1.3A9.4 9.4 0 1 0 12 2.5zm-4 8.2h8v1.6H8zm0-3h8v1.6H8zm0 6h5v1.6H8z",
+        "play": "M5 3.2v17.6c0 .7.8 1.1 1.4.7l13.4-8.8c.5-.3.5-1.1 0-1.4L6.4 2.5C5.8 2.1 5 2.5 5 3.2z",
         "web": "M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm6.9 8.5h-3.2a15 15 0 0 0-1.3-5.6A7.5 7.5 0 0 1 18.9 11zM12 4.6c.7.9 1.6 3 1.8 6.4h-3.6c.2-3.4 1.1-5.5 1.8-6.4zM9.6 5.4A15 15 0 0 0 8.3 11H5.1a7.5 7.5 0 0 1 4.5-5.6zM5.1 13h3.2c.1 2.3.6 4.2 1.3 5.6A7.5 7.5 0 0 1 5.1 13zm6.9 6.4c-.7-.9-1.6-3-1.8-6.4h3.6c-.2 3.4-1.1 5.5-1.8 6.4zm2.4-.8c.7-1.4 1.2-3.3 1.3-5.6h3.2a7.5 7.5 0 0 1-4.5 5.6z"}
 
 
@@ -135,8 +251,8 @@ def live_links(w: dict, cls: str = "") -> str:
     """Row of store / website pills."""
     out = ""
     for kind, label, url in w["links"]:
-        where = "on Google Play" if kind == "play" else "(opens website)"
-        out += (f'<a class="lv lv--{kind}" href="{url.replace("&", "&amp;")}" target="_blank" rel="noopener" aria-label="{w["name"]}: {label} {where}">'
+        where = "on Google Play" if kind == "play" else "on WhatsApp" if kind == "chat" else "(opens website)"
+        out += (f'<a class="lv lv--{kind}" href="{url.replace("&", "&amp;")}" target="_blank" rel="noopener" aria-label="{escape(w["name"])}: {label} {where}">'
                 f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{ICON[kind]}"/></svg>{label}</a>')
     return f'<div class="lvs {cls}">{out}</div>'
 
@@ -145,6 +261,8 @@ def shelf() -> str:
     """Home page: one tile per live product, with its real app screen."""
     tiles = ""
     for w in WORK:
+        if not w["store"]:
+            continue
         first = w["shots"][0]
         tiles += f"""
         <a class="tile" href="/work/{w['slug']}/" style="--accent:{w['accent']};--fg:{w['fg']}">
@@ -166,6 +284,6 @@ def shelf() -> str:
           <span class="tile__txt"><b>Your app</b><small>Start the next one with us</small></span>
         </a>
       </div>
-      <p class="shelf__more"><a class="link-arrow" href="/work/">See all our work <span>→</span></a></p>
+      <p class="shelf__more"><a class="link-arrow" href="/work/">See every project <span>→</span></a></p>
     </section>
 """

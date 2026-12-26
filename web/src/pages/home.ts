@@ -257,7 +257,6 @@ export default function home() {
   mm.add("(min-width: 0px)", () => {
     const track = $("[data-work-track]");
     const pin = $("[data-work-pin]");
-    const idx = $("[data-work-idx]");
     const bar = $("[data-work-bar]");
     const cases = $$(".case", track);
     const dist = () => track.scrollWidth - window.innerWidth;
@@ -265,7 +264,7 @@ export default function home() {
       x: () => -dist(), ease: "none",
       scrollTrigger: {
         trigger: pin, start: "top top", end: () => `+=${dist()}`, pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
-        onUpdate: (s) => { gsap.set(bar, { scaleX: s.progress }); idx.textContent = String(Math.min(7, Math.round(s.progress * (cases.length - 1)) + 1)).padStart(2, "0"); },
+        onUpdate: (s) => { gsap.set(bar, { scaleX: s.progress }); },
       },
     });
     cases.forEach((c) => {

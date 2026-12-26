@@ -12,7 +12,7 @@ for _k in P:
         P[_k] = P[_k].replace(a, b)
     P[_k] = P[_k].replace('<img class="case__logo case__logo--inv" src="/img/brands/dealker.webp" alt="Dealkr" height="38" loading="lazy" />', '<span class="case__brand"><img src="/img/brands/app-dealkr.webp" alt="" height="30" loading="lazy" />Dealkr</span>')
 P['logos'] = re.sub(r'<span class="logo"><img src="/img/brands/dealker.webp"[^>]*></span>', '<span class="logo logo--txt"><img src="/img/brands/app-dealkr.webp" alt="" height="34" loading="lazy" />Dealkr</span>', P['logos'])
-_more = "".join(f'<span class="logo logo--txt"><img src="/img/brands/app-{x["img"]}.webp" alt="" height="34" loading="lazy" />{x["name"]}</span>\n          ' for x in WORK if x["name"] not in ("Bakaloo", "FreshCuts", "Dealkr", "LNDRY"))
+_more = "".join(f'<span class="logo logo--txt"><img src="/img/brands/app-{x["img"]}.webp" alt="" height="34" loading="lazy" />{x["name"]}</span>\n          ' for x in WORK if x["store"] and x["name"] not in ("Bakaloo", "FreshCuts", "Dealkr", "LNDRY"))
 P['logos'] = P['logos'].replace('<span class="logo logo--word">', _more + '<span class="logo logo--word">', 1)
 P['logos'] = P['logos'].replace("Brands we've built, launched &amp; run", "Products &amp; brands we've worked on").replace("Brands we've built, launched and run", "Products and brands we've worked on")
 h = P['hero']
@@ -24,12 +24,17 @@ for a, b in [('#1c3a8a', '#3048ff'), ('#c9a24a', '#ffd23f;--fg:#0e0d0c'), ('#d4a
     w = w.replace('--accent:' + a, '--accent:' + b)
 w = w.replace('<h2 class="h2 split">Products, <span class="serif">not</span> prototypes.</h2>', '<h2 class="h2 split" data-bot="A few favourites from 150+ projects, each with its own case study. Scroll sideways!">Products, <span class="hl">not prototypes.</span></h2>')
 # case cards: real store / website links, and the study link goes to our own project page
+w = w.replace('href="https://www.sayanthecoder.in/work/antar"', 'href="https://www.sayanthecoder.in/work/agnix-studio"')
 for x in WORK:
     if x.get("study"):
         w = re.sub(r'<div class="case__links">((?:(?!</div>).)*?)<a class="case__study" href="' + re.escape(x["study"]) + r'"[^>]*>.*?</a></div>',
-                   lambda m: live_links(x) + '<div class="case__links">' + m.group(1) + f'<a class="case__study" href="/work/{x["slug"]}/">See the project <span>→</span></a></div>', w, flags=re.S)
+                   lambda m: (live_links(x) if x["store"] else '') + '<div class="case__links">' + m.group(1) + f'<a class="case__study" href="/work/{x["slug"]}/">See the project <span>→</span></a></div>', w, flags=re.S)
 w = w.replace('<a class="case__cta" href="https://lndry.in/" target="_blank" rel="noopener">Visit lndry.in <span>', '<a class="case__cta" href="https://wa.me/917074502635?text=Hi%20Shotlin!%20I%20saw%20LNDRY%20and%20want%20to%20build%20something%20like%20it." target="_blank" rel="noopener">Build something like LNDRY <span>')
 w = w.replace('class="case__logo" src="/img/brands/lndry-horizontal.webp"', 'class="case__logo case__logo--inv" src="/img/brands/lndry-horizontal.webp"')
+# no project counts: the full list lives on /work/
+w = w.replace('<span data-work-idx>01</span> / 07 <i>', 'Scroll to explore <i>')
+w = re.sub(r'\s*<span class="case__n mono">\d+</span>', '', w)
+w = w.replace('Number 08 <span class="serif">could be yours.</span>', 'The next one <span class="serif">could be yours.</span>')
 w = w.replace('( 03 ) — Selected work', 'Turning visions into digital reality')
 w = re.sub(r'<p class="work__lead">.*?</p>', '<p class="work__lead">Featured from 150+ projects — real apps, dashboards and users across India.</p>', w, flags=re.S)
 ring = '''<div class="ring" data-ring>

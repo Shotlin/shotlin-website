@@ -85,6 +85,19 @@ function kit() {
 
 /* ---------------- Work index: rows slide in, the phone peeks under the pointer ---------------- */
 function work() {
+  const rows = $$("[data-wrow]"), tabs = $$("[data-tabs] button"), pill = $("[data-tabs-pill]");
+  const movePill = (b: HTMLElement, instant = false) => gsap.to(pill, { x: b.offsetLeft, y: b.offsetTop - tabs[0].offsetTop, width: b.offsetWidth, height: b.offsetHeight, duration: instant ? 0 : 0.6, ease: "expo.out" });
+  const current = () => tabs.find((t) => t.classList.contains("is-on")) || tabs[0];
+  document.fonts.ready.then(() => movePill(tabs[0], true));
+  window.addEventListener("resize", () => movePill(current(), true));
+  tabs.forEach((b) => b.addEventListener("click", () => {
+    const f = b.dataset.filter!;
+    tabs.forEach((t) => { t.classList.toggle("is-on", t === b); t.setAttribute("aria-selected", String(t === b)); });
+    movePill(b);
+    rows.forEach((r) => r.classList.toggle("is-hidden", f !== "all" && !r.dataset.cat!.split(" ").includes(f)));
+    ScrollTrigger.refresh();
+    if (!reduced) gsap.fromTo(rows.filter((r) => !r.classList.contains("is-hidden")), { y: 34, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: "expo.out", stagger: 0.04, overwrite: true });
+  }));
   if (reduced) return;
   $$("[data-wrow]").forEach((r) => {
     gsap.from(r, { y: 60, autoAlpha: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: r, start: "top 94%" } });
@@ -93,7 +106,6 @@ function work() {
     const x = gsap.quickTo(peek, "x", { duration: 0.7, ease: "power3" }), rot = gsap.quickTo(peek, "rotation", { duration: 0.7, ease: "power3" });
     r.addEventListener("pointermove", (e) => { const b = r.getBoundingClientRect(), p = (e.clientX - b.left) / b.width - 0.5; x(p * 70); rot(p * 14); });
   });
-  rise(".mini", ".others__row", 0.06);
 }
 
 /* ---------------- Work detail: kit motion + the scene opens up on scroll ---------------- */
