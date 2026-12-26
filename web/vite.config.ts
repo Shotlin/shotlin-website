@@ -1,5 +1,5 @@
 import { defineConfig, loadEnv, type Plugin } from "vite";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { resolve, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -35,7 +35,14 @@ function includes(): Plugin {
   let dims: Record<string, [number, number]> = {};
   try { dims = JSON.parse(readFileSync(resolve(root, "img-dims.json"), "utf8")); } catch { /* run scripts/img_dims.py */ }
   const sized = (html: string) =>
-    html.replace(/<img\b([^>]*?)(\s*\/?)>/g, (m, attrs: string, end: string) => {
+    html.replace(/<img\b([^>]*?)(\s*\/?)>/g, (_m, raw: string, end: string) => {
+      // phones get the 800px copy (scripts/img_small.py); lazy images decode off the main thread
+      const s0 = /\ssrc="\/img\/([^"]+)"/.exec(raw)?.[1];
+      const w0 = s0 && dims[`/img/${s0}`]?.[0];
+      let attrs = raw;
+      if (w0 && !/\ssrcset=/.test(raw) && existsSync(resolve(root, "public/img/sm", s0!))) attrs += ` srcset="/img/sm/${s0} 800w, /img/${s0} ${w0}w" sizes="(max-width: 700px) 260px, 1100px"`;
+      if (/loading="lazy"/.test(raw) && !/decoding=/.test(raw)) attrs += ' decoding="async"';
+      const m = `<img${attrs}${end}>`;
       if (/\swidth=/.test(attrs)) return m;
       const src = /\ssrc="([^"]+)"/.exec(attrs)?.[1];
       const d = src && dims[src];

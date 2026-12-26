@@ -1,3 +1,4 @@
+import { goFast } from "./fast";
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
@@ -52,3 +53,5 @@ if (page === "home") {
     heroHeadline(isWarm ? 0.35 : 0.55);
   });
 }
+
+goFast();
