@@ -1,0 +1,364 @@
+.sticker {
+  object-fit: contain;
+  aspect-ratio: 1;
+  filter: drop-shadow(1px 3px 1px #15132c30);
+  user-select: none;
+  pointer-events: none;
+}
+.ribbons {
+  height: clamp(172px, 16vw, 290px);
+  position: relative;
+  overflow: hidden;
+  margin: 64px 0 20px;
+}
+.band {
+  position: absolute;
+  width: 108%;
+  left: -4%;
+  top: 23%;
+  transform: rotate(-3deg);
+  background: var(--violet);
+  color: white;
+  border-block: 3px solid var(--ink);
+  box-shadow: 0 9px 14px #15132230;
+}
+.band + .band {
+  top: 53%;
+  transform: rotate(2deg);
+  background: var(--ink);
+}
+.track,
+.track > div,
+.track span {
+  display: flex;
+  align-items: center;
+  width: max-content;
+}
+.track {
+  animation: tape 76s linear infinite;
+}
+.band + .band .track {
+  animation: tape 92s linear infinite reverse;
+}
+.track span {
+  white-space: nowrap;
+  font: 800 clamp(20px, 2.7vw, 43px)/1 Bric;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  padding: 7px 0;
+}
+.track i,
+.track img {
+  margin: 0 clamp(14px, 1.9vw, 34px);
+  height: clamp(33px, 4vw, 66px);
+  width: auto;
+}
+.track i {
+  color: #aabaff;
+  font-style: normal;
+  display: grid;
+  place-items: center;
+}
+@keyframes tape {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.story {
+  width: min(88%, 1160px);
+  margin: 88px auto 0;
+  border-top: 1px solid var(--rule);
+  padding-top: 88px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+}
+.ribbons + .story {
+  margin-top: 0;
+  border: 0;
+  padding-top: 56px;
+}
+.story h2 {
+  font-size: clamp(40px, 4.1vw, 64px);
+  margin-bottom: 24px;
+}
+.story h3 {
+  font-size: clamp(26px, 2.4vw, 34px);
+}
+.story p {
+  color: #514e59;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.62;
+  margin-top: 16px;
+}
+.story a,
+.run button {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 650;
+  margin-top: 24px;
+}
+.story a {
+  color: var(--violet);
+}
+.story a svg,
+.run button svg {
+  width: 19px;
+}
+.prompt {
+  text-align: center;
+  font: 600 clamp(23px, 2.1vw, 30px) Note;
+  margin-bottom: 38px;
+  color: var(--violet);
+}
+.hangers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3%;
+  border-top: 6px solid;
+  border-radius: 5px;
+}
+.hangers button {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+.hangers img {
+  width: 100%;
+  margin-top: -18%;
+  transform-origin: 50% 10%;
+  transition: transform 0.35s cubic-bezier(0.2, 1.7, 0.4, 1);
+}
+.hangers button:hover img {
+  transform: rotate(-6deg);
+}
+.hangers button[aria-pressed="true"] img {
+  transform: translateY(8px) rotate(5deg);
+}
+.hangers span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 15px monospace;
+  border: 1px solid var(--ink);
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+.hangers button:is(:hover, [aria-pressed="true"]) span {
+  background: var(--ink);
+  color: white;
+}
+.result {
+  min-height: 64px;
+  display: grid;
+  align-items: center;
+  text-align: center;
+  margin-top: 20px;
+  border-block: 1px dashed #b8b5c4;
+  font-weight: 500;
+}
+.result div,
+.result strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.result strong {
+  color: var(--violet);
+  gap: 5px;
+}
+.result div,
+.run div {
+  animation: pop 0.38s ease-out both;
+}
+@keyframes pop {
+  from {
+    opacity: 0.25;
+    transform: translateY(8px);
+  }
+}
+.dispatch {
+  order: -1;
+  position: relative;
+}
+.route {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin: 0 auto 18px;
+  gap: 8px;
+}
+.route > svg {
+  width: 40px;
+  height: 40px;
+  stroke-width: 1.6;
+}
+.route > div {
+  position: relative;
+  flex: 1;
+  height: 118px;
+  border-bottom: 3px dashed var(--violet);
+}
+.route img {
+  position: absolute;
+  bottom: 4px;
+  width: 30%;
+  max-width: 124px;
+  left: 0;
+  transition:
+    left 0.85s cubic-bezier(0.35, 0.04, 0.2, 1),
+    scale 0.22s;
+}
+.dispatch:is([data-step="1"], [data-step="2"]) img {
+  left: 70%;
+}
+.dispatch:is([data-step="2"], [data-step="3"]) img {
+  scale: -1 1;
+}
+.run,
+.till {
+  border: var(--edge);
+  border-radius: 14px;
+  box-shadow: 5px 6px var(--ink);
+  padding: clamp(20px, 3vw, 40px);
+  background: white;
+}
+.run h3 {
+  margin-top: 16px;
+}
+.run p {
+  margin-top: 10px;
+}
+.story small {
+  color: #60596e;
+  font-size: 14px;
+  font-weight: 500;
+}
+.run button {
+  width: 100%;
+  background: var(--ink);
+  color: white;
+  border-radius: 8px;
+  justify-content: center;
+  min-height: 48px;
+}
+.till {
+  max-width: 470px;
+  position: relative;
+  width: 100%;
+  margin: auto;
+}
+.till img {
+  position: absolute;
+  width: 26%;
+  right: -5%;
+  top: -10%;
+  rotate: 10deg;
+}
+.till dl {
+  margin: 22px 0;
+  border-block: 1px dashed #c7c0b5;
+  padding: 14px 0;
+}
+.till dl div,
+.till label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+}
+.till label,
+.till dl div:last-child {
+  font-weight: 650;
+}
+.till dd,
+.till input {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.till input {
+  width: 38%;
+  border: 1px solid #aaa4b4;
+  padding: 10px 12px;
+  border-radius: 7px;
+  text-align: right;
+}
+.balance {
+  margin-top: 16px;
+  text-align: center;
+  font-weight: 650;
+  background: #fff2df;
+  color: #884300;
+  border-radius: 6px;
+  padding: 10px;
+}
+.balance[data-balanced="true"] {
+  color: #006247;
+  background: #e3f9f1;
+}
+@media (max-width: 850px) {
+  .story {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    max-width: 560px;
+    padding-top: 54px;
+    margin-top: 64px;
+  }
+  .dispatch {
+    order: 0;
+  }
+  .ribbons {
+    margin: 32px auto 0;
+  }
+  .ribbons + .story {
+    padding-top: 28px;
+  }
+  .hangers span {
+    font-size: 13px;
+    padding: 10px 7px;
+  }
+  .till {
+    margin-top: 22px;
+  }
+  .till img {
+    width: 23%;
+    right: -3%;
+    top: -6%;
+  }
+  .result div {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .route > div {
+    height: clamp(72px, 22vw, 116px);
+  }
+  .story h2 {
+    font-size: clamp(33px, 8.4vw, 46px);
+  }
+}
+@media (max-width: 390px) {
+  .till,
+  .result {
+    font-size: 14px;
+  }
+  .hangers span {
+    font-size: 12px;
+  }
+  .hangers svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .band + .band .track {
+    animation: none;
+  }
+  .route img,
+  .hangers img {
+    transition: none;
+  }
+}

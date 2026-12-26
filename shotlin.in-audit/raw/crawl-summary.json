@@ -1,0 +1,2358 @@
+{
+  "status": {
+    "/": "200  0.164966",
+    "/about": "200  0.357334",
+    "/blog": "200  0.347711",
+    "/contact": "200  0.431825",
+    "/custom": "200  0.435766",
+    "/fullmart": "200  0.150380",
+    "/launch-kits": "200  0.619533",
+    "/services": "200  0.380744",
+    "/services/ai-agent-development": "200  0.346783",
+    "/services/devops-cloud-deployment": "200  0.350169",
+    "/services/flutter-app-development": "200  0.348559",
+    "/services/mobile-app-development-kolkata": "200  0.444556",
+    "/services/saas-development": "200  0.348856",
+    "/services/website-development-seo": "200  0.443849",
+    "/launch-kits/d2c-store": "200  0.616471",
+    "/launch-kits/fresh-delivery": "200  0.547304",
+    "/launch-kits/grocery-delivery": "200  0.373856",
+    "/launch-kits/laundry-pos": "200  0.550705",
+    "/launch-kits/marketplace": "200  0.570459",
+    "/launch-kits/retail-ai": "200  0.567951",
+    "/blog/grocery-delivery-app-launch-checklist": "200  0.583731",
+    "/blog/launch-kit-vs-custom-build": "200  0.697176",
+    "/blog/own-your-servers": "200  0.581883",
+    "/blog/what-decides-app-development-cost": "200  0.724631",
+    "/blog/what-is-an-mcp-server": "200  0.513026",
+    "/blog/why-we-build-startup-apps-in-flutter": "200  0.736829",
+    "/privacy": "200  0.155737",
+    "/refund": "200  0.457919",
+    "/terms": "200  0.145968",
+    "/robots.txt": "200  0.347212",
+    "/sitemap.xml": "200  0.429437",
+    "/llms.txt": "200  0.409334",
+    "/about/": "308 https://shotlin.in/about 0.142904",
+    "/about/index.html": "308 https://shotlin.in/about 0.146537",
+    "/this-page-does-not-exist-137": "404  0.147914",
+    "http://shotlin.in/": "301 https://shotlin.in/ 0.091303",
+    "https://www.shotlin.in/": "200  0.217135",
+    "/fullmart/demo": "200  0.150086"
+  },
+  "live": [
+    {
+      "path": "/",
+      "title": [
+        "Shotlin \u2014 App, SaaS &amp; Website Development Company in Kolkata"
+      ],
+      "description": "Shotlin is a Kolkata product studio building mobile apps, SaaS platforms, AI agents and websites for startups. 150+ projects shipped by the founders.",
+      "canonical": "https://shotlin.in/",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        [
+          "Organization",
+          "ProfessionalService"
+        ],
+        "WebSite",
+        "FAQPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 64,
+      "noalt": 0,
+      "nosize": 14
+    },
+    {
+      "path": "/about",
+      "title": [
+        "About Shotlin \u2014 Founded by Sayan Mondal &amp; Souvik"
+      ],
+      "description": "Shotlin is a Kolkata product studio founded by Sayan Mondal and Souvik. We build apps, SaaS and websites \u2014 150+ shipped \u2014 and run Opslin, our deployment platform.",
+      "canonical": "https://shotlin.in/about",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        [
+          "Organization",
+          "ProfessionalService"
+        ],
+        "Person",
+        "Person",
+        "AboutPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 6,
+      "noalt": 0,
+      "nosize": 1
+    },
+    {
+      "path": "/blog",
+      "title": [
+        "Blog \u2014 App Development, SaaS, AI &amp; Startup Notes | Shotlin"
+      ],
+      "description": "Practical notes on building apps, SaaS and AI for startups: launch kits vs custom builds, app costs in India, Flutter, MCP servers and more.",
+      "canonical": "https://shotlin.in/blog",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "Blog"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/blog/grocery-delivery-app-launch-checklist",
+        "/blog/launch-kit-vs-custom-build",
+        "/blog/own-your-servers",
+        "/blog/what-decides-app-development-cost",
+        "/blog/what-is-an-mcp-server",
+        "/blog/why-we-build-startup-apps-in-flutter",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 8,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/contact",
+      "title": [
+        "Contact Shotlin \u2014 Free Call for Your App or Website"
+      ],
+      "description": "Talk to Shotlin's founders about your app, SaaS, website or AI project. WhatsApp +91 70745 02635 or email hello@shotlin.in \u2014 we reply within a working day.",
+      "canonical": "https://shotlin.in/contact",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "ContactPage",
+        [
+          "Organization",
+          "ProfessionalService"
+        ]
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 1,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/custom",
+      "title": [
+        "Custom App, SaaS &amp; Website Development from Scratch | Shotlin"
+      ],
+      "description": "Custom Android and iOS apps, SaaS, POS, CRM, websites and AI agents built from scratch by Shotlin. See Bakaloo, LNDRY, Dealker and more.",
+      "canonical": "https://shotlin.in/custom",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "FAQPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 21,
+      "noalt": 0,
+      "nosize": 7
+    },
+    {
+      "path": "/fullmart",
+      "title": [
+        "FullMart: Make Your App from \u20b95,000/Month | Shotlin"
+      ],
+      "description": "Make your own grocery, food, shop, services, medical or rides app. Monthly base price \u20b95,000 + 18% GST ($65 outside India). Try the live demo.",
+      "canonical": "https://shotlin.in/fullmart",
+      "robots": "",
+      "h1": 1,
+      "schema": [
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "links": [
+        "/",
+        "/contact",
+        "/custom",
+        "/fullmart-preview/index.html",
+        "/launch-kits",
+        "/privacy",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata"
+      ],
+      "images": 15,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/launch-kits",
+      "title": [
+        "Prebuilt App &amp; SaaS Launch Kits for Startups | Shotlin"
+      ],
+      "description": "Prebuilt grocery delivery, marketplace, laundry POS, retail AI and D2C app kits \u2014 proven in production and rebranded for your startup.",
+      "canonical": "https://shotlin.in/launch-kits",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "FAQPage",
+        "ItemList"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/launch-kits/d2c-store",
+        "/launch-kits/fresh-delivery",
+        "/launch-kits/grocery-delivery",
+        "/launch-kits/laundry-pos",
+        "/launch-kits/marketplace",
+        "/launch-kits/retail-ai",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 49,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/services",
+      "title": [
+        "Software, App &amp; Website Development Services in Kolkata | Shotlin"
+      ],
+      "description": "Mobile apps, Flutter, SaaS, AI agents, DevOps and SEO-first websites \u2014 Shotlin's services for startups, built by two founders in Kolkata.",
+      "canonical": "https://shotlin.in/services",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "FAQPage",
+        "CollectionPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 1,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/services/ai-agent-development",
+      "title": [
+        "AI Agent &amp; WhatsApp Automation Development | Shotlin"
+      ],
+      "description": "AI agents, WhatsApp automation, RAG and MCP servers for startups \u2014 permissioned, with a human in the loop. See the products we've shipped.",
+      "canonical": "https://shotlin.in/services/ai-agent-development",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "FAQPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/blog/what-is-an-mcp-server",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 9,
+      "noalt": 0,
+      "nosize": 3
+    },
+    {
+      "path": "/services/devops-cloud-deployment",
+      "title": [
+        "DevOps &amp; VPS Deployment on Your Own Servers | Shotlin"
+      ],
+      "description": "Docker, CI/CD, SSL, monitoring and one-click rollback on servers you own. Shotlin deploys client products with Opslin, our own VPS platform.",
+      "canonical": "https://shotlin.in/services/devops-cloud-deployment",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "FAQPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/blog/own-your-servers",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 10,
+      "noalt": 0,
+      "nosize": 3
+    },
+    {
+      "path": "/services/flutter-app-development",
+      "title": [
+        "Flutter App Development Company India | Shotlin"
+      ],
+      "description": "Flutter app development for startups: one codebase for Android and iOS, with maps and payments. From the team behind Bakaloo, FreshCart and LNDRY.",
+      "canonical": "https://shotlin.in/services/flutter-app-development",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "FAQPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/blog/why-we-build-startup-apps-in-flutter",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 8,
+      "noalt": 0,
+      "nosize": 3
+    },
+    {
+      "path": "/services/mobile-app-development-kolkata",
+      "title": [
+        "Mobile App Development Company in Kolkata | Shotlin"
+      ],
+      "description": "Shotlin is a Kolkata app development company building Android and iOS apps for startups, with payments, maps and live tracking. 150+ projects shipped.",
+      "canonical": "https://shotlin.in/services/mobile-app-development-kolkata",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "FAQPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 10,
+      "noalt": 0,
+      "nosize": 3
+    },
+    {
+      "path": "/services/saas-development",
+      "title": [
+        "SaaS Development Company in India | Shotlin"
+      ],
+      "description": "Multi-tenant SaaS, admin dashboards, POS and CRM in Next.js and Node.js. Shipped: LNDRY POS, the Bakaloo storefront builder and Opslin.",
+      "canonical": "https://shotlin.in/services/saas-development",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "FAQPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 10,
+      "noalt": 0,
+      "nosize": 3
+    },
+    {
+      "path": "/services/website-development-seo",
+      "title": [
+        "Website Development Company in Kolkata | SEO-First | Shotlin"
+      ],
+      "description": "Fast, animated, SEO-first websites for startups, built in Kolkata. Technical SEO, schema, Core Web Vitals and conversion-focused design from day one.",
+      "canonical": "https://shotlin.in/services/website-development-seo",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "FAQPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 9,
+      "noalt": 0,
+      "nosize": 3
+    },
+    {
+      "path": "/launch-kits/d2c-store",
+      "title": [
+        "D2C brand store app Launch Kit \u2014 Prebuilt App | Shotlin"
+      ],
+      "description": "A premium shopping app for a product brand. Android, iOS, web and admin included \u2014 proven in production at Jimmy & Wax.",
+      "canonical": "https://shotlin.in/launch-kits/d2c-store",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/launch-kits/fresh-delivery",
+        "/launch-kits/grocery-delivery",
+        "/launch-kits/laundry-pos",
+        "/launch-kits/marketplace",
+        "/launch-kits/retail-ai",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 3,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/launch-kits/fresh-delivery",
+      "title": [
+        "Meat &amp; fresh food delivery Launch Kit \u2014 Prebuilt App | Shotlin"
+      ],
+      "description": "Fresh cuts at the door in 30 minutes \u2014 B2C and B2B. Android, iOS, web and admin included \u2014 proven in production at FreshCart.",
+      "canonical": "https://shotlin.in/launch-kits/fresh-delivery",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/launch-kits/d2c-store",
+        "/launch-kits/grocery-delivery",
+        "/launch-kits/laundry-pos",
+        "/launch-kits/marketplace",
+        "/launch-kits/retail-ai",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 5,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/launch-kits/grocery-delivery",
+      "title": [
+        "Grocery quick-commerce Launch Kit \u2014 Prebuilt App | Shotlin"
+      ],
+      "description": "Launch your own under-an-hour grocery delivery brand. Android, iOS, web and admin included \u2014 proven in production at Bakaloo.",
+      "canonical": "https://shotlin.in/launch-kits/grocery-delivery",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/launch-kits/d2c-store",
+        "/launch-kits/fresh-delivery",
+        "/launch-kits/laundry-pos",
+        "/launch-kits/marketplace",
+        "/launch-kits/retail-ai",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 9,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/launch-kits/laundry-pos",
+      "title": [
+        "On-demand services &amp; POS Launch Kit \u2014 Prebuilt App | Shotlin"
+      ],
+      "description": "Pickup-and-drop services with a counter POS and GST finance. Android, iOS, web and admin included \u2014 proven in production at LNDRY.",
+      "canonical": "https://shotlin.in/launch-kits/laundry-pos",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/launch-kits/d2c-store",
+        "/launch-kits/fresh-delivery",
+        "/launch-kits/grocery-delivery",
+        "/launch-kits/marketplace",
+        "/launch-kits/retail-ai",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 10,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/launch-kits/marketplace",
+      "title": [
+        "Marketplace, auction &amp; repair Launch Kit \u2014 Prebuilt App | Shotlin"
+      ],
+      "description": "Shop, bid and book repairs \u2014 one multi-vendor marketplace. Android, iOS, web and admin included \u2014 proven in production at Dealker.",
+      "canonical": "https://shotlin.in/launch-kits/marketplace",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/launch-kits/d2c-store",
+        "/launch-kits/fresh-delivery",
+        "/launch-kits/grocery-delivery",
+        "/launch-kits/laundry-pos",
+        "/launch-kits/retail-ai",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 3,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/launch-kits/retail-ai",
+      "title": [
+        "Retail inventory AI Launch Kit \u2014 Prebuilt App | Shotlin"
+      ],
+      "description": "Every barcode scan becomes a store action. Android, iOS, web and admin included \u2014 proven in production at Radha.",
+      "canonical": "https://shotlin.in/launch-kits/retail-ai",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/launch-kits/d2c-store",
+        "/launch-kits/fresh-delivery",
+        "/launch-kits/grocery-delivery",
+        "/launch-kits/laundry-pos",
+        "/launch-kits/marketplace",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 3,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/blog/grocery-delivery-app-launch-checklist",
+      "title": [
+        "Grocery delivery app launch checklist for India | Shotlin"
+      ],
+      "description": "The apps, operations, payments and launch-week steps behind a quick-commerce grocery app \u2014 from a team that has shipped them.",
+      "canonical": "https://shotlin.in/blog/grocery-delivery-app-launch-checklist",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "BlogPosting",
+        "FAQPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/blog/launch-kit-vs-custom-build",
+        "/blog/own-your-servers",
+        "/blog/what-decides-app-development-cost",
+        "/blog/what-is-an-mcp-server",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/launch-kits/grocery-delivery",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 9,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/blog/launch-kit-vs-custom-build",
+      "title": [
+        "Launch kit vs custom build: which is right for your startup? | Shotlin"
+      ],
+      "description": "When a prebuilt app kit beats building from scratch \u2014 and when it doesn't. A founder's checklist for choosing your first product route.",
+      "canonical": "https://shotlin.in/blog/launch-kit-vs-custom-build",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "BlogPosting",
+        "FAQPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/blog/own-your-servers",
+        "/blog/what-decides-app-development-cost",
+        "/blog/why-we-build-startup-apps-in-flutter",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 9,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/blog/own-your-servers",
+      "title": [
+        "Why we deploy every client product on servers they own | Shotlin"
+      ],
+      "description": "Vendor lock-in is a silent tax on startups. Here's why every Shotlin product ships on infrastructure in the client's name \u2014 and how Opslin makes it easy.",
+      "canonical": "https://shotlin.in/blog/own-your-servers",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "BlogPosting",
+        "FAQPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/blog/launch-kit-vs-custom-build",
+        "/blog/what-decides-app-development-cost",
+        "/blog/why-we-build-startup-apps-in-flutter",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 9,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/blog/what-decides-app-development-cost",
+      "title": [
+        "What really decides the cost of building an app in India | Shotlin"
+      ],
+      "description": "Platforms, roles, integrations and the parts nobody budgets for. A transparent breakdown of what drives app development cost.",
+      "canonical": "https://shotlin.in/blog/what-decides-app-development-cost",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "BlogPosting",
+        "FAQPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/blog/launch-kit-vs-custom-build",
+        "/blog/own-your-servers",
+        "/blog/why-we-build-startup-apps-in-flutter",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 9,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/blog/what-is-an-mcp-server",
+      "title": [
+        "What is an MCP server \u2014 and should your SaaS ship one? | Shotlin"
+      ],
+      "description": "MCP lets AI assistants use your product's tools and data. What it is in plain words, why SaaS teams should care, and how to build one safely.",
+      "canonical": "https://shotlin.in/blog/what-is-an-mcp-server",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "BlogPosting",
+        "FAQPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/blog/launch-kit-vs-custom-build",
+        "/blog/own-your-servers",
+        "/blog/what-decides-app-development-cost",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 9,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/blog/why-we-build-startup-apps-in-flutter",
+      "title": [
+        "Why we build startup apps in Flutter (and when we don&#x27;t) | Shotlin"
+      ],
+      "description": "One codebase, two app stores, native speed. How Flutter helps startups launch faster on Android and iOS \u2014 and the cases where we pick something else.",
+      "canonical": "https://shotlin.in/blog/why-we-build-startup-apps-in-flutter",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "BlogPosting",
+        "FAQPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/blog/grocery-delivery-app-launch-checklist",
+        "/blog/launch-kit-vs-custom-build",
+        "/blog/own-your-servers",
+        "/blog/what-decides-app-development-cost",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 9,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/privacy",
+      "title": [
+        "Privacy Policy | Shotlin"
+      ],
+      "description": "How Shotlin collects, uses and protects personal information on this website, WhatsApp (including WhatsApp Business) and our CRM, and how to opt out or delete your data.",
+      "canonical": "https://shotlin.in/privacy",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 1,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/refund",
+      "title": [
+        "Refund Policy | Shotlin"
+      ],
+      "description": "How refunds work for Shotlin projects, milestones and launch kits.",
+      "canonical": "https://shotlin.in/refund",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 1,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/terms",
+      "title": [
+        "Terms &amp; Conditions | Shotlin"
+      ],
+      "description": "The terms that apply when you use the Shotlin website or engage Shotlin for app, software or website development.",
+      "canonical": "https://shotlin.in/terms",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 1,
+      "noalt": 0,
+      "nosize": 0
+    }
+  ],
+  "baseline": [
+    {
+      "path": "/",
+      "title": [
+        "Shotlin \u2014 App, SaaS &amp; Website Development Company in Kolkata"
+      ],
+      "description": "Shotlin is a Kolkata product studio building mobile apps, SaaS platforms, AI agents and websites for startups. 150+ projects shipped by the founders.",
+      "canonical": "https://shotlin.in/",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        [
+          "Organization",
+          "ProfessionalService"
+        ],
+        "WebSite",
+        "FAQPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 64,
+      "noalt": 0,
+      "nosize": 14
+    },
+    {
+      "path": "/about",
+      "title": [
+        "About Shotlin \u2014 Founded by Sayan Mondal &amp; Souvik"
+      ],
+      "description": "Shotlin is a Kolkata product studio founded by Sayan Mondal and Souvik. We build apps, SaaS and websites \u2014 150+ shipped \u2014 and run Opslin, our deployment platform.",
+      "canonical": "https://shotlin.in/about",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        [
+          "Organization",
+          "ProfessionalService"
+        ],
+        "Person",
+        "Person",
+        "AboutPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 6,
+      "noalt": 0,
+      "nosize": 1
+    },
+    {
+      "path": "/blog",
+      "title": [
+        "Blog \u2014 App Development, SaaS, AI &amp; Startup Notes | Shotlin"
+      ],
+      "description": "Practical notes on building apps, SaaS and AI for startups: launch kits vs custom builds, app costs in India, Flutter, MCP servers and more.",
+      "canonical": "https://shotlin.in/blog",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "Blog"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/blog/grocery-delivery-app-launch-checklist",
+        "/blog/launch-kit-vs-custom-build",
+        "/blog/own-your-servers",
+        "/blog/what-decides-app-development-cost",
+        "/blog/what-is-an-mcp-server",
+        "/blog/why-we-build-startup-apps-in-flutter",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 8,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/contact",
+      "title": [
+        "Contact Shotlin \u2014 Free Call for Your App or Website"
+      ],
+      "description": "Talk to Shotlin's founders about your app, SaaS, website or AI project. WhatsApp +91 70745 02635 or email hello@shotlin.in \u2014 we reply within a working day.",
+      "canonical": "https://shotlin.in/contact",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "ContactPage",
+        [
+          "Organization",
+          "ProfessionalService"
+        ]
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 1,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/custom",
+      "title": [
+        "Custom App, SaaS &amp; Website Development from Scratch | Shotlin"
+      ],
+      "description": "Custom Android and iOS apps, SaaS, POS, CRM, websites and AI agents built from scratch by Shotlin. See Bakaloo, LNDRY, Dealker and more.",
+      "canonical": "https://shotlin.in/custom",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "FAQPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 21,
+      "noalt": 0,
+      "nosize": 7
+    },
+    {
+      "path": "/fullmart",
+      "title": [
+        "FullMart: Make Your App from \u20b95,000/Month | Shotlin"
+      ],
+      "description": "Make your own grocery, food, shop, services, medical or rides app. Monthly base price \u20b95,000 + 18% GST ($65 outside India). Try the live demo.",
+      "canonical": "https://shotlin.in/fullmart",
+      "robots": "",
+      "h1": 1,
+      "schema": [
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "links": [
+        "/",
+        "/contact",
+        "/custom",
+        "/fullmart-preview/index.html",
+        "/launch-kits",
+        "/privacy",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata"
+      ],
+      "images": 15,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/launch-kits",
+      "title": [
+        "Prebuilt App &amp; SaaS Launch Kits for Startups | Shotlin"
+      ],
+      "description": "Prebuilt grocery delivery, marketplace, laundry POS, retail AI and D2C app kits \u2014 proven in production and rebranded for your startup.",
+      "canonical": "https://shotlin.in/launch-kits",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "FAQPage",
+        "ItemList"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/launch-kits/d2c-store",
+        "/launch-kits/fresh-delivery",
+        "/launch-kits/grocery-delivery",
+        "/launch-kits/laundry-pos",
+        "/launch-kits/marketplace",
+        "/launch-kits/retail-ai",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 49,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/services",
+      "title": [
+        "Software, App &amp; Website Development Services in Kolkata | Shotlin"
+      ],
+      "description": "Mobile apps, Flutter, SaaS, AI agents, DevOps and SEO-first websites \u2014 Shotlin's services for startups, built by two founders in Kolkata.",
+      "canonical": "https://shotlin.in/services",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "FAQPage",
+        "CollectionPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 1,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/services/ai-agent-development",
+      "title": [
+        "AI Agent &amp; WhatsApp Automation Development | Shotlin"
+      ],
+      "description": "AI agents, WhatsApp automation, RAG and MCP servers for startups \u2014 permissioned, with a human in the loop. See the products we've shipped.",
+      "canonical": "https://shotlin.in/services/ai-agent-development",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "FAQPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/blog/what-is-an-mcp-server",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 9,
+      "noalt": 0,
+      "nosize": 3
+    },
+    {
+      "path": "/services/devops-cloud-deployment",
+      "title": [
+        "DevOps &amp; VPS Deployment on Your Own Servers | Shotlin"
+      ],
+      "description": "Docker, CI/CD, SSL, monitoring and one-click rollback on servers you own. Shotlin deploys client products with Opslin, our own VPS platform.",
+      "canonical": "https://shotlin.in/services/devops-cloud-deployment",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "FAQPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/blog/own-your-servers",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 10,
+      "noalt": 0,
+      "nosize": 3
+    },
+    {
+      "path": "/services/flutter-app-development",
+      "title": [
+        "Flutter App Development Company India | Shotlin"
+      ],
+      "description": "Flutter app development for startups: one codebase for Android and iOS, with maps and payments. From the team behind Bakaloo, FreshCart and LNDRY.",
+      "canonical": "https://shotlin.in/services/flutter-app-development",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "FAQPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/blog/why-we-build-startup-apps-in-flutter",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 8,
+      "noalt": 0,
+      "nosize": 3
+    },
+    {
+      "path": "/services/mobile-app-development-kolkata",
+      "title": [
+        "Mobile App Development Company in Kolkata | Shotlin"
+      ],
+      "description": "Shotlin is a Kolkata app development company building Android and iOS apps for startups, with payments, maps and live tracking. 150+ projects shipped.",
+      "canonical": "https://shotlin.in/services/mobile-app-development-kolkata",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "FAQPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 10,
+      "noalt": 0,
+      "nosize": 3
+    },
+    {
+      "path": "/services/saas-development",
+      "title": [
+        "SaaS Development Company in India | Shotlin"
+      ],
+      "description": "Multi-tenant SaaS, admin dashboards, POS and CRM in Next.js and Node.js. Shipped: LNDRY POS, the Bakaloo storefront builder and Opslin.",
+      "canonical": "https://shotlin.in/services/saas-development",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "FAQPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 10,
+      "noalt": 0,
+      "nosize": 3
+    },
+    {
+      "path": "/services/website-development-seo",
+      "title": [
+        "Website Development Company in Kolkata | SEO-First | Shotlin"
+      ],
+      "description": "Fast, animated, SEO-first websites for startups, built in Kolkata. Technical SEO, schema, Core Web Vitals and conversion-focused design from day one.",
+      "canonical": "https://shotlin.in/services/website-development-seo",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "FAQPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 9,
+      "noalt": 0,
+      "nosize": 3
+    },
+    {
+      "path": "/launch-kits/d2c-store",
+      "title": [
+        "D2C brand store app Launch Kit \u2014 Prebuilt App | Shotlin"
+      ],
+      "description": "A premium shopping app for a product brand. Android, iOS, web and admin included \u2014 proven in production at Jimmy & Wax.",
+      "canonical": "https://shotlin.in/launch-kits/d2c-store",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/launch-kits/fresh-delivery",
+        "/launch-kits/grocery-delivery",
+        "/launch-kits/laundry-pos",
+        "/launch-kits/marketplace",
+        "/launch-kits/retail-ai",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 3,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/launch-kits/fresh-delivery",
+      "title": [
+        "Meat &amp; fresh food delivery Launch Kit \u2014 Prebuilt App | Shotlin"
+      ],
+      "description": "Fresh cuts at the door in 30 minutes \u2014 B2C and B2B. Android, iOS, web and admin included \u2014 proven in production at FreshCart.",
+      "canonical": "https://shotlin.in/launch-kits/fresh-delivery",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/launch-kits/d2c-store",
+        "/launch-kits/grocery-delivery",
+        "/launch-kits/laundry-pos",
+        "/launch-kits/marketplace",
+        "/launch-kits/retail-ai",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 5,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/launch-kits/grocery-delivery",
+      "title": [
+        "Grocery quick-commerce Launch Kit \u2014 Prebuilt App | Shotlin"
+      ],
+      "description": "Launch your own under-an-hour grocery delivery brand. Android, iOS, web and admin included \u2014 proven in production at Bakaloo.",
+      "canonical": "https://shotlin.in/launch-kits/grocery-delivery",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/launch-kits/d2c-store",
+        "/launch-kits/fresh-delivery",
+        "/launch-kits/laundry-pos",
+        "/launch-kits/marketplace",
+        "/launch-kits/retail-ai",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 9,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/launch-kits/laundry-pos",
+      "title": [
+        "On-demand services &amp; POS Launch Kit \u2014 Prebuilt App | Shotlin"
+      ],
+      "description": "Pickup-and-drop services with a counter POS and GST finance. Android, iOS, web and admin included \u2014 proven in production at LNDRY.",
+      "canonical": "https://shotlin.in/launch-kits/laundry-pos",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/launch-kits/d2c-store",
+        "/launch-kits/fresh-delivery",
+        "/launch-kits/grocery-delivery",
+        "/launch-kits/marketplace",
+        "/launch-kits/retail-ai",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 10,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/launch-kits/marketplace",
+      "title": [
+        "Marketplace, auction &amp; repair Launch Kit \u2014 Prebuilt App | Shotlin"
+      ],
+      "description": "Shop, bid and book repairs \u2014 one multi-vendor marketplace. Android, iOS, web and admin included \u2014 proven in production at Dealker.",
+      "canonical": "https://shotlin.in/launch-kits/marketplace",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/launch-kits/d2c-store",
+        "/launch-kits/fresh-delivery",
+        "/launch-kits/grocery-delivery",
+        "/launch-kits/laundry-pos",
+        "/launch-kits/retail-ai",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 3,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/launch-kits/retail-ai",
+      "title": [
+        "Retail inventory AI Launch Kit \u2014 Prebuilt App | Shotlin"
+      ],
+      "description": "Every barcode scan becomes a store action. Android, iOS, web and admin included \u2014 proven in production at Radha.",
+      "canonical": "https://shotlin.in/launch-kits/retail-ai",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "Service"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/launch-kits/d2c-store",
+        "/launch-kits/fresh-delivery",
+        "/launch-kits/grocery-delivery",
+        "/launch-kits/laundry-pos",
+        "/launch-kits/marketplace",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 3,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/blog/grocery-delivery-app-launch-checklist",
+      "title": [
+        "Grocery delivery app launch checklist for India | Shotlin"
+      ],
+      "description": "The apps, operations, payments and launch-week steps behind a quick-commerce grocery app \u2014 from a team that has shipped them.",
+      "canonical": "https://shotlin.in/blog/grocery-delivery-app-launch-checklist",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "BlogPosting",
+        "FAQPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/blog/launch-kit-vs-custom-build",
+        "/blog/own-your-servers",
+        "/blog/what-decides-app-development-cost",
+        "/blog/what-is-an-mcp-server",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/launch-kits/grocery-delivery",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 9,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/blog/launch-kit-vs-custom-build",
+      "title": [
+        "Launch kit vs custom build: which is right for your startup? | Shotlin"
+      ],
+      "description": "When a prebuilt app kit beats building from scratch \u2014 and when it doesn't. A founder's checklist for choosing your first product route.",
+      "canonical": "https://shotlin.in/blog/launch-kit-vs-custom-build",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "BlogPosting",
+        "FAQPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/blog/own-your-servers",
+        "/blog/what-decides-app-development-cost",
+        "/blog/why-we-build-startup-apps-in-flutter",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 9,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/blog/own-your-servers",
+      "title": [
+        "Why we deploy every client product on servers they own | Shotlin"
+      ],
+      "description": "Vendor lock-in is a silent tax on startups. Here's why every Shotlin product ships on infrastructure in the client's name \u2014 and how Opslin makes it easy.",
+      "canonical": "https://shotlin.in/blog/own-your-servers",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "BlogPosting",
+        "FAQPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/blog/launch-kit-vs-custom-build",
+        "/blog/what-decides-app-development-cost",
+        "/blog/why-we-build-startup-apps-in-flutter",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 9,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/blog/what-decides-app-development-cost",
+      "title": [
+        "What really decides the cost of building an app in India | Shotlin"
+      ],
+      "description": "Platforms, roles, integrations and the parts nobody budgets for. A transparent breakdown of what drives app development cost.",
+      "canonical": "https://shotlin.in/blog/what-decides-app-development-cost",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "BlogPosting",
+        "FAQPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/blog/launch-kit-vs-custom-build",
+        "/blog/own-your-servers",
+        "/blog/why-we-build-startup-apps-in-flutter",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 9,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/blog/what-is-an-mcp-server",
+      "title": [
+        "What is an MCP server \u2014 and should your SaaS ship one? | Shotlin"
+      ],
+      "description": "MCP lets AI assistants use your product's tools and data. What it is in plain words, why SaaS teams should care, and how to build one safely.",
+      "canonical": "https://shotlin.in/blog/what-is-an-mcp-server",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "BlogPosting",
+        "FAQPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/blog/launch-kit-vs-custom-build",
+        "/blog/own-your-servers",
+        "/blog/what-decides-app-development-cost",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 9,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/blog/why-we-build-startup-apps-in-flutter",
+      "title": [
+        "Why we build startup apps in Flutter (and when we don&#x27;t) | Shotlin"
+      ],
+      "description": "One codebase, two app stores, native speed. How Flutter helps startups launch faster on Android and iOS \u2014 and the cases where we pick something else.",
+      "canonical": "https://shotlin.in/blog/why-we-build-startup-apps-in-flutter",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage",
+        "BlogPosting",
+        "FAQPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/blog/grocery-delivery-app-launch-checklist",
+        "/blog/launch-kit-vs-custom-build",
+        "/blog/own-your-servers",
+        "/blog/what-decides-app-development-cost",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 9,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/privacy",
+      "title": [
+        "Privacy Policy | Shotlin"
+      ],
+      "description": "How Shotlin collects, uses and protects personal information on this website, WhatsApp (including WhatsApp Business) and our CRM, and how to opt out or delete your data.",
+      "canonical": "https://shotlin.in/privacy",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 1,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/refund",
+      "title": [
+        "Refund Policy | Shotlin"
+      ],
+      "description": "How refunds work for Shotlin projects, milestones and launch kits.",
+      "canonical": "https://shotlin.in/refund",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 1,
+      "noalt": 0,
+      "nosize": 0
+    },
+    {
+      "path": "/terms",
+      "title": [
+        "Terms &amp; Conditions | Shotlin"
+      ],
+      "description": "The terms that apply when you use the Shotlin website or engage Shotlin for app, software or website development.",
+      "canonical": "https://shotlin.in/terms",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "h1": 1,
+      "schema": [
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/blog",
+        "/contact",
+        "/custom",
+        "/fullmart",
+        "/launch-kits",
+        "/privacy",
+        "/refund",
+        "/services",
+        "/services/ai-agent-development",
+        "/services/devops-cloud-deployment",
+        "/services/flutter-app-development",
+        "/services/mobile-app-development-kolkata",
+        "/services/saas-development",
+        "/services/website-development-seo",
+        "/terms"
+      ],
+      "images": 1,
+      "noalt": 0,
+      "nosize": 0
+    }
+  ]
+}

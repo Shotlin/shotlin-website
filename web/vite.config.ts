@@ -1,10 +1,12 @@
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import { readFileSync, readdirSync, statSync } from "node:fs";
+import type { IncomingMessage, ServerResponse } from "node:http";
 import { resolve, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { handleFullmartQuote, localQuoteStore } from "./server/fullmart-quotes.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
-const SKIP = new Set(["node_modules", "dist", "public", "partials", "src", "scripts"]);
+const SKIP = new Set(["node_modules", "dist", "public", "partials", "src", "scripts", "server", "api"]);
 
 /** every *.html under the project root becomes a page (multi-page build) */
 function pages(dir = root, out: Record<string, string> = {}) {
@@ -34,10 +36,17 @@ function includes(): Plugin {
   try { dims = JSON.parse(readFileSync(resolve(root, "img-dims.json"), "utf8")); } catch { /* run scripts/img_dims.py */ }
   const sized = (html: string) =>
     html.replace(/<img\b([^>]*?)(\s*\/?)>/g, (m, attrs: string, end: string) => {
-      if (/\s(width|height)=/.test(attrs)) return m;
+      if (/\swidth=/.test(attrs)) return m;
       const src = /\ssrc="([^"]+)"/.exec(attrs)?.[1];
       const d = src && dims[src];
-      return d ? `<img${attrs} width="${d[0]}" height="${d[1]}"${end}>` : m;
+      if (!d) return m;
+      const height = /\sheight="(\d+)"/.exec(attrs)?.[1];
+      if (height) {
+        const width = Math.round(Number(height) * d[0] / d[1]);
+        return `<img${attrs} width="${width}"${end}>`;
+      }
+      if (/\sheight=/.test(attrs)) return m;
+      return `<img${attrs} width="${d[0]}" height="${d[1]}"${end}>`;
     });
   return {
     name: "shotlin-html-includes",
@@ -48,7 +57,26 @@ function includes(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [includes()],
+function fullmartQuotes(crmEnv: Record<string, string>): Plugin {
+  const localDirectory = resolve(root, ".fullmart-data");
+  const handler = async (req: IncomingMessage, res: ServerResponse, next: () => void) => {
+    if (!/^\/api\/fullmart\/quotes\/?(?:\?|$)/.test(req.url ?? "")) return next();
+    await handleFullmartQuote(req, res, () => store ??= localQuoteStore(localDirectory), localDirectory, crmEnv);
+  };
+  let store: ReturnType<typeof localQuoteStore> | undefined;
+  const demoPage = (req: IncomingMessage, _res: ServerResponse, next: () => void) => {
+    if (/^\/fullmart\/demo\/[a-z0-9]+(?:-[a-z0-9]+)*\/?(?:\?|$)/.test(req.url ?? "")) req.url = "/fullmart/demo/index.html";
+    next();
+  };
+  return {
+    name: "shotlin-fullmart-quotes",
+    configureServer(server) { server.middlewares.use(demoPage).use(handler); },
+    configurePreviewServer(server) { server.middlewares.use(demoPage).use(handler); },
+  };
+}
+
+export default defineConfig(({ mode }) => ({
+  plugins: [includes(), fullmartQuotes(loadEnv(mode, root, ["FULLMART_CRM_", "FULLMART_PUBLIC_ORIGIN"]))],
+  server: { fs: { deny: [".env", ".env.*", "*.{crt,pem,secret}", "**/.git/**", "**/.fullmart-data/**", "**/server/**", "**/api/**"] } },
   build: { rollupOptions: { input: pages() } },
-});
+}));

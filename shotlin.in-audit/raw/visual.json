@@ -1,0 +1,62 @@
+[
+  {
+    "path": "/",
+    "width": 390,
+    "errors": [],
+    "data": {
+      "lcp": 468,
+      "cls": 0.006633372299351176,
+      "width": 390,
+      "top": "hero__gl",
+      "h1": "Build your startup\nwith shotlin",
+      "emptyControls": 5,
+      "resources": 1767634,
+      "fcp": 340
+    }
+  },
+  {
+    "path": "/fullmart",
+    "width": 390,
+    "errors": [],
+    "data": {
+      "lcp": 492,
+      "cls": 0.0005113187726448884,
+      "width": 390,
+      "top": "fm-wizard__slide",
+      "h1": "Your business.\nYour app.",
+      "emptyControls": 0,
+      "resources": 456716,
+      "fcp": 492
+    }
+  },
+  {
+    "path": "/services/mobile-app-development-kolkata",
+    "width": 390,
+    "errors": [],
+    "data": {
+      "lcp": 392,
+      "cls": 0.010985204741793788,
+      "width": 390,
+      "top": "hw",
+      "h1": "Mobile app development in Kolkata that ships.",
+      "emptyControls": 3,
+      "resources": 366627,
+      "fcp": 308
+    }
+  },
+  {
+    "path": "/",
+    "width": 1366,
+    "errors": [],
+    "data": {
+      "lcp": 520,
+      "cls": 0.0011057260310945757,
+      "width": 1366,
+      "top": "hero__top",
+      "h1": "Build your startup\nwith shotlin",
+      "emptyControls": 5,
+      "resources": 1982749,
+      "fcp": 372
+    }
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "rateCard": "fullmart-in-v2",
+  "demoPrices": false,
+  "modules": [
+    {"id":"grocery","name":"Grocery","description":"Neighbourhood shops, essentials and delivery","monthly":5000,"purchase":50000},
+    {"id":"restaurant","name":"Food","description":"Restaurant menus, add-ons and orders","monthly":5000,"purchase":50000},
+    {"id":"services","name":"Services","description":"Local bookings and provider workflows","monthly":5000,"purchase":50000},
+    {"id":"ecommerce","name":"Shop","description":"An online storefront, bag and orders","monthly":5000,"purchase":50000},
+    {"id":"pharmacy","name":"Medical","description":"Sample pharmacy and appointment workflows","monthly":5000,"purchase":50000},
+    {"id":"rides","name":"Rides","description":"Vehicle selection, trips and parcels","monthly":5000,"purchase":50000}
+  ],
+  "services": [
+    {"id":"laundry","name":"Laundry","monthly":2000,"purchase":20000,"description":"Pickup, garment rates and repeat orders"},
+    {"id":"cleaning","name":"Cleaning","monthly":2000,"purchase":20000,"description":"Property sizes, job slots and service packages"},
+    {"id":"ac","name":"AC service & repair","monthly":2000,"purchase":20000,"description":"AC diagnostics, parts and installations"},
+    {"id":"electrician","name":"Electrician","monthly":1000,"purchase":10000,"description":"Standard visit and per-item bookings"},
+    {"id":"plumber","name":"Plumber","monthly":1000,"purchase":10000,"description":"Standard visit and fixture bookings"},
+    {"id":"carpenter","name":"Carpenter","monthly":1000,"purchase":10000,"description":"Standard visit and per-item bookings"},
+    {"id":"painting","name":"Painting","monthly":2000,"purchase":20000,"description":"Inspection and custom quotes"},
+    {"id":"pest","name":"Pest control","monthly":1000,"purchase":10000,"description":"Treatment slots and revisit bookings"},
+    {"id":"salon","name":"Salon at home","monthly":2000,"purchase":20000,"description":"Appointments and per-person services"},
+    {"id":"internet","name":"Internet & DTH","monthly":2000,"purchase":20000,"description":"Provider plans and installation requests"},
+    {"id":"water","name":"RO & water","monthly":1000,"purchase":10000,"description":"RO servicing, filters and installation"},
+    {"id":"construction","name":"Construction","monthly":2500,"purchase":25000,"description":"Site visits and project quotes"},
+    {"id":"domestic","name":"Cook & maid","monthly":2500,"purchase":25000,"description":"Recurring bookings and care plans"},
+    {"id":"movers","name":"Packers & movers","monthly":2500,"purchase":25000,"description":"Multi-stop moves and custom quotes"},
+    {"id":"cctv","name":"CCTV","monthly":2000,"purchase":20000,"description":"Installation by camera count and site requests"},
+    {"id":"tank","name":"Tank cleaning","monthly":1000,"purchase":10000,"description":"Capacity-based service bookings"},
+    {"id":"appliances","name":"Appliance repair","monthly":2000,"purchase":20000,"description":"Washing machine, fridge and geyser service"},
+    {"id":"care-plans","name":"Care plans","monthly":2500,"purchase":25000,"description":"Customer service plans and repeat visits"}
+  ],
+  "extras": [
+    {"id":"food-scheduling","name":"Scheduled orders","requires":"restaurant","monthly":1000,"purchase":10000,"description":"Let customers select a delivery time"},
+    {"id":"food-coupons","name":"Restaurant coupons","requires":"restaurant","monthly":1000,"purchase":10000,"description":"Promotions and coupon selection"},
+    {"id":"food-tracking","name":"Food delivery tracking","requires":"restaurant","monthly":2000,"purchase":20000,"description":"Preparation updates and rider tracking"},
+    {"id":"food-customisation","name":"Menu customisation","requires":"restaurant","monthly":2000,"purchase":20000,"description":"Choices, extras and kitchen requests"},
+    {"id":"shop-wishlist","name":"Wishlist","requires":"ecommerce","monthly":1000,"purchase":10000,"description":"Save products and bag items for later"},
+    {"id":"shop-tracking","name":"Parcel tracking","requires":"ecommerce","monthly":2000,"purchase":20000,"description":"Shipment and delivery progress"},
+    {"id":"shop-returns","name":"Returns workflow","requires":"ecommerce","monthly":2000,"purchase":20000,"description":"Request, review and track product returns"},
+    {"id":"shop-offers","name":"Product offers","requires":"ecommerce","monthly":1000,"purchase":10000,"description":"Display product-level promotions"},
+    {"id":"locations","name":"Multiple locations","monthly":2000,"purchase":20000,"description":"Set up additional business locations"},
+    {"id":"loyalty","name":"Loyalty rewards","monthly":1000,"purchase":10000,"description":"Customer points and rewards"},
+    {"id":"partner","name":"Partner app","monthly":2500,"purchase":25000,"description":"A dedicated app for business partners"}
+  ],
+  "layouts": [
+    {"id":"original","name":"FullMart original","description":"The original featured-first Grocery home."},
+    {"id":"shops","name":"Shops first","description":"Move nearby shops to the top of Grocery."}
+  ],
+  "colours": [
+    {"id":"original","name":"Store originals","hex":"#177a35"},
+    {"id":"blue","name":"Ocean","hex":"#2449bf"},
+    {"id":"purple","name":"Iris","hex":"#6842a6"},
+    {"id":"rose","name":"Berry","hex":"#a22c51"}
+  ],
+  "sections": [
+    {"id":"banners","name":"Home banners"},
+    {"id":"reorder","name":"Buy again"},
+    {"id":"deals","name":"Steal deals"},
+    {"id":"shops","name":"Nearby shops"},
+    {"id":"seasonal","name":"Seasonal picks"}
+  ]
+}

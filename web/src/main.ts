@@ -11,6 +11,7 @@ import "./blog.css";
 import "./devices.css";
 import "./mobile.css";
 import "./seo.css";
+import "./promo.css";
 import "./work.css";
 
 import { ScrollTrigger, initSplits, roles, countOnScroll, openVeil, heroHeadline, lenis, isWarm } from "./core";
@@ -19,15 +20,19 @@ import { initDoodles } from "./doodles";
 import { initBrief } from "./brief";
 import { initDevices } from "./devices";
 import { initAnalytics } from "./track";
+import { initPromo } from "./promo";
+import { initWhatsApp } from "./wa-float";
 
 const page = document.body.dataset.page || "";
 initDevices();
 initAnalytics();
+initWhatsApp();
 
 const extras = () => {
   initDoodles();
   initBot();
   initBrief();
+  initPromo();
   ScrollTrigger.refresh();
 };
 

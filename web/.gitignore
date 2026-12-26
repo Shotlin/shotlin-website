@@ -9,3 +9,11 @@ __pycache__/
 !.env.example
 !.env.sample
 .npmrc
+
+.fullmart-data/
+
+/server/assets/fullmart-simulation-source.zip
+
+# Large generated files that belong to the CRM server, not this website (they push the repo over Opslin's 50 MB limit)
+/server/assets/*.apk
+/server/assets/*.zip

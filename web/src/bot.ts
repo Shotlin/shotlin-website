@@ -102,7 +102,7 @@ export function initBot() {
   initPeek();
   let off = false;
   try { off = sessionStorage.getItem("sl-bot-off") === "1"; } catch { /* ignore */ }
-  if (off) return;
+  if (off || matchMedia("(max-width: 700px)").matches) return;
 
   const g = document.createElement("div");
   g.className = "bot";

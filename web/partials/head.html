@@ -10,7 +10,15 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("sl-v"))document.documentElement.classList.add("warm")}catch(e){}</script>
+  <script>
+    const pageRoot = document.documentElement;
+    pageRoot.classList.add("js");
+    try { if (sessionStorage.getItem("sl-v")) pageRoot.classList.add("warm"); } catch {}
+    // Reveal the static page if a module fails to load.
+    setTimeout(() => {
+      if (!pageRoot.classList.contains("ready")) pageRoot.classList.remove("js");
+    }, 10000);
+  </script>
   <style>
     /* critical: loader paints instantly, page content stays hidden until styles are in */
     html.js:not(.ready) body{background:#07060f;margin:0}

@@ -1,0 +1,83 @@
+- link "Skip to content":
+  - /url: "#main"
+- banner:
+  - link "Shotlin home":
+    - /url: /
+    - text: shotlin
+  - navigation "Primary":
+    - link "Services":
+      - /url: /services
+    - link "Launch kits":
+      - /url: /launch-kits
+    - link "FullMart Hot":
+      - /url: /fullmart
+      - text: FullMart
+      - emphasis: Hot
+    - link "Custom builds":
+      - /url: /custom
+    - link "About":
+      - /url: /about
+    - link "Blog":
+      - /url: /blog
+    - link "Contact":
+      - /url: /contact
+  - text: Kolkata · 22:59
+  - link "Start a project":
+    - /url: /contact
+- main:
+  - paragraph: Product studio · Kolkata → Worldwide
+  - list "Highlights":
+    - listitem: 150 + projects shipped
+    - listitem: 4 cities live
+    - listitem: 2 companies run
+  - figure:
+    - img "Shotlin founders Sayan Mondal and Souvik standing side by side with arms crossed"
+  - text: Sayan Mondal Founder · Engineering & Cloud Souvik Co-founder · COO & Chief Engineer
+  - heading "Build your startup with Shotlin" [level=1]: Build your startup with shotlin
+  - paragraph: Apps, SaaS, AI and the cloud they run on — built by two founders who ship.
+  - link "Start your project":
+    - /url: /contact
+  - link "See what we shipped":
+    - /url: "#work"
+  - region "Brands we've built, launched and run":
+    - paragraph: Brands we've built, launched & run
+    - img "Opslin"
+    - img "Bakaloo"
+    - text: FreshCart
+    - img "Dealker"
+    - img "LNDRY"
+    - text: Radha
+    - img "Agnix Studio"
+    - text: Jimmy & Wax FreshCart Radha Jimmy & Wax
+  - region "How an idea becomes an app":
+    - paragraph: How an app is born at Shotlin
+    - 'heading "From idea to shipped: sketch, wireframe, design, code and launch." [level=2]'
+  - region "What we build":
+    - paragraph: Streamline your business
+    - heading "Flexible options. One studio." [level=2]
+    - list:
+      - listitem: 01 Mobile apps
+      - listitem: 02 SaaS & dashboards
+      - listitem: 03 AI agents
+      - listitem: 04 Cloud & DevOps
+      - listitem: 05 Websites & SEO
+      - listitem: 06 Games
+    - article:
+      - img "Bakaloo grocery app"
+      - img "LNDRY laundry app"
+      - img "FreshCart delivery app"
+      - paragraph: Android & iOS in Flutter. Customer, vendor and rider apps with payments, maps and live tracking.
+  - region "Our technology stack":
+    - paragraph: Our stack
+    - heading "25 tools. One team." [level=2]
+    - paragraph: From the first Figma frame to the server it runs on — we pick the right tool, not the trendy one.
+    - text: 01 / 25
+    - list:
+      - listitem: F Flutter
+      - listitem: N Next.js
+      - listitem: R React
+      - listitem: TS TypeScript
+      - listitem: N Node.js
+      - listitem: Go Go
+  - paragraph: Turning visions into digital reality
+  - paragraph: Bakaloo 

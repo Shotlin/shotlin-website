@@ -62,7 +62,7 @@ function banner() {
   el.setAttribute("role", "region");
   el.setAttribute("aria-label", "Cookie notice");
   el.setAttribute("data-nosnippet", "");
-  el.innerHTML = `<p>We use cookies to count visits and see which pages lead to enquiries. No ads, nothing sold. <a href="/privacy/">Details</a></p><div><button type="button" data-c="granted">Accept</button><button type="button" data-c="denied" class="ghost">No thanks</button></div>`;
+  el.innerHTML = `<p>We use cookies to count visits and see which pages lead to enquiries. No ads, nothing sold. <a href="/privacy">Details</a></p><div><button type="button" data-c="granted">Accept</button><button type="button" data-c="denied" class="ghost">No thanks</button></div>`;
   el.addEventListener("click", (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-c]");
     if (!b) return;

@@ -9,3 +9,7 @@ web/dist/
 **/*.log
 **/.env
 **/.env.*
+
+**/.fullmart-data/
+
+**/fullmart-simulation-source.zip
