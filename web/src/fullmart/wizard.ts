@@ -6,7 +6,7 @@ import { colourNumber, defaultColour, isHexColour, isLogoData, makePalette } fro
 import { makeLogo, readLogo } from "./logo";
 import { observePhoneFit } from "./phone";
 import { detectedPhoneCountry, parseWhatsAppNumber, phoneCountry, phoneCountryOptions } from "./phone-country";
-import { toUsd } from "./currency.mjs";
+import { internationalLines, toUsd } from "./currency.mjs";
 import { cachedRegion, getRegion } from "../region";
 
 let catalog = bundledCatalog;
@@ -72,7 +72,11 @@ const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR",
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 0, maximumFractionDigits: 2 });
 /** Rupees for India, US dollars everywhere else. Decided from the visitor's location (see ../region). */
 let currency: Currency = cachedRegion() === "INTL" ? "USD" : "INR";
-const priceNote = () => currency === "USD" ? "Prices are in US dollars." : "Prices exclude 18% GST.";
+const priceNote = () => {
+  const intl = catalog.international;
+  if (currency === "USD") return `Prices are in US dollars.${intl ? " The one-time price includes POS." : ""}`;
+  return `Prices exclude 18% GST${intl ? ` and are only for businesses in India. Outside India, the one-time price is US${usd.format(toUsd(intl.first))} for the first store with POS included, and US${usd.format(toUsd(intl.extra))} for each extra store` : ""}.`;
+};
 const ist = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" });
 const text = (value: string) => value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]!);
 const asset = (id: string) => `/img/fullmart/tile-${({ restaurant: "food", ecommerce: "shop", pharmacy: "medical" } as Record<string, string>)[id] ?? id}.webp`;
@@ -110,11 +114,22 @@ function readDraft(): Draft {
   return original;
 }
 
-const currentRows = (draft: Draft) => groups.flatMap((group) => {
-  if (group === "services" && !draft.modules.includes("services")) return [];
-  return (catalog[group] as RateLine[]).filter(({ id, requires }) => draft[group].includes(id) && (!requires || draft.modules.includes(requires)))
-    .map((line) => ({ ...line, group }));
-});
+const currentRows = (draft: Draft) => {
+  const rows = groups.flatMap((group) => {
+    if (group === "services" && !draft.modules.includes("services")) return [];
+    return (catalog[group] as RateLine[]).filter(({ id, requires }) => draft[group].includes(id) && (!requires || draft.modules.includes(requires)))
+      .map((line) => ({ ...line, group }));
+  });
+  return currency === "USD" ? internationalLines(rows, catalog) : rows;
+};
+
+/** What a main store costs on top of the current selection. Outside India the first store costs more than the rest. */
+const storeRate = (item: RateLine, selected: string[]): RateLine => {
+  const intl = currency === "USD" ? catalog.international : undefined;
+  if (!intl) return item;
+  const first = catalog.modules.find(({ id }) => selected.includes(id))?.id ?? item.id;
+  return { ...item, monthly: intl.monthly, purchase: item.id === first ? intl.first : intl.extra };
+};
 
 export function initFullmartBuilder() {
   const query = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
@@ -292,7 +307,7 @@ export function initFullmartBuilder() {
       <div class="fm-wizard__store-grid">${catalog.modules.map((item) => `
         <label class="fm-wizard__store">
           <img src="${asset(item.id)}" alt="" width="48" height="48" />
-          <span><b>${item.name}</b><small>${item.description}</small><small class="fm-wizard__store-price">${rowPrice(item.monthly)}/mo · ${rowPrice(item.purchase)} once</small></span>
+          <span><b>${item.name}</b><small>${item.description}</small><small class="fm-wizard__store-price">${rowPrice(storeRate(item, draft.modules).monthly)}/mo · ${rowPrice(storeRate(item, draft.modules).purchase)} once</small></span>
           <input type="checkbox" data-module="${item.id}" ${attr(draft.modules.includes(item.id))} aria-label="Include ${item.name}" />
         </label>`).join("")}</div>
       ${draft.modules.includes("services") ? `<fieldset class="fm-wizard__field">
@@ -414,13 +429,17 @@ export function initFullmartBuilder() {
         const required = group === "services" ? "services" : item.requires;
         const packageItem = required && !draft.modules.includes(required) ? catalog.modules.find(({ id }) => id === required) : undefined;
         const scope = required && packageItem ? ` + ${packageItem.name}` : "";
-        return `<option value="${group}:${item.id}">${text(item.name + scope)} · ${rowPrice(item[draft.plan] + (packageItem?.[draft.plan] ?? 0))}${draft.plan === "monthly" ? "/mo" : ""}</option>`;
+        const own = group === "modules" ? storeRate(item, draft.modules) : item;
+        const extra = packageItem ? storeRate(packageItem, draft.modules)[draft.plan] : 0;
+        return `<option value="${group}:${item.id}">${text(item.name + scope)} · ${rowPrice(own[draft.plan] + extra)}${draft.plan === "monthly" ? "/mo" : ""}</option>`;
       }).join("")}</optgroup>`;
     }).join("");
     return `
       <h3 tabindex="-1">Your itemized estimate</h3>
       ${pricingNotice ? `<p class="fm-wizard__pricing-notice" role="status">${pricingNotice}</p>` : ""}
-      <p>Each main module starts at ${rowPrice(catalog.modules[0].monthly)}/month or ${rowPrice(catalog.modules[0].purchase)} one time. Add-ons are priced individually. ${priceNote()}</p>
+      <p>${currency === "USD" && catalog.international
+        ? `Each store is ${rowPrice(catalog.international.monthly)}/month. One time, your first store is ${rowPrice(catalog.international.first)} and each extra store is ${rowPrice(catalog.international.extra)}.`
+        : `Each main module starts at ${rowPrice(catalog.modules[0].monthly)}/month or ${rowPrice(catalog.modules[0].purchase)} one time.`} Add-ons are priced individually. ${priceNote()}</p>
       <fieldset class="fm-wizard__field fm-wizard__plans">
         <legend>Choose how you’d like to pay</legend>
         <div class="fm-wizard__choice-grid">

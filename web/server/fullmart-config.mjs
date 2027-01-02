@@ -13,7 +13,7 @@ export function fullmartConfiguration(quote) {
     type: "fullmart:configure",
     modules: quote.modules,
     services: quote.serviceNames ?? catalog.services.filter(({ id }) => quote.services.includes(id)).map(({ name }) => name),
-    features: quote.rateCard === catalog.rateCard ? quote.extras.filter((id) => catalog.extras.some((item) => item.id === id && item.requires)) : null,
+    features: ["fullmart-in-v2", catalog.rateCard].includes(quote.rateCard) ? quote.extras.filter((id) => catalog.extras.some((item) => item.id === id && item.requires)) : null,
     brand: design.brand,
     logo: design.logo || "",
     palette: palette && Object.fromEntries(Object.entries(palette).map(([role, value]) => [role, colourNumber(value)])),

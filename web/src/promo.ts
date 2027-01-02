@@ -12,7 +12,7 @@ const HIDE_MS = 1000 * 60 * 60 * 24; // after a close, stay away for a day
 const SLIDES = [["grocery", "Grocery"], ["food", "Food"], ["rides", "Rides"], ["medical", "Medical"], ["shop", "Shop"], ["services", "Services"]] as const;
 
 /** Starting price shown in the popup. India: rupees plus GST. Everywhere else: dollars. */
-const PRICE = { IN: { amount: "₹5,000", note: "+ 18% GST" }, INTL: { amount: "$65", note: "" } } as const;
+const PRICE = { IN: { amount: "₹5,000", note: "+ 18% GST" }, INTL: { amount: "$104", note: "" } } as const;
 const COPY = {
   IN: { badge: "Trending now", text: "Pick what you sell, try the live app, then make it yours with your name, logo and colours. Grocery, food, shop, services, medical and rides." },
   INTL: { badge: "Trending worldwide", text: "Launch your own branded app, wherever your customers are. Choose your stores, try the live app, then make it yours with your name, logo and colours." },

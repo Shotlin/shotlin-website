@@ -1,5 +1,6 @@
 {
-  "rateCard": "fullmart-in-v2",
+  "rateCard": "fullmart-v3",
+  "international": { "monthly": 8000, "first": 80000, "extra": 40000 },
   "demoPrices": false,
   "modules": [
     {"id":"grocery","name":"Grocery","description":"Neighbourhood shops, essentials and delivery","monthly":5000,"purchase":50000},

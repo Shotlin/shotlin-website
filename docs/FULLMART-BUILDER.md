@@ -22,7 +22,9 @@ The adapter stages a copy of the app and applies the preview changes there. It n
 
 ## Prices and quote storage
 
-`web/src/fullmart/catalog.json` drives the itemized estimate and the server calculations. The six main modules are each ₹5,000 monthly or ₹50,000 one time. Together they cost ₹30,000 monthly or ₹3,00,000 one time before add-ons.
+`web/src/fullmart/catalog.json` drives the itemized estimate and the server calculations. The six main modules are each ₹5,000 monthly or ₹50,000 one time. Together they cost ₹30,000 monthly or ₹3,00,000 one time before add-ons. Those are the India prices, before 18% GST.
+
+Outside India, `international` in the catalog applies: ₹8,000 monthly per module ($104), and one time ₹80,000 ($1,040, POS included) for the first module plus ₹40,000 ($520) for each extra one. Add-ons are the same everywhere. When prices change, deploy the website first and the CRM-side FullMart service right after it, because that service calculates the saved estimate. The other order can show a visitor a lower price than the one saved.
 
 | Add-on tier | Monthly | One time | Examples |
 | --- | ---: | ---: | --- |

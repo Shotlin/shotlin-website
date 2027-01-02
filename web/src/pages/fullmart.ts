@@ -12,9 +12,13 @@ import { initFullmartBuilder } from "../fullmart/wizard";
 import { initHeroPreview } from "../fullmart/hero-preview";
 import { initCrew } from "../fullmart/crew";
 import { initWhatsApp } from "../wa-float";
+import { getRegion } from "../region";
 
 initAnalytics();
 initFullmartBuilder();
 initHeroPreview();
 initCrew();
 initWhatsApp();
+// The page ships with India's prices; visitors elsewhere get the dollar ones.
+void getRegion().then((region) => document.querySelectorAll<HTMLElement>("[data-price]")
+  .forEach((el) => { el.hidden = el.dataset.price !== region; }));

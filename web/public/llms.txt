@@ -21,7 +21,7 @@
 
 ## Products and projects
 - [Launch kits](https://shotlin.in/launch-kits): proven apps rebranded for your startup (grocery delivery, marketplace, laundry and POS, retail AI, D2C)
-- [FullMart](https://shotlin.in/fullmart): ready-made branded app platform with six store modules (grocery, food, shop, services, medical, rides) with a monthly base price of ₹5,000 + 18% GST (or ₹50,000 one-time) per module, $65/month outside India; interactive demo and instant estimate
+- [FullMart](https://shotlin.in/fullmart): ready-made branded app platform with six store modules (grocery, food, shop, services, medical, rides) with a monthly base price of ₹5,000 + 18% GST (or ₹50,000 + GST one-time) per module for the Indian market only; outside India $104/month per module, or one-time $1,040 for the first module (POS included) and $520 for each extra module; interactive demo and instant estimate
 - [Our work](https://shotlin.in/work): every project, with store and website links (Bakaloo, FreshCuts, Dealkr, LNDRY, Yatri Sathi, Showpo, Indyx, Anveshan, Aap Ka Bazar, Smart Basket, Tooused, FullMart, Shotlin Laundry POS, Bakaloo CRM & Builder, Opslin, Radha, Jimmy & Wax, Agnix Studio, ANTAR, Rustbloom, ShotVault, Full Bag)
 - [Custom builds and projects](https://shotlin.in/custom): case studies with screenshots
 

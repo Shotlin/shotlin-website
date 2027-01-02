@@ -32,6 +32,9 @@
 .fm-intro__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 9px; margin: 16px 0 0; padding: 11px 16px; width: fit-content; max-width: 100%; border: 1.5px solid var(--fm-blue); border-radius: 14px; color: var(--fm-muted); font-size: 14px; }
 .fm-intro__price b { color: var(--fm-blue); font: 750 26px/1 var(--f-display); letter-spacing: -.04em; }
 .fm-intro__price i { font-style: normal; font-weight: 600; color: var(--fm-ink); }
+.fm-intro__terms { max-width: 46ch; margin: 8px 0 0; color: var(--fm-muted); font-size: 13px; line-height: 1.5; }
+.fm-intro__terms b { color: var(--fm-ink); }
+[data-price][hidden] { display: none; }
 .fm-intro__copy { max-width: 405px; margin: 24px 0 0; color: var(--fm-muted); font-size: clamp(16px, 1.55vw, 19px); line-height: 1.55; }
 .fm-intro__actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
 .fm-intro__note { margin: 13px 0 0; color: var(--fm-muted); font-size: 12px; }

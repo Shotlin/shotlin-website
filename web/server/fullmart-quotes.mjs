@@ -7,7 +7,7 @@ import { isDeepStrictEqual } from "node:util";
 import pg from "pg";
 import PDFDocument from "pdfkit";
 import catalog from "../src/fullmart/catalog.json" with { type: "json" };
-import { toUsd } from "../src/fullmart/currency.mjs";
+import { internationalLines, toUsd } from "../src/fullmart/currency.mjs";
 import { canDownloadApk, sendFullmartApk } from "./fullmart-apk.mjs";
 import { isHexColour, isLogoData } from "../src/fullmart/brand.mjs";
 import { fullmartConfiguration } from "./fullmart-config.mjs";
@@ -104,9 +104,11 @@ function saveSnapshot(input) {
     colour: colour === "custom" ? design.customColour : catalog.colours.find(({ id }) => id === colour).name,
     sections: catalog.sections.filter(({ id }) => design.sections.includes(id)).map(({ name }) => name),
   };
-  const lines = [...catalog.modules.filter(({ id }) => modules.includes(id)),
+  const currency = input.currency === "USD" ? "USD" : "INR";
+  const picked = [...catalog.modules.filter(({ id }) => modules.includes(id)),
     ...catalog.services.filter(({ id }) => services.includes(id)),
-    ...catalog.extras.filter(({ id }) => extras.includes(id))]
+    ...catalog.extras.filter(({ id }) => extras.includes(id))];
+  const lines = (currency === "USD" ? internationalLines(picked, catalog) : picked)
     .map(({ id, name, monthly, purchase }) => ({ id, name, monthly, purchase }));
   const totals = lines.reduce((sum, line) => ({
     monthly: sum.monthly + line.monthly,
@@ -115,7 +117,7 @@ function saveSnapshot(input) {
   const code = createHash("sha256").update(JSON.stringify({ modules, services, ...design })).digest("hex").slice(0, 10).toUpperCase();
   return {
     requestId: input.requestId, quoteNumber: `FM-${randomBytes(6).toString("hex").toUpperCase()}`,
-    createdAt: new Date().toISOString(), currency: input.currency === "USD" ? "USD" : "INR", name, phone, address, plan: input.plan, modules, services, extras, design,
+    createdAt: new Date().toISOString(), currency, name, phone, address, plan: input.plan, modules, services, extras, design,
     serviceNames: catalog.services.filter(({ id }) => services.includes(id)).map(({ name }) => name),
     designCode: `FM-D-${code}`, designLabels, lines, totals, ideas, rateCard: catalog.rateCard, demoPrices: catalog.demoPrices,
     pdfToken: randomBytes(24).toString("hex"),
@@ -240,6 +242,13 @@ function createPdf(quote) {
     .text(`Selected: ${quote.plan === "monthly" ? "Managed monthly" : "One-time purchase"}`).font("Helvetica")
     .moveDown().fontSize(10).fillColor("#555555")
     .text(quote.currency === "USD" ? "Prices are in US dollars." : "Prices are exclusive of 18% GST.");
+  // Older saved estimates were priced on an earlier rate card, so these terms don't apply to them.
+  if (quote.rateCard === catalog.rateCard) {
+    const { first, extra } = catalog.international;
+    doc.text(quote.currency === "USD"
+      ? "The one-time price includes POS."
+      : `These prices are only for businesses in India. Outside India, the one-time price is USD ${dollars.format(toUsd(first))} for the first store with POS included, and USD ${dollars.format(toUsd(extra))} for each extra store.`);
+  }
   doc.end();
   return doc;
 }

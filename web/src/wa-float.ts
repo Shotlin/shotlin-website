@@ -13,7 +13,7 @@ const GLYPH = "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.14
 /** the message that is typed for the visitor, matched to the page they are on (and, on FullMart, their price) */
 function message(path: string, region: Region): string {
   if (path.startsWith("/fullmart")) {
-    const price = region === "INTL" ? "$65" : "₹5,000 + 18% GST";
+    const price = region === "INTL" ? "$104" : "₹5,000 + 18% GST";
     return `Hi Shotlin, I want to make my app with FullMart. The monthly base price is ${price}. Please tell me more.`;
   }
   if (path.startsWith("/launch-kits/marketplace")) return "Hi Shotlin, I want to connect local shops in a multi-vendor marketplace. Could we discuss seller onboarding, commissions and pricing?";

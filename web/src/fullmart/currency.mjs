@@ -4,3 +4,14 @@
 export const USD_PER_INR = 0.013;
 export const GST_RATE = 0.18;
 export const toUsd = (inr) => Math.round(inr * USD_PER_INR * 100) / 100;
+
+// Outside India the main stores have their own price list (catalog.international), written in rupees like the rest:
+// the first store's one-time price includes POS, and each extra store costs less. Add-ons keep the same price.
+export function internationalLines(lines, catalog) {
+  const prices = catalog.international;
+  if (!prices) return lines;
+  let stores = 0;
+  return lines.map((line) => catalog.modules.some(({ id }) => id === line.id)
+    ? { ...line, monthly: prices.monthly, purchase: stores++ ? prices.extra : prices.first }
+    : line);
+}
