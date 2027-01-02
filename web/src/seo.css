@@ -70,8 +70,10 @@ html:not(.js) .cnt .sr-only { position: static; width: auto; height: auto; margi
 
 /* ---------- Footer: more columns ---------- */
 .footer__cols { grid-template-columns: .9fr 1.1fr 1.2fr 1.2fr; }
-.footer__legal { display: inline-flex; gap: 18px; }
-.footer__legal a:hover { color: var(--lime); }
+.footer__legal { display: inline-flex; flex-wrap: wrap; gap: 8px 18px; }
+.footer__legal a:hover, .footer__legal .cookie-settings:hover { color: var(--lime); }
+.cookie-settings { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.post__body .cookie-settings { text-decoration: underline; text-underline-offset: 3px; }
 .person__links { flex-wrap: wrap; row-gap: 10px; }
 
 @media (max-width: 1100px) {
@@ -90,7 +92,7 @@ html:not(.js) .cnt .sr-only { position: static; width: auto; height: auto; margi
 }
 
 /* ---- cookie notice (only shown when Google Analytics is configured) ---- */
-.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:90;max-width:460px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:18px;background:#0e0d0c;color:#f4f1ea;font:500 13px/1.45 "Geist Variable",system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:160;max-width:460px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:18px;background:#0e0d0c;color:#f4f1ea;font:500 13px/1.45 "Geist Variable",system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.28)}
 .consent p{margin:0;flex:1 1 220px}
 .consent a{color:#c8ff2e;text-decoration:underline;text-underline-offset:2px}
 .consent div{display:flex;gap:8px}
@@ -98,3 +100,6 @@ html:not(.js) .cnt .sr-only { position: static; width: auto; height: auto; margi
 .consent button.ghost{background:transparent;color:#f4f1ea;box-shadow:inset 0 0 0 1px rgba(244,241,234,.35)}
 @media (min-width:640px){.consent{left:24px;right:auto;bottom:24px}}
 .bm-open .consent{display:none}
+
+.way--loc span > span { display: block; }
+.brief__fine a, .bm__fine a, #grievance a, .ahero .phero__sub a { text-decoration: underline; text-underline-offset: 3px; }

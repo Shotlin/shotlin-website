@@ -1,6 +1,6 @@
 /**
  * Analytics + lead capture.
- *  - Google Analytics 4 loads only when site.config.json → analytics.ga4 is set, and only counts a visitor fully after they accept.
+ *  - Google Analytics 4 loads only when analytics.ga4 is set and a visitor has opted in.
  *  - Every brief-form send is also posted to a Google Sheet (analytics.leadsEndpoint) so leads can be exported to Excel.
  * Both are optional: with the config values empty this file does nothing and the site works exactly as before.
  */
@@ -12,13 +12,16 @@ declare global { interface Window { dataLayer: unknown[]; gtag?: GA } }
 const GA_ID = (cfg.analytics?.ga4 || "").trim();
 const ENDPOINT = (cfg.analytics?.leadsEndpoint || "").trim();
 const KEY = "shotlin-consent";
+type Consent = "granted" | "denied";
 
 const stored = (): string | null => { try { return localStorage.getItem(KEY); } catch { return null; } };
-const remember = (v: string) => { try { localStorage.setItem(KEY, v); } catch { /* private mode */ } };
+const remember = (v: Consent) => { try { localStorage.setItem(KEY, v); } catch { /* private mode */ } };
 
-/** send a GA4 event (no-op when analytics is off) */
+let consent = stored();
+
+/** Send a GA4 event only when the visitor has opted in. */
 export function track(name: string, params: Record<string, unknown> = {}) {
-  window.gtag?.("event", name, params);
+  if (consent === "granted") window.gtag?.("event", name, params);
 }
 
 /** where the visitor came from, kept for the lead row */
@@ -42,35 +45,65 @@ export function captureLead(l: Lead) {
 }
 
 function loadGA() {
-  if (!GA_ID || window.gtag) return;
+  if (!GA_ID || consent !== "granted" || window.gtag) return;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { (window.dataLayer as unknown[]).push(arguments); } as GA;
-  // Consent Mode v2: nothing is stored until the visitor accepts
-  window.gtag("consent", "default", { analytics_storage: stored() === "granted" ? "granted" : "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+  // Keep advertising permissions disabled even after analytics opt-in.
+  window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
   window.gtag("js", new Date());
-  window.gtag("config", GA_ID, { anonymize_ip: true });
+  window.gtag("config", GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
   const s = document.createElement("script");
   s.async = true;
   s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`;
   document.head.append(s);
 }
 
-function banner() {
-  if (!GA_ID || stored()) return;
+function clearAnalyticsCookies() {
+  const domains = ["", `domain=${location.hostname};`];
+  if (location.hostname.endsWith(".shotlin.in")) domains.push("domain=shotlin.in;");
+  for (const cookie of document.cookie.split(";")) {
+    const key = cookie.trim().split("=")[0];
+    if (key !== "_ga" && !key.startsWith("_ga_")) continue;
+    for (const domain of domains) {
+      document.cookie = `${key}=; Max-Age=0; path=/; ${domain}`;
+    }
+  }
+}
+
+function banner(opener?: HTMLButtonElement) {
+  const existing = document.querySelector<HTMLButtonElement>(".consent button");
+  if (existing) {
+    if (opener) existing.focus();
+    return;
+  }
+
   const el = document.createElement("div");
   el.className = "consent";
   el.setAttribute("role", "region");
-  el.setAttribute("aria-label", "Cookie notice");
+  el.setAttribute("aria-label", "Cookie settings");
   el.setAttribute("data-nosnippet", "");
-  el.innerHTML = `<p>We use cookies to count visits and see which pages lead to enquiries. No ads, nothing sold. <a href="/privacy">Details</a></p><div><button type="button" data-c="granted">Accept</button><button type="button" data-c="denied" class="ghost">No thanks</button></div>`;
+  const details = consent === "granted" ? "Analytics is on." : "Analytics is off.";
+  el.innerHTML = `<p>${details} Allow Google Analytics to count visits and see which pages lead to enquiries? <a href="/privacy#cookies-analytics">Privacy details</a></p><div><button type="button" data-c="granted">Accept</button><button type="button" data-c="denied" class="ghost">No thanks</button></div>`;
   el.addEventListener("click", (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-c]");
-    if (!b) return;
-    remember(b.dataset.c!);
-    window.gtag?.("consent", "update", { analytics_storage: b.dataset.c });
+    const choice = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-c]")?.dataset.c;
+    if (choice !== "granted" && choice !== "denied") return;
+
+    const withdraw = consent === "granted" && choice === "denied";
+    consent = choice;
+    remember(choice);
     el.remove();
+    opener?.focus();
+
+    if (withdraw) {
+      Object.assign(window, { [`ga-disable-${GA_ID}`]: true });
+      clearAnalyticsCookies();
+      location.reload();
+    } else {
+      loadGA();
+    }
   });
   document.body.append(el);
+  if (opener) el.querySelector("button")?.focus();
 }
 
 /** count taps on the contact buttons (WhatsApp, Gmail, phone) anywhere on the site */
@@ -85,7 +118,12 @@ function trackClicks() {
 }
 
 export function initAnalytics() {
+  if (!GA_ID) return;
   loadGA();
-  banner();
+  if (!consent) banner();
+  document.querySelectorAll<HTMLButtonElement>("[data-cookie-settings]").forEach((button) => {
+    button.hidden = false;
+    button.addEventListener("click", () => banner(button));
+  });
   trackClicks();
 }

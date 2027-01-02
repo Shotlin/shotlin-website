@@ -1,7 +1,7 @@
 """Static page generator for the Shotlin multi-page site.
 
 Run:  python scripts/site.py      (from web/)
-Writes launch-kits/, custom/, about/, contact/, blog/, terms/, privacy/, refund/, 404.html,
+Writes launch-kits/, custom/, about/, contact/, blog/, 404.html,
 public/sitemap.xml and public/robots.txt. Home (index.html) is built by build_home.py.
 Shared nav / footer / CTA live in partials/ and are injected by vite.config.ts at build time.
 """
@@ -18,7 +18,8 @@ from seo_pages import PAGES as SVC_PAGES, HUB as SVC_HUB
 
 UPDATED = TODAY
 PAGES: list[str] = ["/fullmart/"]
-LASTMOD: dict[str, str] = {"/fullmart/": "2026-12-09"}
+POLICY_LASTMOD = dict.fromkeys(("/privacy/", "/refund/", "/shipping/", "/terms/"), "2027-01-02")
+LASTMOD: dict[str, str] = {"/fullmart/": "2026-12-09", **POLICY_LASTMOD}
 
 ICONS = {
     "store": "M4 9l1.5-5h13L20 9M4 9h16M4 9v11h16V9M9 20v-6h6v6",
@@ -512,7 +513,7 @@ def build_custom():
         ("How involved will I be?", "You see working builds every week and talk directly to both founders on a shared channel."),
         ("Can you take over an existing app?", "Yes. We audit the codebase and infrastructure first, then propose a plan to stabilise and grow it."),
     ])
-    body += f_html
+    body += f_html.replace('<section class="faq">', '<section class="faq" id="pricing">', 1)
     ld = [f_ld, {"@type": "Service", "name": "Custom app and software development", "serviceType": "Software development",
                  "provider": {"@type": "Organization", "name": "Shotlin", "url": SITE + "/"}, "areaServed": "Worldwide"}]
     page("/custom/", "Custom App, SaaS & Website Development from Scratch | Shotlin",
@@ -647,7 +648,7 @@ def build_about():
     body = f"""    <section class="ahero" data-ahero>
       <p class="eyebrow mono" data-up><span class="pill-dot"></span>About Shotlin · Kolkata, India</p>
       <h1 class="phero__h" data-h1>About <span class="serif">us.</span></h1>
-      <p class="phero__sub" data-up>From idea to launch, we design and develop apps &amp; websites that scale with your business.</p>
+      <p class="phero__sub" data-up>Shotlin is the trading name of %%legalName%%. From India, we design, build and deliver apps, websites and software for domestic and international clients. <a href="/contact">Business and contact details</a></p>
       <div class="dz" data-doodles="eyes,heart,spark,code,star,bolt,chat,cursor" aria-hidden="true"></div>
       <div class="ahero__duo" data-ahero-duo>
         <figure class="aduo aduo--ice"><img src="/img/founders/sayan_park.webp" alt="Sayan Mondal, founder of Shotlin" /><figcaption><b>Sayan</b><span class="mono">Founder · Engineering &amp; cloud</span></figcaption></figure>
@@ -787,7 +788,7 @@ def build_contact():
         <a class="way magnetic" href="tel:{TEL}">{icon('phone')}<span><small class="mono">Call the studio</small><b>{WA_DISPLAY}</b></span><i>→</i></a>
         <div class="way way--loc">
           <div class="radar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
-          <span><small class="mono">Studio</small><b>Kolkata, West Bengal, India</b><em class="mono">22.57° N · 88.36° E · <span data-clock>--:--</span> IST</em></span>
+          <span><small class="mono">Business name and address</small><b>%%legalName%%</b><span>%%businessAddress%%</span></span>
         </div>
       </div>
 
@@ -819,8 +820,16 @@ def build_contact():
         <div class="field"><textarea id="f-msg" name="msg" rows="2" placeholder=" "></textarea><label for="f-msg">A line about the idea (optional)</label></div>
         <button type="submit" class="btn btn--primary btn--block magnetic"><span>Send message on WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         <p class="brief__err mono" data-brief-err role="alert"></p>
-        <p class="brief__fine mono">No spam, no sales team. Just the founders.</p>
+        <p class="brief__fine mono">Your brief opens in WhatsApp so you can send it to Shotlin. <a href="/privacy#the-project-brief-form">Privacy notice</a></p>
       </form>
+    </section>
+
+    <section class="mailbox" id="grievance" aria-labelledby="grievance-title">
+      <div class="mailbox__head">
+        <h2 class="h2" id="grievance-title">Complaints and privacy requests</h2>
+        <p class="sec-head__sub">Sayan Mondal, Founder and Proprietor, handles complaints about payments, delivery, refunds and personal data. Email <a href="mailto:%%email%%">%%email%%</a> or call <a href="tel:%%tel%%">%%waDisplay%%</a>. Include your project or invoice reference if you have one.</p>
+        <p class="sec-head__sub">We aim to acknowledge complaints within 48 hours and resolve them within one month. See our <a href="/refund">refund and cancellation policy</a> and <a href="/privacy#your-rights">privacy choices and rights</a>.</p>
+      </div>
     </section>
 
     <section class="mailbox" id="email" data-mailbox>
@@ -983,54 +992,6 @@ def build_blog():
 
 
 
-# =====================================================================
-# LEGAL
-# =====================================================================
-LEGAL = {
-    "terms": ("Terms &amp; conditions", "Terms & Conditions | Shotlin", "The terms that apply when you use the Shotlin website or engage Shotlin for app, software or website development.", [
-        ("h2", "Who we are"), ("p", "Shotlin is a product studio based in Kolkata, India, reachable at hello@shotlin.in. These terms apply to this website and to projects we take on."),
-        ("h2", "Project agreements"), ("p", "Every project is defined by a written proposal covering scope, milestones, timeline and fees. If anything in that proposal differs from these terms, the proposal wins."),
-        ("h2", "Payments"), ("p", "Fees are invoiced per milestone as set out in the proposal. Work on a milestone begins once its payment is received, unless agreed otherwise in writing."),
-        ("h2", "Ownership"), ("p", "Once a project is paid in full, you own the source code, designs and deliverables we created for you. Third-party libraries and services remain under their own licences."),
-        ("h2", "Your responsibilities"), ("p", "You provide timely feedback, content, accounts and approvals needed to deliver the project, and confirm you have the rights to anything you share with us."),
-        ("h2", "Liability"), ("p", "We build carefully and test thoroughly, but software can contain defects. Our total liability for a project is limited to the fees paid for that project."),
-        ("h2", "Changes"), ("p", "We may update these terms. The latest version is always on this page."),
-    ]),
-    "privacy": ("Privacy policy", "Privacy Policy | Shotlin", "How Shotlin handles the information you share through this website, WhatsApp, email and calls.", [
-        ("h2", "What we collect"), ("p", "Only what you choose to send us: your name, contact details and project information when you message us on WhatsApp, email us or book a call."),
-        ("h2", "The project brief form"), ("p", "When you send the project brief form, it opens WhatsApp or Gmail with your message pre-filled, and we also save a copy (your name, project details and the contact you give us) in a private Google Sheet that only the Shotlin founders can open, so we can reply and follow up. We keep these only as long as needed to work with you."),
-        ("h2", "FullMart estimates"), ("p", "FullMart saves your unfinished app setup in your browser. When you submit the estimate form, we store your name, WhatsApp number, setup, logo, ideas, pricing and submission time so we can prepare your estimate and follow up. Anyone with the estimate PDF link can open it for up to 30 days. The separate demo link and Android app contain the app name, logo and selected design and features. The shared demo link also lasts for 30 days. If you send the prepared message, WhatsApp handles it under its own privacy policy."),
-        ("h2", "How we use it"), ("p", "To reply to you, prepare proposals and deliver projects. We never sell your information or add you to marketing lists without asking."),
-        ("h2", "Cookies & analytics"), ("p", "This website does not use advertising cookies. With your permission we use Google Analytics to count visits, see which pages bring enquiries and which buttons get tapped; your IP address is anonymised. If you choose \"No thanks\" in the cookie notice, no analytics cookies are stored. We do not use the data for advertising."),
-        ("h2", "Third parties"), ("p", "Messages you send through WhatsApp or email are also handled by those providers under their own privacy policies. Google also processes analytics data and the Google Sheet where we store enquiries."),
-        ("h2", "Your choices"), ("p", "Email hello@shotlin.in to see, correct or delete the information we hold about you."),
-    ]),
-    "refund": ("Refund policy", "Refund Policy | Shotlin", "How refunds work for Shotlin projects, milestones and launch kits.", [
-        ("h2", "Milestone-based work"), ("p", "Projects are billed per milestone. If you cancel before a milestone's work has started, the payment for that milestone is refunded in full."),
-        ("h2", "Work in progress"), ("p", "If you cancel during a milestone, we refund the portion of that milestone not yet worked on and hand over everything completed so far."),
-        ("h2", "Completed milestones"), ("p", "Milestones that have been delivered and approved are non-refundable, and the deliverables are yours to keep."),
-        ("h2", "Launch kits"), ("p", "Setup and branding fees follow the same milestone rules. Third-party costs such as app store accounts, domains and servers are paid directly by you and are not refundable by us."),
-        ("h2", "How to request a refund"), ("p", "Email hello@shotlin.in with your project name. We reply within five working days."),
-    ]),
-}
-
-
-def build_legal():
-    for slug, (h1, title, desc, blocks) in LEGAL.items():
-        body = f"""    <article class="post post--legal">
-      <header class="post__head">
-        <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">{h1}</span></nav>
-        <h1 class="post__h" data-h1>{h1}</h1>
-        <p class="post__lede mono">Last updated 15 November 2026</p>
-      </header>
-      <div class="post__body" data-post-body>
-{render_post_body(blocks)}
-      </div>
-    </article>
-"""
-        page(f"/{slug}/", title, desc, body, "legal")
-
-
 def build_404():
     body = """    <section class="lost">
       <p class="mono kicker">Error 404</p>
@@ -1054,7 +1015,7 @@ def build_sitemap_old():
 
 def build_sitemap():
     pri = {"/": "1.0", "/services/": "0.9", "/launch-kits/": "0.9", "/fullmart/": "0.7", "/custom/": "0.9", "/contact/": "0.8", "/about/": "0.8", "/blog/": "0.8"}
-    order = ["/"] + sorted([p for p in PAGES if p != "/"], key=lambda u: (0 if u in pri else 1 if u.startswith("/services/") else 2 if u.startswith("/launch-kits/") else 3 if u.startswith("/blog/") else 4, u))
+    order = ["/"] + sorted((set(PAGES) | POLICY_LASTMOD.keys()) - {"/"}, key=lambda u: (0 if u in pri else 1 if u.startswith("/services/") else 2 if u.startswith("/launch-kits/") else 3 if u.startswith("/blog/") else 4, u))
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for u in order:
         pr = pri.get(u, "0.7" if u.startswith(("/services/", "/launch-kits/")) else "0.6" if u.startswith("/blog/") else "0.3")
@@ -1072,7 +1033,6 @@ if __name__ == "__main__":
     build_about()
     build_contact()
     build_blog()
-    build_legal()
     build_404()
     build_sitemap()
     print("pages:", len(PAGES))

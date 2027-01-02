@@ -5,7 +5,7 @@
 ## Key facts
 - Company: Shotlin (Shotlin Studio) — product studio, Kolkata, West Bengal, India. Works with clients across India and worldwide.
 - Founders: Sayan Mondal (Founder; engineering, cloud, DevOps) and Souvik (Co-founder, COO and Chief Engineer).
-- Contact: hello@shotlin.in · WhatsApp +91 70745 02635 · https://shotlin.in/contact
+- Contact: shotlin@shotlin.in · WhatsApp +91 70745 02635 · https://shotlin.in/contact
 - Shipped products include: Bakaloo (grocery quick commerce, Surat), FreshCart (fresh meat & fish delivery, Hyderabad), Dealker (electronics marketplace, Delhi), LNDRY (garment-care marketplace and POS, Pune), Radha (retail inventory AI), Jimmy & Wax (D2C store app), Opslin (deployment platform), Rustbloom (2.5D game).
 - Stack: Flutter, Next.js, React, Node.js, PostgreSQL, Docker, Go, LLM agents, RAG, MCP.
 

@@ -110,7 +110,7 @@ export function initBrief() {
         ${data.idea ? `<blockquote>“${data.idea}”</blockquote>` : ""}
         <div class="bm__send"><button type="button" class="btn btn--primary btn--lg" data-send="wa"><span>Send on WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         <button type="button" class="btn btn--ghost btn--lg" data-send="mail"><span>Write it in Gmail</span></button></div>
-        <p class="mono bm__fine">No spam, no sales team. Just the founders.</p></div>`;
+        <p class="mono bm__fine">Review your enquiry in WhatsApp or Gmail before sending. <a href="/privacy#the-project-brief-form">Privacy notice</a></p></div>`;
     } else body = `<div class="bm__opts${s.opts?.[0]?.icon ? " bm__opts--grid" : ""}">${optHTML(s)}</div>`;
     stage.innerHTML = `<p class="mono bm__k">Step ${i + 1} of ${STEPS.length}</p><h2 class="bm__q">${s.q}</h2>${body}`;
     steps.forEach((li, k) => { li.classList.toggle("is-on", k === i); li.classList.toggle("is-done", k < i); });

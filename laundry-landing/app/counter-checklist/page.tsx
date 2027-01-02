@@ -66,7 +66,7 @@ export default function Checklist() {
         </section>
       ))}
       <Print />
-      <p className="mt-5 text-sm">Shotlin Laundry POS · hello@shotlin.in</p>
+      <p className="mt-5 text-sm">Shotlin Laundry POS · shotlin@shotlin.in</p>
     </article>
   );
 }
