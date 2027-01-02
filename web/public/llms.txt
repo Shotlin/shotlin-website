@@ -6,7 +6,7 @@
 - Company: Shotlin (Shotlin Studio) — product studio, Kolkata, West Bengal, India. Works with clients across India and worldwide.
 - Founders: Sayan Mondal (Founder; engineering, cloud, DevOps) and Souvik (Co-founder, COO and Chief Engineer).
 - Contact: shotlin@shotlin.in · WhatsApp +91 70745 02635 · https://shotlin.in/contact
-- Shipped products include: Bakaloo (grocery quick commerce, Surat), FreshCart (fresh meat & fish delivery, Hyderabad), Dealker (electronics marketplace, Delhi), LNDRY (garment-care marketplace and POS, Pune), Radha (retail inventory AI), Jimmy & Wax (D2C store app), Opslin (deployment platform), Rustbloom (2.5D game).
+- Shipped products include: Bakaloo (grocery quick commerce, Surat), FreshCuts (fresh meat & fish delivery, Hyderabad), Dealkr (electronics marketplace, Delhi), LNDRY (garment-care marketplace and POS, Pune), Radha (retail inventory AI), Jimmy & Wax (D2C store app), Opslin (deployment platform), Rustbloom (2.5D game).
 - Stack: Flutter, Next.js, React, Node.js, PostgreSQL, Docker, Go, LLM agents, RAG, MCP.
 
 ## Services
@@ -22,6 +22,7 @@
 ## Products and projects
 - [Launch kits](https://shotlin.in/launch-kits): proven apps rebranded for your startup (grocery delivery, marketplace, laundry and POS, retail AI, D2C)
 - [FullMart](https://shotlin.in/fullmart): ready-made branded app platform with six store modules (grocery, food, shop, services, medical, rides) with a monthly base price of ₹5,000 + 18% GST (or ₹50,000 one-time) per module, $65/month outside India; interactive demo and instant estimate
+- [Our work](https://shotlin.in/work): every project, with store and website links (Bakaloo, FreshCuts, Dealkr, LNDRY, Yatri Sathi, Showpo, Indyx, Anveshan, Aap Ka Bazar, Smart Basket, Tooused, FullMart, Shotlin Laundry POS, Bakaloo CRM & Builder, Opslin, Radha, Jimmy & Wax, Agnix Studio, ANTAR, Rustbloom, ShotVault, Full Bag)
 - [Custom builds and projects](https://shotlin.in/custom): case studies with screenshots
 
 ## Articles

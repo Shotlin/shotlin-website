@@ -1,3 +1,4 @@
+import { goFast } from "./fast";
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
@@ -12,6 +13,7 @@ import "./devices.css";
 import "./mobile.css";
 import "./seo.css";
 import "./promo.css";
+import "./work.css";
 
 import { ScrollTrigger, initSplits, roles, countOnScroll, openVeil, heroHeadline, lenis, isWarm } from "./core";
 import { initBot } from "./bot";
@@ -51,3 +53,5 @@ if (page === "home") {
     heroHeadline(isWarm ? 0.35 : 0.55);
   });
 }
+
+goFast();

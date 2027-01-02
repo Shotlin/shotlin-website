@@ -15,6 +15,7 @@ from seo import (SITE, EMAIL, WA, WA_DISPLAY, TEL, S, ORG_ID, WEBSITE_ID, SAYAN_
                  TODAY, FIRST_PUBLISHED, SERVICES, gmail, mailto, organization, website, person_sayan, person_souvik,
                  faq_ld, service_ld, json_ld, HOME_FAQ)
 from seo_pages import PAGES as SVC_PAGES, HUB as SVC_HUB
+from work_data import WORK, BY_NAME, GROUPS, live_links
 
 UPDATED = TODAY
 PAGES: list[str] = ["/fullmart/"]
@@ -53,13 +54,15 @@ def icon(name: str) -> str:
     return f'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS[name]}"/></svg>'
 
 
-PHONES = {"bakaloo-festive", "bakaloo-home", "dealker-home", "freshcart-home", "freshcart-vendor", "jimmywax-home", "lndry-customer", "lndry-partner", "radha-store"}
+PHONES = {"bakaloo-festive", "jimmywax-home", "radha-store"}   # plus every "<slug>-app-<n>" screen
 
 
 def shot(name: str, alt: str, url: str = "", extra: str = "", lazy=True) -> str:
     ld = ' loading="lazy"' if lazy else ""
-    if name in PHONES:
+    if name in PHONES or "-app-" in name:
         return f'<div class="phone {extra}"><img src="/img/work/{name}.webp" alt="{escape(alt)}"{ld} /></div>'
+    if name.startswith("scene/"):   # no screenshots yet: artwork card
+        return f'<div class="browser browser--art {extra}"><img src="/img/{name}.webp" alt="{escape(alt)}"{ld} /></div>'
     return (f'<div class="browser {extra}"><div class="browser__bar"><i></i><i></i><i></i><span>{escape(url or alt)}</span></div>'
             f'<img src="/img/work/{name}.webp" alt="{escape(alt)}"{ld} /></div>')
 
@@ -183,9 +186,9 @@ KITS = [
          feats=[("layout", "Storefront builder", "Banners, collections and festive themes without code."), ("map", "Delivery zones", "Draw coverage areas and slots on a live map."),
                 ("chat", "WhatsApp CRM", "Shared inbox with an AI agent for first replies."), ("card", "Payments", "UPI, cards, wallets and cash on delivery."),
                 ("tag", "Offers engine", "Coupons, first-order offers and loyalty."), ("pulse", "Live activity", "Orders, riders and stock in real time.")],
-         shots=[("bakaloo-home", "Customer app home"), ("bakaloo-builder", "dash · theme builder"), ("bakaloo-festive", "Festive campaign"), ("bakaloo-coverage", "dash · coverage map"), ("bakaloo-activity", "dash · live activity")],
+         shots=[("bakaloo-app-1", "Customer app home"), ("bakaloo-builder", "dash · theme builder"), ("bakaloo-festive", "Festive campaign"), ("bakaloo-coverage", "dash · coverage map"), ("bakaloo-activity", "dash · live activity")],
          stack=["Flutter", "Node.js", "PostgreSQL", "WhatsApp API", "Maps", "Agentic AI"]),
-    dict(slug="fresh-delivery", name="Meat & fresh food delivery", brand="FreshCart", study="https://souvikthecoder.in/work/freshcart/", accent="#e5242b",
+    dict(slug="fresh-delivery", name="Meat & fresh food delivery", brand="FreshCuts", study="https://souvikthecoder.in/work/freshcart/", accent="#e5242b",
          tagline="Fresh cuts at the door in 30 minutes — B2C and B2B.",
          points=["Shopping app with B2C and B2B modes, weight-based cuts and voice search.",
                  "Vendor app for requests, supplies, payouts and earnings.",
@@ -194,9 +197,9 @@ KITS = [
          feats=[("box", "Weight-based cuts", "Price per kg, cut types and pack sizes."), ("users", "B2B mode", "Bulk pricing for hotels and restaurants."),
                 ("spark", "Voice search", "Find items by speaking, in any accent."), ("bolt", "30-min delivery", "Slotting and nearest-store routing."),
                 ("receipt", "Vendor payouts", "Earnings, settlements and supply requests."), ("bell", "Live tracking", "Push updates from cut to doorstep.")],
-         shots=[("freshcart-home", "Customer app"), ("freshcart-vendor", "FreshCuts vendor app")],
+         shots=[("freshcuts-app-1", "Customer app"), ("freshcuts-app-3", "FreshCuts vendor app")],
          stack=["Flutter", "REST APIs", "Maps", "Payments", "Push"]),
-    dict(slug="marketplace", name="Marketplace, auction & repair", brand="Dealker", study="https://souvikthecoder.in/work/dealker/", accent="#3048ff",
+    dict(slug="marketplace", name="Marketplace, auction & repair", brand="Dealkr", study="https://souvikthecoder.in/work/dealker/", accent="#3048ff",
          tagline="Shop, bid and book repairs — one multi-vendor marketplace.",
          points=["Brand-led discovery with live deals and flash sales.",
                  "Auctions with live bidding, plus repair booking with pickup.",
@@ -205,7 +208,7 @@ KITS = [
          feats=[("tag", "Live deals", "Brand stores, flash sales and coupons."), ("gavel", "Auctions", "Timed bidding with anti-sniping rules."),
                 ("wrench", "Repair booking", "Diagnose, quote, pick up and return."), ("users", "Multi-vendor", "Onboarding, catalogues and commissions."),
                 ("truck", "Logistics", "Rider assignment and proof of delivery."), ("chart", "Ops analytics", "GMV, vendors and SLAs at a glance.")],
-         shots=[("dealker-home", "Dealker marketplace app")],
+         shots=[("dealkr-app-1", "Dealkr marketplace app")],
          stack=["Flutter", "Node.js", "Marketplace", "Payments", "Maps"]),
     dict(slug="laundry-pos", name="On-demand services & POS", brand="LNDRY", study="https://souvikthecoder.in/work/lndry/", accent="#5b4cf5",
          tagline="Pickup-and-drop services with a counter POS and GST finance.",
@@ -216,7 +219,7 @@ KITS = [
          feats=[("box", "Order lifecycle", "Pickup → process → quality check → delivery."), ("receipt", "GST finance", "Invoices, ledgers and tax reports."),
                 ("store", "Multi-outlet", "Run many partner stores from one HQ."), ("bell", "WhatsApp updates", "Automatic status messages to customers."),
                 ("card", "Payments", "UPI, cards, wallets and credit accounts."), ("globe", "Marketing site", "Fast, SEO-first landing pages.")],
-         shots=[("lndry-customer", "LNDRY customer app"), ("lndry-pos-dashboard", "pos · dashboard"), ("lndry-partner", "LNDRY partner app"), ("lndry-pos-booking", "pos · booking"), ("lndry-pos-finance", "pos · finance"), ("lndry-website-home", "lndry.in")],
+         shots=[("lndry-app-1", "LNDRY customer app"), ("lndry-pos-dashboard", "pos · dashboard"), ("lndry-app-3", "LNDRY partner app"), ("lndry-pos-booking", "pos · booking"), ("lndry-pos-finance", "pos · finance"), ("lndry-web", "lndry.in")],
          stack=["Flutter", "Next.js", "Node.js", "POS", "WhatsApp"]),
     dict(slug="retail-ai", name="Retail inventory AI", brand="Radha", study="https://souvikthecoder.in/work/radha/", accent="#ff7a00", fg="#0e0d0c",
          tagline="Every barcode scan becomes a store action.",
@@ -245,16 +248,16 @@ KITS = [
 PROJECTS = [
     dict(name="Bakaloo", cat="apps platforms", meta="Grocery quick commerce · Surat", accent="#7b3fe4", logo="bakaloo.webp", inv=True,
          points=["Customer app with an under-an-hour delivery promise.", "Visual storefront builder for campaigns and collections.", "Live coverage maps and activity for operations.", "WhatsApp CRM with an agentic AI assistant."],
-         shots=[("bakaloo-builder", "dash.bakaloo.in"), ("bakaloo-home", "Bakaloo app")], link="https://souvikthecoder.in/work/bakaloo/"),
-    dict(name="FreshCart", cat="apps", meta="Meat & seafood delivery · Hyderabad", accent="#e5242b", logo="freshcart.webp", word="FreshCart",
+         shots=[("bakaloo-builder", "dash.bakaloo.in"), ("bakaloo-app-1", "Bakaloo app")], link="https://souvikthecoder.in/work/bakaloo/"),
+    dict(name="FreshCuts", cat="apps", meta="Meat & seafood delivery · Hyderabad", accent="#e5242b", logo="app-freshcuts.webp", word="FreshCuts",
          points=["30-minute fresh delivery with B2C and B2B modes.", "Weight-based cuts and voice search.", "FreshCuts vendor app for supplies and earnings.", "Payments, maps and live order status."],
-         shots=[("freshcart-home", "FreshCart app"), ("freshcart-vendor", "FreshCuts vendor")], link="https://souvikthecoder.in/work/freshcart/"),
-    dict(name="Dealker", cat="apps platforms", meta="Electronics marketplace · Delhi", accent="#3048ff", logo="dealker.webp", inv=True,
+         shots=[("freshcuts-app-1", "FreshCuts app"), ("freshcuts-app-3", "FreshCuts vendor")], link="https://souvikthecoder.in/work/freshcart/"),
+    dict(name="Dealkr", cat="apps platforms", meta="Electronics marketplace · Delhi", accent="#3048ff", logo="app-dealkr.webp", word="Dealkr",
          points=["Brand-led discovery with live deals.", "Auctions with real-time bidding.", "Repair booking with pickup and return.", "Vendor and rider apps plus an ops dashboard."],
-         shots=[("dealker-home", "Dealker app")], link="https://souvikthecoder.in/work/dealker/"),
+         shots=[("dealkr-web", "dealkr.com"), ("dealkr-app-1", "Dealkr app")], link="https://souvikthecoder.in/work/dealker/"),
     dict(name="LNDRY", cat="apps platforms web", meta="Garment-care marketplace · Pune", accent="#5b4cf5", logo="lndry-horizontal.webp",
          points=["Customer, partner and rider apps.", "Counter POS with bookings and tags.", "GST-ready finance and reports.", "SEO marketing website at lndry.in."],
-         shots=[("lndry-pos-dashboard", "pos.lndry.in"), ("lndry-customer", "LNDRY app")], link="https://souvikthecoder.in/work/lndry/"),
+         shots=[("lndry-pos-dashboard", "pos.lndry.in"), ("lndry-app-1", "LNDRY app")], link="https://souvikthecoder.in/work/lndry/"),
     dict(name="Radha", cat="apps", meta="Retail intelligence & nutrition AI", accent="#ff7a00", fg="#0e0d0c", logo="radha.webp", word="Radha",
          points=["Barcode scan turns into a store action.", "Inventory and expiry alerts.", "Audits and a live store health score.", "Nutrition scanning for shoppers."],
          shots=[("radha-store", "Radha app")], link="https://souvikthecoder.in/work/radha/"),
@@ -271,6 +274,25 @@ PROJECTS = [
          points=["Story-mode 2.5D platformer.", "A flowering clockwork garden world.", "Built for Android and PC.", "Our own game, made in-house."],
          shots=[("rustbloom", "Rustbloom — gameplay")], link="https://www.agnixstudio.com/"),
 ]
+# projects with public links (work_data.py): same card, linked to their own /work/ page
+for _p in PROJECTS:
+    if _p["name"] in BY_NAME:
+        _p["page"] = BY_NAME[_p["name"]]["page"]
+PROJECTS[4:4] = [dict(name=w["name"], cat=w["filt"], meta=f"{w['cat']} · {w['place'].split(',')[0]}", accent=w["accent"], fg=w["fg"], logo=f"app-{w['img']}.webp", word=w["name"],
+                      points=w["points"], shots=[next((x for x in w["shots"] if x[0].endswith("-web")), w["shots"][0])] + [x for x in w["shots"] if "-app-" in x[0]][:1] if "-app-" not in w["shots"][0][0] or w["store"] else w["shots"][:2], link=w["page"], page=w["page"])
+                 for w in WORK if w["name"] not in {p["name"] for p in PROJECTS}]
+
+
+def card_link(p: dict, label: str = "") -> str:
+    """Live links + the 'read more' link used by every project card."""
+    w = BY_NAME.get(p["name"])
+    if w:
+        return live_links(w) + f'<a class="link-arrow" href="{p["page"]}">See the project <span>→</span></a>'
+    return f'<a class="link-arrow" href="{p["link"]}" target="_blank" rel="noopener">{label or "View case study"} <span>↗</span></a>'
+
+
+def media_attrs(p: dict) -> str:
+    return f'href="{p["page"]}"' if p.get("page") else f'href="{p["link"]}" target="_blank" rel="noopener"'
 
 
 def brand_mark(p: dict) -> str:
@@ -291,8 +313,13 @@ def numbered(points: list[str], cls="nlist") -> str:
 # =====================================================================
 # LAUNCH KITS (index)
 # =====================================================================
+def kit_live(k: dict) -> str:
+    w = BY_NAME.get(k["brand"])
+    return f'<div class="kitlive"><p class="mono">Try the live {escape(w["name"])} product</p>{live_links(w)}</div>' if w and any(x[0] != "chat" for x in w["links"]) else ""
+
+
 def build_kits_index():
-    wall_imgs = ["bakaloo-home", "lndry-pos-dashboard", "freshcart-home", "bakaloo-builder", "dealker-home", "opslin-overview", "lndry-customer", "bakaloo-coverage", "radha-store", "lndry-pos-finance", "jimmywax-home", "bakaloo-activity"]
+    wall_imgs = ["bakaloo-app-1", "lndry-pos-dashboard", "freshcuts-app-1", "bakaloo-builder", "dealkr-app-1", "opslin-overview", "lndry-app-1", "bakaloo-coverage", "radha-store", "lndry-pos-finance", "jimmywax-home", "bakaloo-activity"]
     cols = ""
     for c in range(6):
         imgs = "".join(f'<img src="/img/work/{wall_imgs[(c*2+k*5) % len(wall_imgs)]}.webp" alt="" loading="lazy" />' for k in range(3))
@@ -323,7 +350,7 @@ def build_kits_index():
             <div class="kit__ctas">
               <a href="/launch-kits/{k['slug']}/" class="btn btn--light magnetic"><span>Check this out</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
               <a href="{wa(f"Hi Shotlin! I'm interested in the {k['name']} launch kit.")}" target="_blank" rel="noopener" class="kit__wa">Ask on WhatsApp ↗</a>
-            </div>
+            </div>{kit_live(k)}
           </div>
           <div class="kit__vis kit__vis--{len(sh)}">{vis}</div>
         </article>"""
@@ -397,7 +424,7 @@ def build_kit(k: dict, idx: int):
         <div class="phero__ctas phero__ctas--left" data-up>
           <a href="{wa(f"Hi Shotlin! I want the {k['name']} launch kit for my business.")}" target="_blank" rel="noopener" class="btn btn--primary magnetic" data-cursor="Let's talk"><span>Get this kit</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a href="/contact/" class="btn btn--ghost magnetic"><span>Book a discovery call</span></a>
-        </div>
+        </div>{kit_live(k)}
       </div>
       <div class="khero__vis khero__vis--{min(len(shots),3)}" data-khero-vis>{hero_vis}</div>
     </section>
@@ -467,13 +494,13 @@ def build_custom():
         vis = "".join(shot(s, a, a, f"pv{j+1}") for j, (s, a) in enumerate(p["shots"]))
         cards += f"""
         <article class="pj" data-cat="{p['cat']}" style="--accent:{p['accent']};--fg:{p.get('fg', '#fff')}">
-          <a class="pj__media" href="{p['link']}" target="_blank" rel="noopener" data-cursor="Open" aria-label="{escape(p['name'])} case study">
+          <a class="pj__media" {media_attrs(p)} data-cursor="Open" aria-label="{escape(p['name'])} project">
             <div class="pj__vis pj__vis--{len(p['shots'])}">{vis}</div>
           </a>
           <div class="pj__body">
             <div class="pj__top">{brand_mark(p)}<span class="mono pj__meta">{escape(p['meta'])}</span></div>
             {numbered(p['points'], 'nlist nlist--sm')}
-            <a class="link-arrow" href="{p['link']}" target="_blank" rel="noopener">View case study <span>↗</span></a>
+            {card_link(p)}
           </div>
         </article>"""
     body += f"""    <section class="projects" id="projects" data-projects>
@@ -517,7 +544,7 @@ def build_custom():
     ld = [f_ld, {"@type": "Service", "name": "Custom app and software development", "serviceType": "Software development",
                  "provider": {"@type": "Organization", "name": "Shotlin", "url": SITE + "/"}, "areaServed": "Worldwide"}]
     page("/custom/", "Custom App, SaaS & Website Development from Scratch | Shotlin",
-         "Custom Android and iOS apps, SaaS, POS, CRM, websites and AI agents built from scratch by Shotlin. See Bakaloo, LNDRY, Dealker and more.",
+         "Custom Android and iOS apps, SaaS, POS, CRM, websites and AI agents built from scratch by Shotlin. See Bakaloo, LNDRY, Dealkr and more.",
          body, "custom", ld, hello="Custom builds: your idea, engineered from scratch. Let me show you our work.", kw="custom app development, custom software development India, SaaS development company, Flutter app development, POS development, AI agent development")
 
 
@@ -535,11 +562,11 @@ def proof_cards(names: list[str]) -> str:
         vis = "".join(shot(s, a, a, f"pv{j+1}") for j, (s, a) in enumerate(p["shots"]))
         out += f"""
         <article class="pj" style="--accent:{p['accent']};--fg:{p.get('fg', '#fff')}">
-          <a class="pj__media" href="{p['link']}" target="_blank" rel="noopener" aria-label="{escape(p['name'])} case study"><div class="pj__vis pj__vis--{len(p['shots'])}">{vis}</div></a>
+          <a class="pj__media" {media_attrs(p)} aria-label="{escape(p['name'])} project"><div class="pj__vis pj__vis--{len(p['shots'])}">{vis}</div></a>
           <div class="pj__body">
             <div class="pj__top">{brand_mark(p)}<span class="mono pj__meta">{escape(p['meta'])}</span></div>
             {numbered(p['points'][:3], 'nlist nlist--sm')}
-            <a class="link-arrow" href="{p['link']}" target="_blank" rel="noopener">{escape(p['name'])} case study <span>↗</span></a>
+            {card_link(p, p["name"] + " case study")}
           </div>
         </article>"""
     return out
@@ -639,6 +666,129 @@ def build_services():
         page(f"/services/{sp['slug']}/", sp["title"], sp["desc"], body, "service",
              [f_ld, service_ld(sp["name"], sp["slug"], sp["desc"])], hello=f"{sp['name']}: here's what we ship, and the products that prove it.",
              crumb=sp["name"], kw=sp["kw"])
+
+
+# =====================================================================
+# WORK: index + one page per live project (data in work_data.py)
+# =====================================================================
+def build_work():
+    # ---- index ----
+    rows = ""
+    for i, w in enumerate(WORK):
+        dl = f'<span class="wrow__dl mono">{w["dl"]} on Google Play</span>' if w["dl"] else ""
+        s = next((x[0] for x in w["shots"] if "-app-" in x[0] or x[0] in PHONES), w["shots"][0][0])
+        wide = "" if "-app-" in s or s in PHONES else " wrow__peek--wide"
+        src = f"/img/{s}.webp" if s.startswith("scene/") else f"/img/work/{s}.webp"
+        rows += f"""
+        <article class="wrow" style="--accent:{w['accent']};--fg:{w['fg']}" data-wrow data-cat="{w['grp']}">
+          <img class="wrow__ico" src="/img/brands/app-{w['img']}.webp" alt="{escape(w['name'])} app icon" loading="lazy" />
+          <div class="wrow__txt">
+            <h2 class="wrow__name"><a href="{w['page']}">{escape(w['name'])}</a></h2>
+            <p>{escape(w['tag'])}</p>
+          </div>
+          <div class="wrow__meta"><span class="mono">{escape(w['cat'])}</span>{dl}</div>
+          {live_links(w)}
+          <span class="wrow__peek{wide}" aria-hidden="true"><img src="{src}" alt="" loading="lazy" /></span>
+        </article>"""
+    icons = "".join(f'<img src="/img/brands/app-{w["img"]}.webp" alt="" />' for w in WORK)
+    tabs = "".join(f'<button role="tab" aria-selected="{"true" if k == "all" else "false"}" data-filter="{k}"{" class=\"is-on\"" if k == "all" else ""}>{escape(t)}</button>' for k, t in GROUPS)
+    body = phero("Our work", 'Every project.<br /><span class="serif">One place.</span>',
+                 "Apps, marketplaces, websites, business tools and games. Tap any project to look inside, or open the live product.",
+                 f"""      <div class="phero__ctas" data-up>
+        <a href="#list" class="btn btn--primary magnetic"><span>Browse the projects</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a href="/contact/" class="btn btn--ghost magnetic" data-open-brief><span>Start yours</span></a>
+      </div>
+      <div class="dock" aria-hidden="true"><div class="dock__track">{icons}{icons}</div></div>""", "phero--work")
+    body += f"""    <section class="wlist" id="list" aria-label="Projects">
+      <div class="wtabs"><div class="tabs" role="tablist" aria-label="Filter projects" data-tabs>{tabs}<i class="tabs__pill" data-tabs-pill></i></div></div>{rows}
+    </section>
+"""
+    ld = [{"@type": "CollectionPage", "@id": SITE + "/work/#collection", "name": "Shotlin projects", "url": SITE + "/work/", "about": {"@id": ORG_ID}},
+          {"@type": "ItemList", "name": "Shotlin projects", "itemListElement": [
+              {"@type": "ListItem", "position": i + 1, "url": SITE + w["page"], "name": w["name"]} for i, w in enumerate(WORK)]}]
+    page("/work/", "Our Work — Apps, Platforms, Websites & Games | Shotlin",
+         "Browse every Shotlin project: grocery, fashion, ride-hailing and laundry apps, business tools, websites and games, with links to open the live products.",
+         body, "work", ld, hello="Every project is right here. Pick one and look inside!", crumb="Our work",
+         kw="Shotlin projects, app development portfolio, Flutter app portfolio India, grocery app examples, marketplace app examples")
+
+    # ---- one page per project ----
+    for i, w in enumerate(WORK):
+        if w["page"] != f"/work/{w['slug']}/":
+            continue   # has its own page elsewhere (FullMart, Laundry POS)
+        art = w["shots"][0][0].startswith("scene/")
+        nm = escape(w["name"])
+        shots = w["shots"]
+        hero = shots[:3] if len(shots) > 2 else shots
+        hero_vis = "".join(shot(s, a, a, f"hv{j+1}", lazy=False) for j, (s, a) in enumerate(hero))
+        feats = "".join(f'<article class="feat">{icon(ic)}<h3>{escape(t)}</h3><p>{escape(d)}</p></article>' for ic, t, d in w["feats"])
+        gallery = "".join(shot(s, a, a, "gal__item") for s, a in shots)
+        apps = [x for x in w["links"] if x[0] == "play"]
+        facts = list(w["facts"]) if w.get("facts") else [("Type", w["cat"]), ("Market", w["place"]), ("Live links", f'{len(apps)} app{"s" if len(apps) > 1 else ""} + website')]
+        if w["dl"]:
+            facts.append(("Google Play", w["dl"] + " downloads"))
+        facts_h = "".join(f"<li><span class='mono'>{k}</span><b>{escape(v)}</b></li>" for k, v in facts)
+        study = f'<a class="link-arrow link-arrow--light" href="{w["study"]}" target="_blank" rel="noopener">Full {nm} case study <span>↗</span></a>' if w.get("study") else ""
+        demo = (f'<a class="wdemo" href="{wa(f"Hi Shotlin! Please share demo access for {w["name"]}.")}" target="_blank" rel="noopener">Want to see the vendor or admin side? <u>Ask for demo access</u></a>'
+                if w.get("demo") else "")
+        nxt = [WORK[(i + d) % len(WORK)] for d in (1, 2, 3)]
+        rel = "".join(f'<a class="mini mini--ico" href="{o["page"]}" style="--accent:{o["accent"]}"><img src="/img/brands/app-{o["img"]}.webp" alt="" loading="lazy" /><span class="mono">{escape(o["cat"])}</span><b>{escape(o["name"])}</b><i>→</i></a>' for o in nxt)
+        if w.get("kit"):
+            rel += f'<a class="mini" href="/launch-kits/{w["kit"]}/" style="--accent:#c8ff2e"><span class="mono">Want the same for your brand?</span><b>See the launch kit</b><i>→</i></a>'
+        scene = "" if art else f"""    <section class="wscene" style="--accent:{w['accent']};--fg:{w['fg']}" data-wscene>
+      <div class="wscene__img"><img src="/img/scene/{w['img']}.webp" alt="" loading="lazy" /></div>
+      <ul class="wfacts">{facts_h}</ul>
+    </section>
+
+"""
+        live = any(x[0] != "chat" for x in w["links"])
+        gal = "" if art else f"""    <section class="gal" data-gal style="--accent:{w['accent']};--fg:{w['fg']}">
+      <div class="gal__head">
+        <p class="mono kicker kicker--light">{"Screens from the live product" if live else "Real product screens"}</p>
+        <h2 class="h2 h2--light split" data-bot="{"These are real screens. Open the live links to try it yourself." if live else "These are real screens from the product."}">See it <span class="serif">in action.</span></h2>
+        {study}
+      </div>
+      <div class="gal__track" data-gal-track>{gallery}</div>
+    </section>
+
+"""
+        inline = f'<ul class="wfacts wfacts--inline" data-up>{facts_h}</ul>' if art else ""
+        body = f"""    <section class="khero" style="--accent:{w['accent']};--fg:{w['fg']}" data-khero>
+      <div class="khero__copy">
+        <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/work/">Our work</a><span>/</span><span aria-current="page">{nm}</span></nav>
+        <p class="wbrand" data-up><img src="/img/brands/app-{w['img']}.webp" alt="{nm} app icon" /><span class="mono">{escape(w['cat'])}</span></p>
+        <h1 class="phero__h phero__h--left" data-h1>{nm}</h1>
+        <p class="phero__sub" data-up>{escape(w['tag'])}</p>
+        <div data-up>{live_links(w, "lvs--lg")}{demo}</div>{inline}
+      </div>
+      <div class="khero__vis khero__vis--{len(hero)}" data-khero-vis>{hero_vis}</div>
+    </section>
+
+    <section class="answer"><p class="answer__t">{escape(w['answer'])}</p></section>
+
+{scene}    <section class="feats">
+      <div class="sec-head">
+        <p class="mono kicker">Inside the product</p>
+        <h2 class="h2 split" data-bot="Here is what people can do inside this product.">What it does, <span class="serif">simply.</span></h2>
+      </div>
+      <div class="feats__grid">{feats}</div>
+    </section>
+
+{gal}    <section class="others">
+      <p class="mono kicker">Next projects</p>
+      <div class="others__row">{rel}</div>
+    </section>
+"""
+        ld = [{"@type": "MobileApplication" if apps else w.get("schema", "CreativeWork"), "@id": f"{SITE}/work/{w['slug']}/#app", "name": w["name"], "description": w["answer"],
+               "image": f"{SITE}/img/brands/app-{w['img']}.webp", "url": f"{SITE}/work/{w['slug']}/"}]
+        same = [x[2] for x in w["links"] if x[0] != "chat"]
+        if same:
+            ld[0]["sameAs"] = same
+        if apps:
+            ld[0].update({"operatingSystem": "Android", "installUrl": apps[0][2], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
+                          "applicationCategory": "TravelApplication" if w["slug"] == "yatri-sathi" else "LifestyleApplication" if w["slug"] == "indyx" else "ShoppingApplication"})
+        page(f"/work/{w['slug']}/", w["title"], f"{w['name']}: {w['cat'].lower()} with live app and website links. {w['points'][0]} {w['points'][1]}" if apps else f"{w['name']}: {w['tag']} {w['points'][0]} {w['points'][1]} {w['points'][2]}",
+             body, "workp", ld, og_img=f"/img/og/{w['img']}.jpg", hello=f"This is {w['name']}. The buttons open the real product!" if live else f"This is {w['name']}. Want a walkthrough? Just ask!", crumb=w["name"],
+             kw=f"{w['name']}, {w['name']} app, {w['cat'].lower()} app development, Shotlin projects")
 
 
 # =====================================================================
@@ -1014,11 +1164,11 @@ def build_sitemap_old():
 
 
 def build_sitemap():
-    pri = {"/": "1.0", "/services/": "0.9", "/launch-kits/": "0.9", "/fullmart/": "0.7", "/custom/": "0.9", "/contact/": "0.8", "/about/": "0.8", "/blog/": "0.8"}
+    pri = {"/": "1.0", "/services/": "0.9", "/launch-kits/": "0.9", "/fullmart/": "0.7", "/custom/": "0.9", "/work/": "0.9", "/contact/": "0.8", "/about/": "0.8", "/blog/": "0.8"}
     order = ["/"] + sorted((set(PAGES) | POLICY_LASTMOD.keys()) - {"/"}, key=lambda u: (0 if u in pri else 1 if u.startswith("/services/") else 2 if u.startswith("/launch-kits/") else 3 if u.startswith("/blog/") else 4, u))
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for u in order:
-        pr = pri.get(u, "0.7" if u.startswith(("/services/", "/launch-kits/")) else "0.6" if u.startswith("/blog/") else "0.3")
+        pr = pri.get(u, "0.7" if u.startswith(("/services/", "/launch-kits/", "/work/")) else "0.6" if u.startswith("/blog/") else "0.3")
         xml += f"  <url><loc>{SITE}{u}</loc><lastmod>{LASTMOD.get(u, TODAY)}</lastmod><priority>{pr}</priority></url>\n"
     xml += "</urlset>\n"
     open("public/sitemap.xml", "w", encoding="utf-8").write(slashless(xml))
@@ -1030,6 +1180,7 @@ if __name__ == "__main__":
         build_kit(k, i)
     build_services()
     build_custom()
+    build_work()
     build_about()
     build_contact()
     build_blog()
